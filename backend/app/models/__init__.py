@@ -1,1 +1,40 @@
-"""Future SQLAlchemy models. Stage 1 intentionally has no financial tables."""
+"""Import every mapped entity for Alembic and relationship registry discovery."""
+
+from app.models.tenant import Tenant
+from app.models.provider import Provider
+from app.models.raw_event import RawEvent
+from app.models.payment_reference import (
+    CanonicalPayment,
+    PaymentReference,
+    EventPaymentReference,
+)
+from app.models.financial_event import FinancialEvent
+from app.models.settlement import SettlementBatch, SettlementEventAllocation
+from app.models.payout import Payout, PayoutAllocation
+from app.models.ledger import LedgerJournal, LedgerEntry
+from app.models.reconciliation_run import ReconciliationRun, RunInputEvent
+from app.models.match_group import MatchGroup, MatchGroupEvent
+from app.models.discrepancy import Discrepancy
+from app.models.audit_event import AuditEvent
+
+__all__ = [
+    "Tenant",
+    "Provider",
+    "RawEvent",
+    "CanonicalPayment",
+    "PaymentReference",
+    "EventPaymentReference",
+    "FinancialEvent",
+    "SettlementBatch",
+    "SettlementEventAllocation",
+    "Payout",
+    "PayoutAllocation",
+    "LedgerJournal",
+    "LedgerEntry",
+    "ReconciliationRun",
+    "RunInputEvent",
+    "MatchGroup",
+    "MatchGroupEvent",
+    "Discrepancy",
+    "AuditEvent",
+]

@@ -22,7 +22,7 @@ def create_app() -> FastAPI:
     configure_logging(settings.log_level)
     app = FastAPI(title=settings.app_name, version=settings.app_version, lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins,
-                       allow_credentials=False, allow_methods=["GET"], allow_headers=["Accept", "Content-Type"])
+                       allow_credentials=False, allow_methods=["GET", "POST", "PATCH"], allow_headers=["Accept", "Content-Type", "Authorization"])
     install_exception_handlers(app)
     app.include_router(health_router)
     app.include_router(api_router)

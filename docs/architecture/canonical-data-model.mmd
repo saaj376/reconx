@@ -1,0 +1,174 @@
+erDiagram
+    tenants {
+        uuid id PK
+    }
+    canonical_payments {
+        uuid id PK
+        uuid tenant_id FK
+    }
+    ledger_journals {
+        str currency
+        int currency_exponent
+        uuid id PK
+        uuid tenant_id FK
+    }
+    providers {
+        uuid id PK
+        uuid tenant_id FK
+    }
+    reconciliation_runs {
+        str policy_version
+        uuid id PK
+        uuid tenant_id FK
+    }
+    match_groups {
+        uuid reconciliation_run_id FK
+        str match_status
+        uuid id PK
+        uuid tenant_id FK
+    }
+    payment_references {
+        uuid canonical_payment_id FK
+        uuid provider_id FK
+        uuid id PK
+        uuid tenant_id FK
+    }
+    payouts {
+        uuid provider_id FK
+        int amount_minor
+        str currency
+        int currency_exponent
+        uuid id PK
+        uuid tenant_id FK
+    }
+    raw_events {
+        uuid provider_id FK
+        uuid id PK
+        uuid tenant_id FK
+    }
+    settlement_batches {
+        uuid provider_id FK
+        str currency
+        int currency_exponent
+        uuid id PK
+        uuid tenant_id FK
+    }
+    discrepancies {
+        uuid match_group_id FK
+        uuid reconciliation_run_id FK
+        str currency
+        int currency_exponent
+        uuid id PK
+        uuid tenant_id FK
+    }
+    financial_events {
+        uuid provider_id FK
+        uuid raw_event_id FK
+        str event_type
+        int amount_minor
+        numeric amount_decimal
+        str currency
+        int currency_exponent
+        uuid canonical_payment_id FK
+        uuid parent_event_id FK
+        uuid id PK
+        uuid tenant_id FK
+    }
+    ledger_entries {
+        uuid journal_id FK
+        uuid raw_event_id FK
+        str currency FK
+        int currency_exponent FK
+        uuid id PK
+        uuid tenant_id FK
+    }
+    payout_allocations {
+        uuid payout_id FK
+        uuid settlement_batch_id FK
+        int allocated_amount_minor
+        str currency FK
+        int currency_exponent FK
+        uuid id PK
+        uuid tenant_id FK
+    }
+    audit_events {
+        uuid tenant_id FK
+        uuid financial_event_id FK
+        uuid id PK
+    }
+    event_payment_references {
+        uuid financial_event_id FK
+        uuid payment_reference_id FK
+        uuid canonical_payment_id FK
+        uuid id PK
+        uuid tenant_id FK
+    }
+    run_input_events {
+        uuid reconciliation_run_id FK
+        uuid financial_event_id FK
+        uuid id PK
+        uuid tenant_id FK
+    }
+    settlement_event_allocations {
+        uuid settlement_batch_id FK
+        uuid financial_event_id FK
+        int allocated_amount_minor
+        str currency FK
+        int currency_exponent FK
+        uuid id PK
+        uuid tenant_id FK
+    }
+    match_group_events {
+        uuid match_group_id FK
+        uuid reconciliation_run_id FK
+        uuid financial_event_id FK
+        int allocated_amount_minor
+        str currency FK
+        int currency_exponent FK
+        uuid id PK
+        uuid tenant_id FK
+    }
+    tenants ||--o{ canonical_payments : "tenant_id"
+    tenants ||--o{ ledger_journals : "tenant_id"
+    tenants ||--o{ providers : "tenant_id"
+    tenants ||--o{ reconciliation_runs : "tenant_id"
+    reconciliation_runs ||--o{ match_groups : "reconciliation_run_id"
+    tenants ||--o{ match_groups : "tenant_id"
+    canonical_payments ||--o{ payment_references : "canonical_payment_id"
+    providers ||--o{ payment_references : "provider_id"
+    tenants ||--o{ payment_references : "tenant_id"
+    providers ||--o{ payouts : "provider_id"
+    tenants ||--o{ payouts : "tenant_id"
+    providers ||--o{ raw_events : "provider_id"
+    tenants ||--o{ raw_events : "tenant_id"
+    providers ||--o{ settlement_batches : "provider_id"
+    tenants ||--o{ settlement_batches : "tenant_id"
+    match_groups o|--o{ discrepancies : "match_group_id, reconciliation_run_id"
+    reconciliation_runs ||--o{ discrepancies : "reconciliation_run_id"
+    tenants ||--o{ discrepancies : "tenant_id"
+    canonical_payments o|--o{ financial_events : "canonical_payment_id"
+    financial_events o|--o{ financial_events : "parent_event_id"
+    providers ||--o{ financial_events : "provider_id"
+    raw_events ||--o{ financial_events : "raw_event_id, provider_id"
+    tenants ||--o{ financial_events : "tenant_id"
+    ledger_journals ||--o{ ledger_entries : "journal_id, currency, currency_exponent"
+    raw_events o|--o{ ledger_entries : "raw_event_id"
+    tenants ||--o{ ledger_entries : "tenant_id"
+    payouts ||--o{ payout_allocations : "payout_id, currency, currency_exponent"
+    settlement_batches ||--o{ payout_allocations : "settlement_batch_id, currency, currency_exponent"
+    tenants ||--o{ payout_allocations : "tenant_id"
+    financial_events o|--o{ audit_events : "financial_event_id"
+    tenants o|--o{ audit_events : "tenant_id"
+    financial_events ||--o{ event_payment_references : "financial_event_id, canonical_payment_id"
+    payment_references ||--o{ event_payment_references : "payment_reference_id, canonical_payment_id"
+    tenants ||--o{ event_payment_references : "tenant_id"
+    financial_events ||--o{ run_input_events : "financial_event_id"
+    reconciliation_runs ||--o{ run_input_events : "reconciliation_run_id"
+    tenants ||--o{ run_input_events : "tenant_id"
+    financial_events ||--o{ settlement_event_allocations : "financial_event_id, currency, currency_exponent"
+    settlement_batches ||--o{ settlement_event_allocations : "settlement_batch_id, currency, currency_exponent"
+    tenants ||--o{ settlement_event_allocations : "tenant_id"
+    financial_events ||--o{ match_group_events : "financial_event_id, currency, currency_exponent"
+    match_groups ||--o{ match_group_events : "match_group_id, reconciliation_run_id"
+    run_input_events ||--o{ match_group_events : "reconciliation_run_id, financial_event_id"
+    tenants ||--o{ match_group_events : "tenant_id"

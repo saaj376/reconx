@@ -1,6 +1,6 @@
 # ReconX
 
-ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 1 of 12: foundation only**.
+ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 2 of 12: canonical financial data model**, on the working Stage 1 foundation. Stage 3 ingestion has not begun.
 
 Financial truth must come from deterministic, auditable rules and source evidence. AI may investigate and explain, but must never independently determine financial truth or authorize consequential financial operations.
 
@@ -13,7 +13,7 @@ A React + TypeScript SPA talks to a versioned FastAPI HTTP API. SQLAlchemy sessi
 - Infrastructure: PostgreSQL 17, Docker and Docker Compose, Git/GitHub.
 - Checks: pytest/httpx, Vitest, Testing Library, TypeScript compiler, Vite build.
 
-See [system architecture](docs/architecture/system-overview.md) and [verification report](docs/runbooks/stage-1-verification.md).
+See [system architecture](docs/architecture/system-overview.md), [canonical schema and ER diagram](docs/architecture/canonical-data-model.md), [Stage 1 verification](docs/runbooks/stage-1-verification.md), and [Stage 2 verification](docs/runbooks/stage-2-verification.md).
 
 ## Repository structure
 
@@ -34,13 +34,14 @@ The repository root is the ReconX project; no extra nested `reconx/` directory i
 │   │   ├── mcp_server/           # Future MCP tools
 │   │   ├── ai_guardrails/        # Future AI boundaries
 │   │   ├── observability/        # JSON logging
-│   │   ├── models/               # Reserved; no financial models yet
+│   │   ├── models/               # Typed canonical entities and junctions
 │   │   ├── schemas/              # Pydantic response contracts
-│   │   ├── services/             # Future application use cases
+│   │   ├── services/             # Tenant-scoped foundational persistence
 │   │   ├── core/                 # Settings and exception handlers
 │   │   ├── database/             # Engine, sessions, declarative base
+│   │   ├── cli.py                # Operator-only tenant provisioning
 │   │   └── main.py
-│   ├── migrations/versions/      # Empty foundation revision
+│   ├── migrations/versions/      # Canonical schema and integrity migrations
 │   ├── tests/
 │   ├── requirements.txt
 │   ├── requirements-dev.txt
@@ -121,7 +122,7 @@ docker compose ps
 
 Open the workspace at <http://localhost:5173>, API at <http://localhost:8000>, and Swagger UI at <http://localhost:8000/docs>. The frontend is a production static build served by unprivileged Nginx; nested SPA routes fall back to `index.html`.
 
-PostgreSQL readiness gates backend startup, and backend database readiness gates frontend startup. Migrations are an explicit operator command, not an automatic action by every API worker. Stage 1 requires only the Alembic version table. Services bind to loopback for local development. This is a production-oriented foundation, not a public production deployment: TLS, authentication, tenant authorization, separate migration/runtime database roles, secret management and backups require later hardening.
+PostgreSQL readiness gates backend startup, and backend database readiness gates frontend startup. Migrations are an explicit operator command, not an automatic action by every API worker. Stage 2 installs 19 entity/junction tables plus the Alembic version table. Services bind to loopback for local development. This is a production-oriented foundation, not a public production deployment: TLS, authentication, tenant authorization, separate migration/runtime database roles, secret management and backups require later hardening.
 
 ```bash
 docker compose logs -f backend
@@ -187,7 +188,7 @@ alembic upgrade head
 alembic revision --autogenerate -m "describe schema change"
 ```
 
-The foundation revision intentionally creates no financial tables. Tenant identifiers, isolation policies and integrity constraints must be designed and tested in future stages before real financial data is accepted.
+The original foundation revision remains unchanged; later revisions add the complete canonical schema and PostgreSQL integrity triggers. Composite tenant foreign keys, currency-safe allocations, immutable evidence, explicit historical manifests and balanced journals are implemented in Stage 2. Production authentication, authorization and database row-level security remain future security work.
 
 ## Testing
 
@@ -201,7 +202,7 @@ npm test
 npm run build
 ```
 
-The default backend suite mocks database readiness success/failure; one explicit integration test is skipped unless `RUN_DB_TESTS=1`. Frontend tests cover all seven routes, truthful connectivity states, unknown routes, and API failures/cancellation. No fake financial metrics are displayed.
+The default backend suite tests schema contracts and mocks database readiness; PostgreSQL model, service, API and migration tests are explicitly skipped unless `RUN_DB_TESTS=1`. Frontend tests cover all seven routes, truthful connectivity states, unknown routes, and API failures/cancellation. No fake financial metrics are displayed.
 
 For manual communication checks:
 
@@ -225,4 +226,87 @@ curl -i -X OPTIONS http://localhost:8000/api/v1/system/info \
 
 ## Scope and license
 
-MIT licensed. Stage 2 has not begun. No canonical financial model, transaction ingestion, reconciliation algorithm, payment integration, MCP server or AI investigator is implemented.
+MIT licensed. Stage 2 adds the canonical financial model and basic persistence APIs. No ingestion engine, normalization pipeline, reconciliation algorithm, settlement computation, payment integration, MCP server or AI investigator is implemented.
+
+## Stage 2 canonical financial architecture
+
+The [canonical model document](docs/architecture/canonical-data-model.md) describes every entity, relationship, cardinality, currency rule and database safeguard, with an actual Mermaid ER diagram. Its [standalone Mermaid source](docs/architecture/canonical-data-model.mmd) can also be opened in Mermaid tooling.
+
+The 12 requested entity families are implemented, plus explicit canonical payments, balanced ledger journals, run-input manifests and relationship/allocation tables. Money uses BIGINT minor units and exact NUMERIC/Decimal values. Raw evidence, normalized observations, allocations, journals and historical reconciliation snapshots are immutable. Reconciliation runs and match groups only record supplied data; no matching or execution algorithm exists.
+
+The current frontend remains the Stage 1 shell with planned-feature placeholders. Stage 2 entity management is available through the development API and Swagger; it is not wired into those placeholder pages.
+
+### Apply Stage 2 migrations
+
+```bash
+docker compose up -d --build --wait
+docker compose exec backend alembic upgrade head
+docker compose exec backend alembic current
+docker compose exec backend alembic check
+```
+
+The original migration is retained. Forward migrations `0002_canonical` through `0005_snapshot_completeness` create the canonical schema and PostgreSQL integrity guards. Never downgrade a database containing financial evidence casually; rollback testing is performed only in disposable schemas.
+
+### Provision a tenant and enable local entity management
+
+Entity APIs are **disabled by default**. A bearer token grants access to exactly one server-configured tenant; this is a local development facility, not production authorization.
+
+1. Apply migrations, then provision a tenant as an operator:
+
+   ```bash
+   docker compose exec backend python -m app.cli provision-tenant --slug local-merchant --name "Local Merchant"
+   ```
+
+2. In your ignored root `.env`, set `DEV_TENANT_ID` to the printed UUID, generate a random token of at least 32 characters for `DEV_API_TOKEN`, and set `DEV_API_ENABLED=true`. Keep `ENVIRONMENT=development`. For example, `openssl rand -hex 32` produces a suitable token. Never place this token in a `VITE_` variable.
+3. Recreate the backend to load the changed environment:
+
+   ```bash
+   docker compose up -d --wait backend
+   ```
+
+4. Open Swagger UI and use **Authorize** with the development bearer token. Requests cannot choose a tenant or actor. Creating additional tenants remains an operator command; `/tenants` exposes only the configured organization.
+
+For native development, run `python -m app.cli provision-tenant ...` from `backend/`, update root `.env`, then restart Uvicorn. Development API enablement outside `development`/`test` is rejected at startup.
+
+### Entity endpoints
+
+All paths below have the `/api/v1` prefix. Lists return `{items, total, limit, offset}`; default limit is 50, maximum 100. Each listed resource also supports `GET /{id}`. UUIDs from other tenants return 404.
+
+| Resource | Operations beyond GET | Supported list filters |
+| --- | --- | --- |
+| `/tenants` | PATCH `/{id}` display name/status; no public provisioning | none |
+| `/providers` | POST; PATCH `/{id}` status | name |
+| `/raw-events` | POST immutable evidence | provider_id, provider_event_id, payload_hash |
+| `/financial-events` | POST immutable observation | provider_id, raw_event_id, canonical_payment_id, event_type |
+| `/canonical-payments` | POST explicit identity | none |
+| `/payment-references` | POST | provider_id, canonical_payment_id, provider_reference |
+| `/event-payment-references` | POST explicit linkage | financial_event_id, payment_reference_id |
+| `/settlements` | POST declared batch components | provider_id, external_batch_reference |
+| `/settlement-allocations` | POST partial component allocation | settlement_batch_id, financial_event_id |
+| `/payouts` | POST declared payout | provider_id, external_payout_reference |
+| `/payout-allocations` | POST partial batch allocation | payout_id, settlement_batch_id |
+| `/ledger` | Read-only individual ledger entries | journal_id, account_reference, transaction_reference |
+| `/ledger-journals` | POST atomic balanced journal with entries | transaction_reference |
+| `/match-groups` | POST supplied outcome/evidence with members | reconciliation_run_id, match_status |
+| `/discrepancies` | POST manual observation; PATCH `/{id}` status/assignment | reconciliation_run_id, match_group_id, status |
+| `/reconciliation-runs` | POST immutable manifest with input_event_ids | run_reference, status |
+| `/audit-events` | Read-only; writes generated internally | target_id, financial_event_id, target_type |
+
+POST returns 201. Invalid input returns 422; duplicate identities or database integrity conflicts return a sanitized 409; missing records return 404. Missing/incorrect tokens return 401, inactive configured tenants return 403, and disabled entity management returns 404. Evidence deletion and edits are intentionally unavailable. Journals, run manifests and group memberships are written atomically with their parent; there are no endpoints for adding historical children later.
+
+For a financial event, send `amount_decimal` as a JSON string and preserve `original_amount` exactly. If precision is known, supply the exact integer `amount_minor` and explicit `currency_exponent`; otherwise omit both. See Swagger schemas for required fields and complete examples of nested journal/run/group structures.
+
+### Stage 2 tests
+
+```bash
+cd backend
+.venv/bin/python -m pytest -q
+RUN_DB_TESTS=1 .venv/bin/python -m pytest -q
+cd ../frontend
+npm test
+npm run build
+```
+
+PostgreSQL tests create/drop uniquely named test schemas in the configured database, never the database itself. The test user needs schema/role creation rights for isolated migration and ordinary-role protection tests; use a disposable local PostgreSQL database. The Compose development database user has those rights. Tests using real database behavior are explicitly skipped without `RUN_DB_TESTS=1`. Tests cover exact monetary values, 16 event types, tenant-consistent foreign keys, partial allocations, concurrent over-allocation, immutable evidence, balanced journals, snapshot freeze, ordinary-role audit protections, entity APIs and migration synchronization.
+
+The [Stage 2 completion report](docs/runbooks/stage-2-verification.md) records the executed checks and remaining security/model limitations. Stage 3 has not begun.
