@@ -1,0 +1,10 @@
+"""Versioned system API."""
+from fastapi import APIRouter, Depends
+from app.core.config import Settings, get_settings
+from app.schemas.system import SystemInfo
+
+router = APIRouter(prefix="/api/v1")
+
+@router.get("/system/info", response_model=SystemInfo, tags=["system"])
+def system_info(settings: Settings = Depends(get_settings)) -> SystemInfo:
+    return SystemInfo(name=settings.app_name, version=settings.app_version)
