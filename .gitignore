@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ReconX frontend and local configuration
+node_modules/
+*.tsbuildinfo
+.env.*
+!.env.example
