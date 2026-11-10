@@ -108,7 +108,7 @@ class FinancialEvent(Identity, Updated, TenantOwned, Base):
         choice("event_type", list(EventType)),
         choice(
             "lifecycle_status",
-            ["recorded", "pending", "completed", "failed", "reversed"],
+            ["recorded", "pending", "completed", "failed", "reversed", "processing", "authorized", "captured", "cancelled", "partially_refunded", "refunded", "disputed", "unknown"],
         ),
         choice("validation_status", ["pending", "valid", "invalid"]),
     )

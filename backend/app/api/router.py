@@ -19,3 +19,6 @@ router.include_router(entity_router)
 from app.api.ingestion import router as ingestion_router, webhooks
 router.include_router(ingestion_router)
 router.include_router(webhooks)
+
+from app.api.normalization import router as normalization_router
+router.include_router(normalization_router)

@@ -1,0 +1,24 @@
+{
+  "version": "reconx-iso-subset-v1",
+  "source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+  "source_publication": {
+    "Pblshd": "2026-09-17"
+  },
+  "retrieved_on": "2026-11-10",
+  "source_sha256": "33139b438657d1cee116ba737807ea71d19d6de4b90f799a09c56f0cc6a1b0ff",
+  "exponents": {
+    "AUD": 2,
+    "BHD": 3,
+    "CAD": 2,
+    "CHF": 2,
+    "EUR": 2,
+    "GBP": 2,
+    "INR": 2,
+    "JPY": 0,
+    "KRW": 0,
+    "KWD": 3,
+    "OMR": 3,
+    "TND": 3,
+    "USD": 2
+  }
+}

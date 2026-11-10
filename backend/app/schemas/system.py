@@ -19,7 +19,7 @@ class SystemInfo(BaseModel):
     name: str
     version: str
     api_version: str = "v1"
-    stage: str = "ingestion_engine"
+    stage: str = "normalization_validation"
 
 
 class ErrorDetail(BaseModel):

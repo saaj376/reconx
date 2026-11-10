@@ -1,0 +1,2 @@
+event_type,amount,currency,occurred_at,status,event_id,transaction_id,order_id
+CAPTURE,001.2300,usd,2026-11-10T12:30:00+05:30,CAPTURED,synthetic-event-1,synthetic-txn-1,synthetic-order-1

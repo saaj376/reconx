@@ -43,3 +43,8 @@ from app.models.ingestion import (IngestionJob, ImportJob, EventRegistry, Ingest
                                  OutboxEvent, IngestionError, ReplayRecord, ProcessingAttempt)
 __all__ += ['IngestionJob', 'ImportJob', 'EventRegistry', 'IngestionDelivery',
             'OutboxEvent', 'IngestionError', 'ReplayRecord', 'ProcessingAttempt']
+
+from app.models.normalization import (ProviderMappingVersion, CurrencyMetadata, NormalizationJob,
+    NormalizationAttempt, ValidationFinding, QuarantinedRecord, QuarantineReview)
+__all__ += ['ProviderMappingVersion', 'CurrencyMetadata', 'NormalizationJob', 'NormalizationAttempt',
+            'ValidationFinding', 'QuarantinedRecord', 'QuarantineReview']

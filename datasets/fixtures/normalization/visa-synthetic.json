@@ -1,0 +1,1 @@
+{"schema_version":"visa-synthetic-v1","synthetic_record":{"event_type":"AUTHORIZATION","amount":"125","currency":"JPY","occurred_at":"2026-11-10T07:00:00Z","status":"AUTHORIZED","event_id":"synthetic-visa-event","transaction_id":"synthetic-visa-authorization","order_id":"synthetic-order"}}

@@ -1,0 +1,1 @@
+{"schema_version":"ledger-v1","entry":{"event_type":"ADJUSTMENT","amount":"-1.234","currency":"KWD","occurred_at":"2026-11-10T07:00:00Z","status":"COMPLETED","ledger_reference":"synthetic-ledger-entry","order_id":"synthetic-order"}}

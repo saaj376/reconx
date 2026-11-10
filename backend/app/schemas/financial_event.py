@@ -23,7 +23,7 @@ class FinancialEventCreate(WriteModel):
     raw_event_id: UUID
     event_type: EventType
     lifecycle_status: Literal[
-        "recorded", "pending", "completed", "failed", "reversed"
+        "recorded", "pending", "completed", "failed", "reversed", "processing", "authorized", "captured", "cancelled", "partially_refunded", "refunded", "disputed", "unknown"
     ] = "recorded"
     amount_minor: MoneyInt | None = None
     amount_decimal: ExactDecimal

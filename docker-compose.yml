@@ -21,6 +21,8 @@ services:
     environment: &backend-environment
       REDIS_URL: redis://redis:6379/0
       WEBHOOK_POLICIES: ${WEBHOOK_POLICIES:-{}}
+      NORMALIZATION_MAX_PENDING: ${NORMALIZATION_MAX_PENDING:-100000}
+      NORMALIZATION_MAX_ATTEMPTS: ${NORMALIZATION_MAX_ATTEMPTS:-5}
       INGESTION_MAX_UPLOAD_BYTES: ${INGESTION_MAX_UPLOAD_BYTES:-20971520}
       INGESTION_MAX_BATCH_ROWS: ${INGESTION_MAX_BATCH_ROWS:-100000}
       INGESTION_MAX_PENDING: ${INGESTION_MAX_PENDING:-100000}
@@ -113,6 +115,9 @@ services:
   recovery:
     <<: *ingestion-process
     command: ["python", "-m", "app.ingestion.worker", "recovery"]
+  normalizer:
+    <<: *ingestion-process
+    command: ["python", "-m", "app.normalization.dispatcher"]
 volumes:
   redis_data:
   postgres_data:

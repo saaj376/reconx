@@ -1,0 +1,1 @@
+{"schema_version":"paypal-synthetic-v1","synthetic_event":{"event_type":"REFUND","amount":"12.34","currency":"USD","occurred_at":"2026-11-10T07:00:00Z","status":"REFUNDED","event_id":"synthetic-paypal-event","transaction_id":"synthetic-paypal-refund","order_id":"synthetic-order","parent_transaction_id":"synthetic-original-capture"}}

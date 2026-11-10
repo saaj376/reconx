@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     # Provider UUID -> server-controlled verification/identity policy; secret values live in environment references.
     webhook_policies: dict[str, dict] = {}
 
+    normalization_max_pending: int = Field(default=100000, ge=1)
+    normalization_max_attempts: int = Field(default=5, ge=1, le=20)
+
     dev_api_enabled: bool = False
     dev_api_token: SecretStr | None = None
     dev_tenant_id: UUID | None = None

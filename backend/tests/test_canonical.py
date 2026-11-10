@@ -234,11 +234,11 @@ def group(service, execution, events, amount=100):
 
 def test_mapping_metadata():
     configure_mappers()
-    assert len(Base.metadata.tables) == 27
+    assert len(Base.metadata.tables) == 34
     for table in Base.metadata.tables.values():
         assert table.c.id.type.python_type is UUID
         assert not any(isinstance(c.type, Float) for c in table.c)
-        if table.name != "tenants":
+        if table.name not in ("tenants", "currency_metadata"):
             assert "tenant_id" in table.c
             assert table.c.tenant_id.nullable == (table.name == "audit_events")
         for column in table.c:
@@ -767,7 +767,7 @@ def test_fresh_upgrade_and_rollback(pg_engine):
         with engine.begin() as connection:
             config = migration_config(connection)
             command.upgrade(config, "head")
-            assert len(inspect(connection).get_table_names()) == 28
+            assert len(inspect(connection).get_table_names()) == 35
             command.downgrade(config, "0001_foundation")
             assert inspect(connection).get_table_names() == ["alembic_version"]
             command.upgrade(config, "head")

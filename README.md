@@ -1,6 +1,6 @@
 # ReconX
 
-ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 3 of 12: data ingestion engine**, on the Stage 1 foundation and Stage 2 canonical financial model. Stage 4 has not begun.
+ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 4 of 12: normalization and validation engine**, on the Stage 1 foundation and Stage 2 canonical financial model. Stage 5 has not begun.
 
 Financial truth must come from deterministic, auditable rules and source evidence. AI may investigate and explain, but must never independently determine financial truth or authorize consequential financial operations.
 
@@ -226,7 +226,7 @@ curl -i -X OPTIONS http://localhost:8000/api/v1/system/info \
 
 ## Scope and license
 
-MIT licensed. Stage 2 adds the canonical financial model and basic persistence APIs. Stage 3 adds CSV/JSON imports, generic verified webhooks, event registry, outbox, durable workers, retries and replay. No normalization pipeline, reconciliation algorithm, settlement computation, live payment integration, MCP server or AI investigator is implemented.
+MIT licensed. Stage 2 adds the canonical financial model and basic persistence APIs. Stage 3 adds CSV/JSON imports, generic verified webhooks, event registry, outbox, durable workers, retries and replay. Stage 4 adds deterministic normalization and validation. No reconciliation algorithm, settlement computation, live payment integration, MCP server or AI investigator is implemented.
 
 ## Stage 2 canonical financial architecture
 
@@ -358,4 +358,42 @@ Run all backend checks from `backend/` (the test configuration assumes that dire
 .venv/bin/python -c 'from dotenv import load_dotenv; load_dotenv("../.env", override=True); import os; os.environ["RUN_DB_TESTS"]="1"; import pytest; raise SystemExit(pytest.main(["-q"]))'
 ```
 
-Integration tests use disposable schemas in the configured PostgreSQL database and need schema/role creation privileges. Keep Redis running at `REDIS_URL`. Fault injection covers retryable dependencies, lease expiry, interrupted imports, dispatcher rollback, Redis notification loss, commit failure and dead-letter replay. See the [completion report](docs/runbooks/stage-3-verification.md) for actual results and limits. Stage 4 remains out of scope.
+Integration tests use disposable schemas in the configured PostgreSQL database and need schema/role creation privileges. Keep Redis running at `REDIS_URL`. Fault injection covers retryable dependencies, lease expiry, interrupted imports, dispatcher rollback, Redis notification loss, commit failure and dead-letter replay. See the [completion report](docs/runbooks/stage-3-verification.md) for actual results and limits. Stage 4 is documented below; Stage 5 remains out of scope.
+
+
+## Stage 4 normalization and validation
+
+The [normalization architecture](docs/architecture/normalization-architecture.md) documents adapter contracts, exact financial handling, validation rules, all APIs, four Mermaid diagrams and synthetic input/output examples. The [Stage 4 completion report](docs/runbooks/stage-4-verification.md) records executed tests and limits.
+
+```bash
+docker compose up -d --build --wait
+docker compose logs normalizer
+```
+
+The migration service applies additive migrations `0007_normalization` and `0008_normalization_guards` before the new `normalizer` starts. Completed Stage 3 event handoffs are automatically scheduled once using the provider's `adapter_type` and mapping v1. Native execution from `backend/` uses `.venv/bin/python -m app.normalization.dispatcher`; `--once` performs one bounded sweep and work pass. One process handles one job at a time; scale deliberately with `docker compose up -d --scale normalizer=2`. Pending jobs and retries are durable PostgreSQL state, independent of Redis hints.
+
+Supported contracts are `generic` (`generic-v1`, flat CSV/JSON), `internal_ledger` (`ledger-v1`, under `entry`), and explicitly **synthetic** `paypal`/`visa` mappings (`paypal-synthetic-v1`/`visa-synthetic-v1`). No real PayPal or Visa API coverage is claimed. See `datasets/fixtures/normalization/` for fixtures. Provider configuration is immutable; create a new provider configuration when changing adapter identity.
+
+Generic records require `event_type`, `amount`, `currency`, `occurred_at`, and an explicit event/transaction/payment/ledger reference. Preserve amounts as decimal strings to retain their original spelling. Example:
+
+```json
+{"event_type":"CAPTURE","amount":"001.2300","currency":"usd","occurred_at":"2026-11-10T12:30:00+05:30","status":"CAPTURED","event_id":"synthetic-event","transaction_id":"synthetic-txn","order_id":"synthetic-order"}
+```
+
+This produces `capture`, Decimal `1.2300`, minor amount `123`, currency `USD`, UTC `2026-11-10T07:00:00+00:00`, and status `captured`. Original amount, timestamp, event type, status and references remain auditable. FinancialEvent.ingested_at preserves source receipt time. Unknown statuses remain `unknown` with warnings; unsafe amounts, currencies, timestamps and event types never enter canonical storage.
+
+Amounts use Decimal without rounding, respect the pinned 0/2/3-decimal currency subset, and reject float/nonfinite/overflow/inexact values. Timezone-naive timestamps are not interpreted as UTC. Unknown or historical currencies outside the supported subset quarantine. Existing raw evidence is never edited.
+
+Operator endpoints use the same opt-in development bearer access as Stage 2/3. Schedule older/manual raw events explicitly:
+
+```bash
+curl --fail-with-body "http://localhost:8000/api/v1/normalization/events/$RAW_EVENT_ID" \
+  -H "Authorization: Bearer $DEV_API_TOKEN" -H 'Content-Type: application/json' \
+  --data '{"request_key":"<UUID>","mapping_version":"v1","reason":"Operator normalization"}'
+```
+
+Poll `/api/v1/normalization/jobs/{job_id}` and `/normalization/history/{raw_event_id}`. View provider mappings/schemas, validation rules/results, `/quarantine`, and `/data-quality/{summary,providers,errors}`. Collection responses are paginated and tenant-scoped. Batch requests support up to 100 unique raw IDs with atomic admission.
+
+Quarantine reviews permit only acknowledgment or a mapping-review decision. Reprocess with a reason, new request UUID and corrected mapping version; the original failed attempt and payload remain unchanged. Generic mapping v2 adds the explicit illustrative `SALE -> capture` alias to exercise this workflow. Only a new successful validation attempt can resolve quarantine. Rerunning identical versions reuses its canonical event while retaining a new attempt; changed versions create immutable revisions. Do not sum historical revisions as independent financial activity. Normalization does not select reconciliation truth.
+
+Run the full backend integration suite using the `.env`-loading command in the Stage 3 section. Stage 4 tests include monetary boundaries, all event types, original timestamps, synthetic provider contracts, reproducibility, immutable history, concurrent jobs, failed commit rollback, review/reprocessing and tenant isolation. Stage 5 has not been started.
