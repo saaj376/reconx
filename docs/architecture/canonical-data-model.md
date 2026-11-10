@@ -217,6 +217,78 @@ erDiagram
     match_groups ||--o{ match_group_events : "match_group_id, reconciliation_run_id"
     run_input_events ||--o{ match_group_events : "reconciliation_run_id, financial_event_id"
     tenants ||--o{ match_group_events : "tenant_id"
+    matching_policy_versions {
+        uuid id PK
+        uuid tenant_id FK
+        str name
+        str version
+        str definition_hash
+    }
+    reconciliation_executions {
+        uuid id PK
+        uuid tenant_id FK
+        uuid reconciliation_run_id FK
+        uuid policy_id FK
+        str status
+        str snapshot_hash
+    }
+    match_candidates {
+        uuid id PK
+        uuid tenant_id FK
+        uuid reconciliation_run_id FK
+        str decision
+        jsonb evidence
+        jsonb allocation_plan
+    }
+    reconciliation_results {
+        uuid id PK
+        uuid tenant_id FK
+        uuid reconciliation_run_id FK
+        uuid financial_event_id FK
+        str classification
+        bigint remaining_minor
+    }
+    match_allocations {
+        uuid id PK
+        uuid tenant_id FK
+        uuid reconciliation_run_id FK
+        uuid match_group_id FK
+        uuid candidate_id FK
+        uuid source_event_id FK
+        uuid target_event_id FK
+        bigint allocated_amount_minor
+        str currency
+        int currency_exponent
+    }
+    matching_review_decisions {
+        uuid id PK
+        uuid tenant_id FK
+        uuid candidate_id FK
+        uuid match_group_id FK
+        str action
+        str actor_id
+    }
+    reconciliation_issue_occurrences {
+        uuid id PK
+        uuid tenant_id FK
+        uuid reconciliation_run_id FK
+        uuid discrepancy_id FK
+    }
+    tenants ||--o{ matching_policy_versions : owns
+    tenants ||--o{ reconciliation_executions : owns
+    matching_policy_versions ||--o{ reconciliation_executions : pins
+    reconciliation_runs ||--o| reconciliation_executions : executes
+    reconciliation_runs ||--o{ match_candidates : evaluates
+    reconciliation_runs ||--o{ reconciliation_results : classifies
+    financial_events ||--o{ reconciliation_results : input
+    match_candidates ||--o{ match_allocations : plans
+    match_groups ||--o{ match_allocations : contains
+    financial_events ||--o{ match_allocations : source
+    financial_events ||--o{ match_allocations : target
+    match_candidates ||--o{ matching_review_decisions : reviewed
+    match_groups |o--o{ matching_review_decisions : accepted_group
+    discrepancies ||--o{ reconciliation_issue_occurrences : recurs
+    reconciliation_runs ||--o{ reconciliation_issue_occurrences : detects
 ```
 
 ## Financial representation and currency integrity
@@ -326,3 +398,6 @@ backend/tests/
 ```
 
 Frontend and all reserved Stage 1 module boundaries remain intact.
+
+
+Stage 5 adds immutable matching policies, evaluations, pair allocations, review decisions and discrepancy occurrences around the existing runs/groups. See [reconciliation engine](../reconciliation-engine.md) for global capacity semantics, background execution and versioned evidence.

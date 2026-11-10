@@ -261,7 +261,7 @@ def heartbeat(stop):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', choices=['worker', 'dispatcher', 'recovery'])
+    parser.add_argument('mode', choices=['worker', 'dispatcher', 'recovery', 'reconciliation'])
     parser.add_argument('--once', action='store_true')
     args = parser.parse_args()
     engine = get_engine()
@@ -275,7 +275,11 @@ def main():
             subscription = None
     while True:
         try:
-            if args.mode == 'dispatcher':
+            if args.mode == 'reconciliation':
+                from app.reconciliation.worker import run_one
+                if run_one(engine) and not args.once:
+                    continue
+            elif args.mode == 'dispatcher':
                 dispatch(engine)
             elif args.mode == 'recovery':
                 recover(engine)

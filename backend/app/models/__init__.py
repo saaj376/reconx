@@ -48,3 +48,8 @@ from app.models.normalization import (ProviderMappingVersion, CurrencyMetadata, 
     NormalizationAttempt, ValidationFinding, QuarantinedRecord, QuarantineReview)
 __all__ += ['ProviderMappingVersion', 'CurrencyMetadata', 'NormalizationJob', 'NormalizationAttempt',
             'ValidationFinding', 'QuarantinedRecord', 'QuarantineReview']
+
+from app.models.matching import (MatchingPolicyVersion,ReconciliationExecution,MatchCandidate,
+    ReconciliationResult,MatchAllocation,ReviewDecision,ReconciliationIssueOccurrence)
+__all__ += ['MatchingPolicyVersion','ReconciliationExecution','MatchCandidate','ReconciliationResult',
+            'MatchAllocation','ReviewDecision','ReconciliationIssueOccurrence']

@@ -14,6 +14,8 @@ def system_info(settings: Settings = Depends(get_settings)) -> SystemInfo:
 
 from app.api.entities import router as entity_router
 
+from app.api.matching import router as matching_router
+router.include_router(matching_router)
 router.include_router(entity_router)
 
 from app.api.ingestion import router as ingestion_router, webhooks

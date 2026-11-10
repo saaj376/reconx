@@ -1,8 +1,8 @@
-# ReconX system overview — foundation and canonical persistence
+# ReconX system overview — Stages 1–5
 
 ## Governing principle
 
-Financial truth comes from deterministic, auditable rules and source evidence. AI is permitted to investigate and explain evidence; it cannot independently establish financial truth or authorize consequential financial operations. Stages 1–2 provide infrastructure and financial persistence; there are no ingestion, matching, settlement computation or AI tools. See the [canonical model](canonical-data-model.md) for Stage 2 entities and safeguards.
+Financial truth comes from deterministic, auditable rules and source evidence. AI is permitted to investigate and explain evidence; it cannot independently establish financial truth or authorize consequential financial operations. Stages 1–5 provide infrastructure, canonical persistence, durable ingestion, deterministic normalization and rule-based matching. Settlement verification, anomaly detection and AI/MCP tools remain future work. See the [canonical model](canonical-data-model.md) for Stage 2 entities and safeguards.
 
 ## Components and communication
 
@@ -46,3 +46,22 @@ Future HTTP and MCP transports should call the same application services. Provid
 The database now has tenant-consistent composite relationships and explicitly scoped persistence services. Production authorization and database row-level security are not yet implemented. Stage 2 establishes tenant-scoped identifiers, source lineage, immutable evidence, exact monetary representations and auditable persistence. Later stages must add authenticated authorization, ingestion idempotency orchestration and operational state transitions before production financial processing. A shared PostgreSQL database alone is not tenant isolation.
 
 The application remains a local development foundation. Optional single-tenant bearer access protects basic Stage 2 entity APIs, but is not production authentication. Production deployment requires TLS, managed secrets, least-privilege runtime database credentials separate from migration credentials, backup/restore procedures, authorization and tenant isolation. No Redis, Celery, Kubernetes, external AI service or payment provider infrastructure is introduced.
+
+
+## Implemented pipeline through Stage 5
+
+Stage 3 preserves immutable source evidence and a transactional outbox. Stage 4 consumes completed ingestion handoffs using version-pinned mappings and writes canonical FinancialEvents or auditable quarantine. Stage 5 snapshots explicit canonical inputs, runs bounded deterministic matching through the existing background-worker entry point, and commits groups, conserved pair allocations, results, discrepancies and audit together.
+
+```mermaid
+flowchart LR
+    Sources[CSV / JSON / verified webhook] --> Ingestion[Stage 3 ingestion]
+    Ingestion --> Raw[(Immutable RawEvent + outbox)]
+    Raw --> Normalizer[Stage 4 normalizer]
+    Normalizer --> Canonical[(Canonical FinancialEvent)]
+    Normalizer --> Quarantine[Quarantine and history]
+    Canonical --> Snapshot[Stage 5 immutable run snapshot]
+    Snapshot --> Reconciler[Existing worker: reconciliation mode]
+    Reconciler --> Evidence[(Candidates / groups / pair allocations / discrepancies / audit)]
+```
+
+The one-shot Compose migration service upgrades the schema before background processes start. PostgreSQL is the durable queue; Redis remains an optional ingestion wakeup hint. The frontend remains its original shell; backend operational APIs enforce the existing opt-in development operator boundary. See [ingestion](ingestion-architecture.md), [normalization](normalization-architecture.md), and [reconciliation](../reconciliation-engine.md) for the implemented contracts and production limits.

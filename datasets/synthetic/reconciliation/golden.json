@@ -1,0 +1,1547 @@
+{
+  "label": "SYNTHETIC RECONCILIATION FIXTURES \u2014 NOT PROVIDER DATA",
+  "cases": [
+    {
+      "name": "exact_one_to_one",
+      "description": "SYNTHETIC: Identical guaranteed namespace references.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "matched",
+        "R": "matched"
+      }
+    },
+    {
+      "name": "composite",
+      "description": "SYNTHETIC: No comparable transaction ID; explicit merchant-order uniqueness contract.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ],
+        "composite_auto_accept": true,
+        "composite_unique_business_key": true,
+        "provider_pairs": [
+          [
+            "00000000-0000-0000-0000-0000000000a1",
+            "00000000-0000-0000-0000-0000000000b1"
+          ]
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "merchant_order_id": "order-unique"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "merchant_order_id": "order-unique"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "matched",
+        "R": "matched"
+      }
+    },
+    {
+      "name": "temporal",
+      "description": "SYNTHETIC: Guaranteed reference with a 60-second reporting delay.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:01:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "matched",
+        "R": "matched"
+      }
+    },
+    {
+      "name": "different_references",
+      "description": "SYNTHETIC: Same amount/order cannot override conflicting comparable transaction IDs.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "different",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "conflict",
+        "R": "conflict"
+      }
+    },
+    {
+      "name": "ambiguous",
+      "description": "SYNTHETIC: Two plausible targets; do not break ties.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "ambiguous",
+        "R1": "ambiguous",
+        "R2": "ambiguous"
+      }
+    },
+    {
+      "name": "split_capture",
+      "description": "SYNTHETIC: One authorization explicitly relates to two capture parts.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "parent_transaction_reference",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": true
+          }
+        ],
+        "allow_batch": true,
+        "allowed_event_pairs": [
+          [
+            "authorization",
+            "capture"
+          ]
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "authorization",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "authorized",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "auth-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 30,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "cap-1",
+            "parent_transaction_reference": "auth-1"
+          },
+          "available_minor": 30
+        },
+        {
+          "id": "R2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 70,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "cap-2",
+            "parent_transaction_reference": "auth-1"
+          },
+          "available_minor": 70
+        }
+      ],
+      "expected_classifications": {
+        "L": "matched",
+        "R1": "matched",
+        "R2": "matched"
+      }
+    },
+    {
+      "name": "transactions_to_settlement",
+      "description": "SYNTHETIC: Two declared components to one settlement, without net/fee calculations.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "settlement_batch_reference",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": true
+          }
+        ],
+        "allow_batch": true,
+        "allowed_event_pairs": [
+          [
+            "capture",
+            "settlement"
+          ]
+        ]
+      },
+      "records": [
+        {
+          "id": "L1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 30,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "t1",
+            "settlement_batch_reference": "s1"
+          },
+          "available_minor": 30
+        },
+        {
+          "id": "L2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 70,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "t2",
+            "settlement_batch_reference": "s1"
+          },
+          "available_minor": 70
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "settlement",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "completed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "s1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L1": "matched",
+        "L2": "matched",
+        "R": "matched"
+      }
+    },
+    {
+      "name": "payout_to_settlements",
+      "description": "SYNTHETIC: One payout explicitly names its settlement pool.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "payout_reference",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": true
+          }
+        ],
+        "allow_batch": true,
+        "allowed_event_pairs": [
+          [
+            "payout",
+            "settlement"
+          ]
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "payout",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "completed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "p1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "settlement",
+          "amount_minor": 40,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "completed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "s1",
+            "payout_reference": "p1"
+          },
+          "available_minor": 40
+        },
+        {
+          "id": "R2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "settlement",
+          "amount_minor": 60,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "completed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "s2",
+            "payout_reference": "p1"
+          },
+          "available_minor": 60
+        }
+      ],
+      "expected_classifications": {
+        "L": "matched",
+        "R1": "matched",
+        "R2": "matched"
+      }
+    },
+    {
+      "name": "settlement_split_payout",
+      "description": "SYNTHETIC: One settlement paid through multiple declared payout observations.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "settlement_batch_reference",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": true
+          }
+        ],
+        "allow_batch": true,
+        "allowed_event_pairs": [
+          [
+            "settlement",
+            "payout"
+          ]
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "settlement",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "completed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "s1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "payout",
+          "amount_minor": 40,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "completed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "p1",
+            "settlement_batch_reference": "s1"
+          },
+          "available_minor": 40
+        },
+        {
+          "id": "R2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "payout",
+          "amount_minor": 60,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "completed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "p2",
+            "settlement_batch_reference": "s1"
+          },
+          "available_minor": 60
+        }
+      ],
+      "expected_classifications": {
+        "L": "matched",
+        "R1": "matched",
+        "R2": "matched"
+      }
+    },
+    {
+      "name": "partial_refund",
+      "description": "SYNTHETIC: Refund retains its explicit original capture relationship.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "parent_transaction_reference",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ],
+        "allow_partial": true,
+        "allowed_event_pairs": [
+          [
+            "capture",
+            "refund"
+          ]
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "refund",
+          "amount_minor": 20,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "refunded",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "refund-1",
+            "parent_transaction_reference": "activity-1"
+          },
+          "available_minor": 20
+        }
+      ],
+      "expected_classifications": {
+        "L": "partially_matched",
+        "R": "matched"
+      }
+    },
+    {
+      "name": "reversal",
+      "description": "SYNTHETIC: Two reversal observations preserve parent references.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture_reversal",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "reversed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "rev-1",
+            "parent_transaction_reference": "original"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture_reversal",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "reversed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "rev-1",
+            "parent_transaction_reference": "original"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "matched",
+        "R": "matched"
+      }
+    },
+    {
+      "name": "duplicate_source",
+      "description": "SYNTHETIC: Duplicate stable source transaction identity remains ambiguous.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "L2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L1": "ambiguous",
+        "L2": "ambiguous",
+        "R": "ambiguous"
+      }
+    },
+    {
+      "name": "currency_mismatch",
+      "description": "SYNTHETIC: An exact ID cannot override currency.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "EUR",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "conflict",
+        "R": "conflict"
+      }
+    },
+    {
+      "name": "amount_mismatch",
+      "description": "SYNTHETIC: No tolerance is configured.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 99,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 99
+        }
+      ],
+      "expected_classifications": {
+        "L": "conflict",
+        "R": "conflict"
+      }
+    },
+    {
+      "name": "missing_internal_ledger",
+      "description": "SYNTHETIC: No target dataset records exist.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "unmatched"
+      }
+    },
+    {
+      "name": "missing_provider",
+      "description": "SYNTHETIC: No source dataset records exist.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "R": "unmatched"
+      }
+    },
+    {
+      "name": "fully_allocated",
+      "description": "SYNTHETIC: An exhausted source is excluded.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 0,
+          "exclusion": "fully_allocated"
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "excluded",
+        "R": "unmatched"
+      }
+    },
+    {
+      "name": "overallocation_prevention",
+      "description": "SYNTHETIC: A declared pool has only 100 available against 120 requested.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "settlement_batch_reference",
+            "target_field": "settlement_batch_reference",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": true
+          }
+        ],
+        "allow_batch": true,
+        "allow_partial": true
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "settlement_batch_reference": "pool"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 60,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "settlement_batch_reference": "pool"
+          },
+          "available_minor": 60
+        },
+        {
+          "id": "R2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 60,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "settlement_batch_reference": "pool"
+          },
+          "available_minor": 60
+        }
+      ],
+      "expected_classifications": {
+        "L": "matched",
+        "R1": "matched",
+        "R2": "partially_matched"
+      }
+    },
+    {
+      "name": "cross_tenant",
+      "description": "SYNTHETIC: A high-scoring reference cannot bridge tenants.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000002",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "conflict",
+        "R": "conflict"
+      }
+    },
+    {
+      "name": "lifecycle_conflict",
+      "description": "SYNTHETIC: A reversal is not an ordinary capture.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture_reversal",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "reversed",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "conflict",
+        "R": "conflict"
+      }
+    },
+    {
+      "name": "many_to_many",
+      "description": "SYNTHETIC: Explicit pool identity; waterfall allocations are representation, not guessed individual identity.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "settlement_batch_reference",
+            "target_field": "settlement_batch_reference",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": true
+          }
+        ],
+        "allow_batch": true
+      },
+      "records": [
+        {
+          "id": "L1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 30,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "settlement_batch_reference": "pool"
+          },
+          "available_minor": 30
+        },
+        {
+          "id": "L2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 70,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "settlement_batch_reference": "pool"
+          },
+          "available_minor": 70
+        },
+        {
+          "id": "R1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 40,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "settlement_batch_reference": "pool"
+          },
+          "available_minor": 40
+        },
+        {
+          "id": "R2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 60,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "settlement_batch_reference": "pool"
+          },
+          "available_minor": 60
+        }
+      ],
+      "expected_classifications": {
+        "L1": "matched",
+        "L2": "matched",
+        "R1": "matched",
+        "R2": "matched"
+      }
+    },
+    {
+      "name": "search_budget",
+      "description": "SYNTHETIC: Do not pick an early winner from a truncated candidate set.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ],
+        "max_candidates_per_record": 1
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R1",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R2",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "provider_transaction_id": "activity-1",
+            "merchant_order_id": "order-1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "pending_review",
+        "R1": "pending_review",
+        "R2": "pending_review"
+      }
+    },
+    {
+      "name": "weak_composite",
+      "description": "SYNTHETIC: Amount/order/time without a declared unique business key needs review.",
+      "policy": {
+        "bridges": [
+          {
+            "source_provider_id": "00000000-0000-0000-0000-0000000000a1",
+            "target_provider_id": "00000000-0000-0000-0000-0000000000b1",
+            "source_field": "provider_transaction_id",
+            "target_field": "provider_transaction_id",
+            "namespace": "synthetic-explicit-shared-id",
+            "guaranteed": true,
+            "batch_identity": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "id": "L",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000a1",
+          "side": "left",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "merchant_order_id": "o1"
+          },
+          "available_minor": 100
+        },
+        {
+          "id": "R",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "provider_id": "00000000-0000-0000-0000-0000000000b1",
+          "side": "right",
+          "event_type": "capture",
+          "amount_minor": 100,
+          "currency": "USD",
+          "exponent": 2,
+          "occurred_at": "2026-11-10T07:00:00+00:00",
+          "lifecycle_status": "captured",
+          "validation_status": "valid",
+          "references": {
+            "merchant_order_id": "o1"
+          },
+          "available_minor": 100
+        }
+      ],
+      "expected_classifications": {
+        "L": "pending_review",
+        "R": "pending_review"
+      }
+    }
+  ]
+}

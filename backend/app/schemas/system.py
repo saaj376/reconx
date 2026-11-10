@@ -19,7 +19,7 @@ class SystemInfo(BaseModel):
     name: str
     version: str
     api_version: str = "v1"
-    stage: str = "normalization_validation"
+    stage: str = "deterministic_reconciliation"
 
 
 class ErrorDetail(BaseModel):

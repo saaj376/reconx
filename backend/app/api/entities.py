@@ -51,7 +51,7 @@ from app.services.persistence import (
 router = APIRouter(tags=["development entity management"])
 
 
-def register(path: str, model, read_schema, create_schema=None, patch_schema=None):
+def register(path: str, model, read_schema, create_schema=None, patch_schema=None, *, read_routes=True):
     """Keep route schemas concrete while sharing identical pagination/transaction mechanics."""
 
     def list_records(
@@ -92,20 +92,21 @@ def register(path: str, model, read_schema, create_schema=None, patch_schema=Non
             Persistence(db, context).get(model, record_id)
         )
 
-    router.add_api_route(
-        path,
-        list_records,
-        methods=["GET"],
-        response_model=Page[read_schema],
-        name=f"list_{model.__tablename__}",
-    )
-    router.add_api_route(
-        path + "/{record_id}",
-        get_record,
-        methods=["GET"],
-        response_model=read_schema,
-        name=f"get_{model.__tablename__}",
-    )
+    if read_routes:
+        router.add_api_route(
+            path,
+            list_records,
+            methods=["GET"],
+            response_model=Page[read_schema],
+            name=f"list_{model.__tablename__}",
+        )
+        router.add_api_route(
+            path + "/{record_id}",
+            get_record,
+            methods=["GET"],
+            response_model=read_schema,
+            name=f"get_{model.__tablename__}",
+        )
     if create_schema:
 
         def create_record(
@@ -189,13 +190,14 @@ register(
 register("/ledger", m.LedgerEntry, LedgerEntryRead)
 # The write operation is an atomic journal; individual lines cannot be posted independently.
 register("/ledger-journals", m.LedgerJournal, LedgerJournalRead, LedgerJournalCreate)
-register("/match-groups", m.MatchGroup, MatchGroupRead, MatchGroupCreate)
+register("/match-groups", m.MatchGroup, MatchGroupRead, MatchGroupCreate, read_routes=False)
 register(
     "/discrepancies",
     m.Discrepancy,
     DiscrepancyRead,
     DiscrepancyCreate,
     DiscrepancyPatch,
+    read_routes=False,
 )
 register(
     "/reconciliation-runs",

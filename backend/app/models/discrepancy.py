@@ -9,7 +9,10 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
 )
+from sqlalchemy.dialects.postgresql import JSONB
+from typing import Any
 from sqlalchemy.orm import Mapped, mapped_column
 from app.models.base import (
     Base,
@@ -27,6 +30,11 @@ from app.models.enums import DiscrepancyCategory
 
 class Discrepancy(Identity, Updated, TenantOwned, Base):
     __tablename__ = "discrepancies"
+    deduplication_key: Mapped[str | None] = mapped_column(String(64))
+    discrepancy_type: Mapped[str | None] = mapped_column(String(50))
+    rule_id: Mapped[str | None] = mapped_column(String(100))
+    rule_version: Mapped[str | None] = mapped_column(String(40))
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, server_default='{}')
     match_group_id: Mapped[UUID | None]
     reconciliation_run_id: Mapped[UUID]
     category: Mapped[str] = mapped_column(String(40))
@@ -40,6 +48,7 @@ class Discrepancy(Identity, Updated, TenantOwned, Base):
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     __table_args__ = (
         *scoped("discrepancies"),
+        UniqueConstraint("tenant_id", "deduplication_key"),
         *money_constraints(),
         fk("reconciliation_runs", "reconciliation_run_id"),
         fk("match_groups", "match_group_id", "reconciliation_run_id"),

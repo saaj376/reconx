@@ -1,6 +1,6 @@
 # ReconX
 
-ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 4 of 12: normalization and validation engine**, on the Stage 1 foundation and Stage 2 canonical financial model. Stage 5 has not begun.
+ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 5 of 12: deterministic reconciliation and matching engine**, on the Stage 1 foundation and Stage 2 canonical financial model. Stage 6 has not begun.
 
 Financial truth must come from deterministic, auditable rules and source evidence. AI may investigate and explain, but must never independently determine financial truth or authorize consequential financial operations.
 
@@ -226,7 +226,7 @@ curl -i -X OPTIONS http://localhost:8000/api/v1/system/info \
 
 ## Scope and license
 
-MIT licensed. Stage 2 adds the canonical financial model and basic persistence APIs. Stage 3 adds CSV/JSON imports, generic verified webhooks, event registry, outbox, durable workers, retries and replay. Stage 4 adds deterministic normalization and validation. No reconciliation algorithm, settlement computation, live payment integration, MCP server or AI investigator is implemented.
+MIT licensed. Stage 2 adds the canonical financial model and basic persistence APIs. Stage 3 adds CSV/JSON imports, generic verified webhooks, event registry, outbox, durable workers, retries and replay. Stage 4 adds deterministic normalization and validation. Stage 5 adds deterministic matching and conserved allocations. No settlement verification, live payment integration, MCP server or AI investigator is implemented.
 
 ## Stage 2 canonical financial architecture
 
@@ -358,7 +358,7 @@ Run all backend checks from `backend/` (the test configuration assumes that dire
 .venv/bin/python -c 'from dotenv import load_dotenv; load_dotenv("../.env", override=True); import os; os.environ["RUN_DB_TESTS"]="1"; import pytest; raise SystemExit(pytest.main(["-q"]))'
 ```
 
-Integration tests use disposable schemas in the configured PostgreSQL database and need schema/role creation privileges. Keep Redis running at `REDIS_URL`. Fault injection covers retryable dependencies, lease expiry, interrupted imports, dispatcher rollback, Redis notification loss, commit failure and dead-letter replay. See the [completion report](docs/runbooks/stage-3-verification.md) for actual results and limits. Stage 4 is documented below; Stage 5 remains out of scope.
+Integration tests use disposable schemas in the configured PostgreSQL database and need schema/role creation privileges. Keep Redis running at `REDIS_URL`. Fault injection covers retryable dependencies, lease expiry, interrupted imports, dispatcher rollback, Redis notification loss, commit failure and dead-letter replay. See the [completion report](docs/runbooks/stage-3-verification.md) for actual results and limits. Stage 4 is documented below; Stage 5 is documented below; Stage 6 remains out of scope.
 
 
 ## Stage 4 normalization and validation
@@ -396,4 +396,32 @@ Poll `/api/v1/normalization/jobs/{job_id}` and `/normalization/history/{raw_even
 
 Quarantine reviews permit only acknowledgment or a mapping-review decision. Reprocess with a reason, new request UUID and corrected mapping version; the original failed attempt and payload remain unchanged. Generic mapping v2 adds the explicit illustrative `SALE -> capture` alias to exercise this workflow. Only a new successful validation attempt can resolve quarantine. Rerunning identical versions reuses its canonical event while retaining a new attempt; changed versions create immutable revisions. Do not sum historical revisions as independent financial activity. Normalization does not select reconciliation truth.
 
-Run the full backend integration suite using the `.env`-loading command in the Stage 3 section. Stage 4 tests include monetary boundaries, all event types, original timestamps, synthetic provider contracts, reproducibility, immutable history, concurrent jobs, failed commit rollback, review/reprocessing and tenant isolation. Stage 5 has not been started.
+Run the full backend integration suite using the `.env`-loading command in the Stage 3 section. Stage 4 tests include monetary boundaries, all event types, original timestamps, synthetic provider contracts, reproducibility, immutable history, concurrent jobs, failed commit rollback, review/reprocessing and tenant isolation. Stage 5 is documented below; Stage 6 has not been started.
+
+
+## Stage 5 deterministic reconciliation and matching
+
+The [reconciliation engine guide](docs/reconciliation-engine.md) describes policy/namespace configuration, six matching capabilities, immutable snapshots, global allocation capacity, review, discrepancies, APIs and performance limits. See the [Stage 5 verification report](docs/runbooks/stage-5-verification.md) and [synthetic golden dataset](datasets/synthetic/reconciliation/golden.json).
+
+```bash
+docker compose up -d --build --wait
+docker compose logs reconciler
+```
+
+Migration `0009_matching` adds seven workflow/evidence tables around the existing runs, input manifests, match groups, members, discrepancies and audit records. The reconciler uses the existing Stage 3 worker entry point. Native execution from `backend/`:
+
+```bash
+.venv/bin/python -m app.ingestion.worker reconciliation
+```
+
+Create a run through `POST /api/v1/reconciliation/runs` with an idempotent request UUID, explicit source/target Stage 4 canonical event IDs, named datasets and a versioned policy. Then `POST /api/v1/reconciliation/runs/{run_id}/execute`; matching runs in the background. Either dataset may be empty to represent missing records. Poll run summary/results/candidates, match-group evidence, discrepancies and `/reviews/pending` using the existing development operator bearer token.
+
+Exact cross-provider references require explicit guaranteed namespace bridges; identical-looking IDs are insufficient. Composite automatic matching requires a declared unique business key and provider pairs. Temporal windows never replace financial constraints. Partial/batch matching requires explicit policy permissions and, for pools, a declared batch identity. Multiple plausible or duplicated stable candidates remain ambiguous. Candidate/search limits fail closed.
+
+All allocations use exact integer minor units. PostgreSQL constraints prevent cross-currency/tenant links, over-allocation and non-conserving group members. Global capacity cannot be reset by another policy or allocation-scope label. Repeated requests reuse their historical run; specify a new `snapshot_revision` UUID to deliberately capture fresh available balances. Stale concurrent snapshots produce conflicts rather than forced matches.
+
+Reviews accept, reject or defer a frozen candidate using only a request key and reviewer comments. No reviewed amounts, currencies or source data are editable. Initial decisions remain immutable; effective result fields show later accepted allocations. Discrepancies are deduplicated with per-run occurrence history.
+
+The golden dataset covers 23 clearly synthetic scenarios, including exact/composite/temporal matching, splits, partial refunds, settlements/payout pools, many-to-many, ambiguity, mismatches, missing records, duplicate identities, exhausted balances and tenant violations. Tests also check order independence, exact conservation properties, concurrent runs, direct SQL capacity protection and worker failure recovery. Run the full integration suite using the `.env`-loading command documented above.
+
+Only canonical Stage 4 observations are reconciliation inputs; native settlement/payout/ledger evidence must first be represented through normalization. No subset guessing, financial integrity/fee/net/reserve computation, anomaly detection, AI/MCP features, production provider integration or movement of money is included. Stage 6 remains unimplemented.
