@@ -244,3 +244,69 @@ erDiagram
     match_groups |o--o{ matching_review_decisions : accepted_group
     discrepancies ||--o{ reconciliation_issue_occurrences : recurs
     reconciliation_runs ||--o{ reconciliation_issue_occurrences : detects
+
+    financial_verification_policies {
+        uuid id PK
+        uuid tenant_id FK
+        str name
+        str version
+        jsonb definition
+        str definition_hash
+    }
+    fee_policies {
+        uuid id PK
+        uuid tenant_id FK
+        uuid provider_id FK
+        str rule_id
+        str version
+        timestamptz effective_from
+        timestamptz effective_to
+        jsonb definition
+    }
+    financial_verification_runs {
+        uuid id PK
+        uuid tenant_id FK
+        uuid reconciliation_run_id FK
+        uuid policy_id FK
+        uuid request_key UK
+        jsonb snapshot
+        str snapshot_hash
+        str scope
+        str status
+        str verification_status
+        jsonb statistics
+    }
+    financial_verification_results {
+        uuid id PK
+        uuid tenant_id FK
+        uuid verification_run_id FK
+        uuid reconciliation_run_id FK
+        str rule_id
+        str rule_version
+        str status
+        numeric expected_amount
+        numeric observed_amount
+        numeric difference
+        str amount_unit
+        jsonb evidence
+    }
+    financial_discrepancy_evidence {
+        uuid id PK
+        uuid tenant_id FK
+        uuid verification_run_id FK
+        uuid result_id FK
+        uuid discrepancy_id FK
+    }
+    tenants ||--o{ financial_verification_policies : owns
+    providers ||--o{ fee_policies : prices
+    financial_verification_policies ||--o{ financial_verification_runs : pins
+    reconciliation_runs ||--o{ financial_verification_runs : verifies
+    financial_verification_runs ||--o{ financial_verification_results : evaluates
+    financial_verification_runs ||--o{ financial_discrepancy_evidence : preserves
+    financial_verification_results ||--o| financial_discrepancy_evidence : explains
+    discrepancies ||--o{ financial_discrepancy_evidence : recurs
+    raw_events |o--o{ settlement_batches : source_statement
+    raw_events |o--o{ payouts : source_payout
+    financial_events |o--o{ ledger_entries : posting_source
+    ledger_journals |o--o{ ledger_journals : reverses
+    payouts |o--o{ payouts : reverses

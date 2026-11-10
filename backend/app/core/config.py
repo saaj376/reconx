@@ -46,6 +46,10 @@ class Settings(BaseSettings):
     reconciliation_poll_batch: int = Field(default=100, ge=1, le=1000)
     reconciliation_max_attempts: int = Field(default=5, ge=1, le=20)
 
+    financial_verification_max_pending: int = Field(default=10000, ge=1)
+    financial_verification_poll_batch: int = Field(default=100, ge=1, le=1000)
+    financial_verification_max_attempts: int = Field(default=5, ge=1, le=20)
+
     dev_api_enabled: bool = False
     dev_api_token: SecretStr | None = None
     dev_tenant_id: UUID | None = None

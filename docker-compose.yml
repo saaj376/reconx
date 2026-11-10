@@ -21,6 +21,9 @@ services:
     environment: &backend-environment
       REDIS_URL: redis://redis:6379/0
       WEBHOOK_POLICIES: ${WEBHOOK_POLICIES:-{}}
+      FINANCIAL_VERIFICATION_MAX_PENDING: ${FINANCIAL_VERIFICATION_MAX_PENDING:-10000}
+      FINANCIAL_VERIFICATION_POLL_BATCH: ${FINANCIAL_VERIFICATION_POLL_BATCH:-100}
+      FINANCIAL_VERIFICATION_MAX_ATTEMPTS: ${FINANCIAL_VERIFICATION_MAX_ATTEMPTS:-5}
       RECONCILIATION_MAX_PENDING: ${RECONCILIATION_MAX_PENDING:-10000}
       RECONCILIATION_POLL_BATCH: ${RECONCILIATION_POLL_BATCH:-100}
       RECONCILIATION_MAX_ATTEMPTS: ${RECONCILIATION_MAX_ATTEMPTS:-5}
@@ -124,6 +127,9 @@ services:
   reconciler:
     <<: *ingestion-process
     command: ["python", "-m", "app.ingestion.worker", "reconciliation"]
+  financial-verifier:
+    <<: *ingestion-process
+    command: ["python", "-m", "app.ingestion.worker", "financial-integrity"]
 volumes:
   redis_data:
   postgres_data:

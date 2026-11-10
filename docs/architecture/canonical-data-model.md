@@ -401,3 +401,10 @@ Frontend and all reserved Stage 1 module boundaries remain intact.
 
 
 Stage 5 adds immutable matching policies, evaluations, pair allocations, review decisions and discrepancy occurrences around the existing runs/groups. See [reconciliation engine](../reconciliation-engine.md) for global capacity semantics, background execution and versioned evidence.
+
+
+## Stage 6 schema extensions
+
+The current schema contains 46 application tables (plus alembic_version), including five financial verification tables: financial_verification_policies, fee_policies, financial_verification_runs, financial_verification_results and financial_discrepancy_evidence. The [standalone ER diagram](canonical-data-model.mmd) includes them and source/reversal relationships. All tenant links use the existing composite key design. No duplicate FinancialEvent, settlement, payout, journal, reserve ledger or discrepancy entity is created.
+
+Migration 0010 adds immutable source-document links and nullable reversal/chargeback/reserve amounts to settlements, explicit payout adjustments/reversal provenance, journal posting/reversal state and line-to-event lineage. Default journal state is recorded; NULL source components remain unknown. Versioned policy/check/evidence inputs are append-only. Mutable run execution fields do not permit changing pinned snapshots. Financial result NUMERIC values explicitly use minor-unit denomination, while source minor amounts remain BIGINT. Full details: [Stage 6 financial integrity](../financial-integrity.md).

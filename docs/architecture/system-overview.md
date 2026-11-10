@@ -1,8 +1,8 @@
-# ReconX system overview — Stages 1–5
+# ReconX system overview — Stages 1–6
 
 ## Governing principle
 
-Financial truth comes from deterministic, auditable rules and source evidence. AI is permitted to investigate and explain evidence; it cannot independently establish financial truth or authorize consequential financial operations. Stages 1–5 provide infrastructure, canonical persistence, durable ingestion, deterministic normalization and rule-based matching. Settlement verification, anomaly detection and AI/MCP tools remain future work. See the [canonical model](canonical-data-model.md) for Stage 2 entities and safeguards.
+Financial truth comes from deterministic, auditable rules and source evidence. AI is permitted to investigate and explain evidence; it cannot independently establish financial truth or authorize consequential financial operations. Stages 1–6 provide infrastructure, canonical persistence, durable ingestion, deterministic normalization and rule-based matching. Stage 6 adds financial verification; anomaly detection and AI/MCP remain future work. See the [canonical model](canonical-data-model.md) for Stage 2 entities and safeguards.
 
 ## Components and communication
 
@@ -45,7 +45,7 @@ Future HTTP and MCP transports should call the same application services. Provid
 
 The database now has tenant-consistent composite relationships and explicitly scoped persistence services. Production authorization and database row-level security are not yet implemented. Stage 2 establishes tenant-scoped identifiers, source lineage, immutable evidence, exact monetary representations and auditable persistence. Later stages must add authenticated authorization, ingestion idempotency orchestration and operational state transitions before production financial processing. A shared PostgreSQL database alone is not tenant isolation.
 
-The application remains a local development foundation. Optional single-tenant bearer access protects basic Stage 2 entity APIs, but is not production authentication. Production deployment requires TLS, managed secrets, least-privilege runtime database credentials separate from migration credentials, backup/restore procedures, authorization and tenant isolation. No Redis, Celery, Kubernetes, external AI service or payment provider infrastructure is introduced.
+The application remains a local development foundation. Optional single-tenant bearer access protects basic Stage 2 entity APIs, but is not production authentication. Production deployment requires TLS, managed secrets, least-privilege runtime database credentials separate from migration credentials, backup/restore procedures, authorization and tenant isolation. Redis provides ingestion wakeup hints; PostgreSQL is the durable job store. No Celery, Kubernetes, external AI service or live payment provider infrastructure is introduced.
 
 
 ## Implemented pipeline through Stage 5
@@ -65,3 +65,22 @@ flowchart LR
 ```
 
 The one-shot Compose migration service upgrades the schema before background processes start. PostgreSQL is the durable queue; Redis remains an optional ingestion wakeup hint. The frontend remains its original shell; backend operational APIs enforce the existing opt-in development operator boundary. See [ingestion](ingestion-architecture.md), [normalization](normalization-architecture.md), and [reconciliation](../reconciliation-engine.md) for the implemented contracts and production limits.
+
+
+## Stage 6 financial verification
+
+Reconciliation matches are relationship evidence, not financial certification. Stage 6 pins a tenant-scoped snapshot of matching allocations, canonical lifecycle observations, native settlements/payouts/journals, currency metadata and explicit versioned fee/equation policies. The existing worker entry point gains financial-integrity mode. Pure exact checks commit immutable results, discrepancy occurrences, audit and final status together. Missing financial evidence blocks VERIFIED. No original source or allocation is modified.
+
+```mermaid
+flowchart LR
+    Matched[Stage 5 relationship matches] --> Snapshot[Immutable financial source snapshot]
+    Native[Settlement / payout / ledger evidence] --> Snapshot
+    Policies[Versioned rules and exact currency metadata] --> Snapshot
+    Snapshot --> Queue[(PostgreSQL verification queue)]
+    Queue --> Worker[financial-verifier]
+    Worker --> Rules[24 deterministic rule families]
+    Rules --> History[(Checks / discrepancies / audit / status)]
+    History --> API[Authorized financial integrity APIs]
+```
+
+See [financial integrity](../financial-integrity.md), [Stage 6 verification](../runbooks/stage-6-verification.md) and [measured synthetic performance](../../reports/benchmarks/financial-integrity.md). The frontend foundation remains unchanged. Financial matching and verification stay deterministic; Stage 7 and later features are not introduced.

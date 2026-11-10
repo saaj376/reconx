@@ -1,0 +1,44 @@
+{
+  "label": "SYNTHETIC Stage 6 local API + separate Docker financial-verifier worker smoke",
+  "cases": [
+    {
+      "tenant_id": "d51dc094-35cf-4fac-8866-c915567d8e37",
+      "verification_run_id": "5c64a6ae-1cb7-4bd9-9b55-0690b1db87ac",
+      "expected_status": "VERIFIED",
+      "actual_status": "VERIFIED",
+      "statistics": {
+        "checks_failed": 0,
+        "checks_passed": 56,
+        "checks_skipped": 0,
+        "rules_evaluated": 56,
+        "records_examined": 7,
+        "checks_not_verifiable": 0,
+        "discrepancies_generated": 0
+      },
+      "request_idempotent": true,
+      "source_amount_unchanged": true,
+      "matching_status": "verified",
+      "matching_semantics": "relationship_only"
+    },
+    {
+      "tenant_id": "4ab6f757-eefb-4235-a687-b6cb399506d5",
+      "verification_run_id": "4e5dcbd5-c29e-4e17-ba80-ad8a9b2af75d",
+      "expected_status": "FAILED",
+      "actual_status": "FAILED",
+      "statistics": {
+        "checks_failed": 1,
+        "checks_passed": 55,
+        "checks_skipped": 0,
+        "rules_evaluated": 56,
+        "records_examined": 7,
+        "checks_not_verifiable": 0,
+        "discrepancies_generated": 1
+      },
+      "request_idempotent": true,
+      "source_amount_unchanged": true,
+      "matching_status": "verified",
+      "matching_semantics": "relationship_only"
+    }
+  ],
+  "timestamp": "2026-11-10T19:31:40.685483+00:00"
+}

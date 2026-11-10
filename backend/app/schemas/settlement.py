@@ -17,6 +17,7 @@ from app.schemas.common import (
 
 class SettlementCreate(WriteModel):
     provider_id: UUID
+    raw_event_id: UUID | None = None
     external_batch_reference: Name
     settlement_period_start: AwareDatetime
     settlement_period_end: AwareDatetime
@@ -25,6 +26,13 @@ class SettlementCreate(WriteModel):
     tax_amount_minor: NonnegativeMoney
     refund_amount_minor: NonnegativeMoney
     adjustment_amount_minor: MoneyInt
+    chargeback_amount_minor: NonnegativeMoney | None = None
+    chargeback_reversal_amount_minor: NonnegativeMoney | None = None
+    capture_reversal_amount_minor: NonnegativeMoney | None = None
+    refund_reversal_amount_minor: NonnegativeMoney | None = None
+    reserve_amount_minor: NonnegativeMoney | None = None
+    reserve_release_amount_minor: NonnegativeMoney | None = None
+    reserve_adjustment_amount_minor: MoneyInt | None = None
     net_amount_minor: NonnegativeMoney
     currency: Currency
     currency_exponent: Exponent
@@ -44,7 +52,7 @@ class SettlementRead(ReadModel, SettlementCreate):
 class SettlementAllocationCreate(WriteModel):
     settlement_batch_id: UUID
     financial_event_id: UUID
-    component: Literal["gross", "fee", "tax", "refund", "adjustment", "net"]
+    component: Literal["gross", "fee", "tax", "refund", "adjustment", "net", "chargeback", "chargeback_reversal", "capture_reversal", "refund_reversal", "reserve", "reserve_release", "reserve_adjustment"]
     allocated_amount_minor: PositiveMoney
     currency: Currency
     currency_exponent: Exponent

@@ -18,6 +18,11 @@ class MatchingPolicyVersion(Identity,TenantOwned,Base):
     __table_args__=(*scoped(__tablename__),UniqueConstraint('tenant_id','name','version'))
 
 class ReconciliationExecution(Identity,TenantOwned,Base):
+    @property
+    def financial_verification_status(self):
+        from app.financial_integrity.projections import latest_financial_status
+        return latest_financial_status(self)
+
     __tablename__='reconciliation_executions'
     reconciliation_run_id: Mapped[UUID]
     policy_id: Mapped[UUID]

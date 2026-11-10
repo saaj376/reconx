@@ -53,3 +53,7 @@ from app.models.matching import (MatchingPolicyVersion,ReconciliationExecution,M
     ReconciliationResult,MatchAllocation,ReviewDecision,ReconciliationIssueOccurrence)
 __all__ += ['MatchingPolicyVersion','ReconciliationExecution','MatchCandidate','ReconciliationResult',
             'MatchAllocation','ReviewDecision','ReconciliationIssueOccurrence']
+
+from app.models.integrity import (FinancialVerificationPolicy,FeePolicy,FinancialVerificationRun,
+    FinancialVerificationResult,FinancialDiscrepancyEvidence)
+__all__ += ['FinancialVerificationPolicy','FeePolicy','FinancialVerificationRun','FinancialVerificationResult','FinancialDiscrepancyEvidence']

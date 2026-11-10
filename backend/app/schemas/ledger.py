@@ -16,6 +16,7 @@ from app.schemas.common import (
 
 class LedgerLine(WriteModel):
     raw_event_id: UUID | None = None
+    financial_event_id: UUID | None = None
     account_reference: Name
     debit_minor: NonnegativeMoney
     credit_minor: NonnegativeMoney
@@ -33,6 +34,8 @@ class LedgerLine(WriteModel):
 
 
 class LedgerJournalCreate(WriteModel):
+    posting_status: Literal["recorded", "pending", "completed", "failed"] = "recorded"
+    reversal_of_id: UUID | None = None
     transaction_reference: Name
     currency: Currency
     currency_exponent: Exponent
@@ -55,6 +58,8 @@ class LedgerEntryRead(ReadModel, LedgerLine):
 
 
 class LedgerJournalRead(ReadModel):
+    posting_status: str
+    reversal_of_id: UUID | None
     transaction_reference: str
     currency: str
     currency_exponent: int

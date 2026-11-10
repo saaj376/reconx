@@ -7,6 +7,7 @@ from app.schemas.common import (
     Currency,
     Exponent,
     Name,
+    MoneyInt,
     NonnegativeMoney,
     PositiveMoney,
     ReadModel,
@@ -16,6 +17,10 @@ from app.schemas.common import (
 
 class PayoutCreate(WriteModel):
     provider_id: UUID
+    raw_event_id: UUID | None = None
+    reversal_of_id: UUID | None = None
+    adjustment_amount_minor: MoneyInt | None = None
+    adjustment_reason: str | None = None
     external_payout_reference: Name
     destination_reference: Name
     amount_minor: NonnegativeMoney

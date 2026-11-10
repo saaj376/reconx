@@ -24,6 +24,10 @@ from app.models.base import (
 class Payout(Identity, TenantOwned, Base):
     __tablename__ = "payouts"
     provider_id: Mapped[UUID]
+    raw_event_id: Mapped[UUID | None]
+    reversal_of_id: Mapped[UUID | None]
+    adjustment_amount_minor: Mapped[int | None] = mapped_column(BigInteger)
+    adjustment_reason: Mapped[str | None] = mapped_column(String(500))
     external_payout_reference: Mapped[str] = mapped_column(String(255))
     destination_reference: Mapped[str] = mapped_column(String(255))
     amount_minor: Mapped[int] = mapped_column(BigInteger)
@@ -41,6 +45,9 @@ class Payout(Identity, TenantOwned, Base):
         *scoped("payouts"),
         *money_constraints(),
         fk("providers", "provider_id"),
+        fk("raw_events", "raw_event_id", "provider_id"),
+        fk("payouts", "reversal_of_id"),
+        CheckConstraint("reversal_of_id IS NULL OR reversal_of_id <> id", name="no_self_payout_reversal"),
         UniqueConstraint("tenant_id", "provider_id", "external_payout_reference"),
         UniqueConstraint("tenant_id", "id", "currency", "currency_exponent"),
         CheckConstraint("amount_minor >= 0", name="nonnegative_amount"),

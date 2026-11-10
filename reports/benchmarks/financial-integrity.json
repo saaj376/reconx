@@ -1,0 +1,361 @@
+{
+  "timestamp": "2026-11-10T19:31:41.208665+00:00",
+  "environment": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "cpu_count": 12,
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "MemTotal_bytes": 15919955968,
+    "MemAvailable_bytes": 8435331072,
+    "git_commit": "742075577fcf047b9cf35cce3784c99c1f1a9661",
+    "working_tree_dirty": true,
+    "dataset_generator_sha256": "ec99fd164579dbe3a8c6fb33c69c08fbd4ec63e77ced80a96667c5ca211f41d5",
+    "financial_engine_source_sha256": "9e359d384195e71e61f6f9f81c5e11cda8db20b954d8bc6437f01989d22a6756",
+    "engine_version": "integrity-1.0.0"
+  },
+  "methodology": "Stage 6 pure verification of reproducible mirrored canonical-event snapshots; fixed synthetic zero-fee policy, one settlement/payout/journal; one untimed 10-event warm-up, GC before each of 3+ evaluations; independent process per size; source generation excluded from verification timing. RSS is Linux cumulative process high-water including input/output/engine allocations, not Python-only memory. No ingestion, normalization, live provider, network API, or PostgreSQL persistence throughput is claimed.",
+  "datasets": [
+    {
+      "financial_events": 1000,
+      "repetitions": 3,
+      "dataset_generation_seconds": 0.008054297002672683,
+      "raw_results": [
+        {
+          "repetition": 1,
+          "verification_seconds": 0.06740769799944246,
+          "financial_events_per_second": 14835.100881330662,
+          "phase_seconds": {
+            "verify_currency": 0.015049449000798631,
+            "verify_allocations": 0.007711394995567389,
+            "verify_lifecycle": 0.0004513590029091574,
+            "verify_reserves": 8.712099952390417e-05,
+            "verify_fees": 0.009099230999709107,
+            "verify_settlements": 0.003656990003946703,
+            "verify_payouts": 4.147999425185844e-05,
+            "verify_ledger": 3.892999666277319e-05
+          },
+          "records_examined": 1003,
+          "financial_events": 1000,
+          "source_transactions": 500,
+          "checks_evaluated": 7029,
+          "failed_checks": 0,
+          "discrepancies": 0,
+          "status": "VERIFIED",
+          "process_peak_rss_bytes": 83230720
+        },
+        {
+          "repetition": 2,
+          "verification_seconds": 0.06508061599743087,
+          "financial_events_per_second": 15365.558310626257,
+          "phase_seconds": {
+            "verify_currency": 0.014700052997795865,
+            "verify_allocations": 0.006994830000621732,
+            "verify_lifecycle": 0.0002531409991206601,
+            "verify_reserves": 5.749799311161041e-05,
+            "verify_fees": 0.008809132996248081,
+            "verify_settlements": 0.003487583999230992,
+            "verify_payouts": 3.4141005016863346e-05,
+            "verify_ledger": 3.580599877750501e-05
+          },
+          "records_examined": 1003,
+          "financial_events": 1000,
+          "source_transactions": 500,
+          "checks_evaluated": 7029,
+          "failed_checks": 0,
+          "discrepancies": 0,
+          "status": "VERIFIED",
+          "process_peak_rss_bytes": 83316736
+        },
+        {
+          "repetition": 3,
+          "verification_seconds": 0.06349709500500467,
+          "financial_events_per_second": 15748.751969222887,
+          "phase_seconds": {
+            "verify_currency": 0.014170520000334363,
+            "verify_allocations": 0.006899603002239019,
+            "verify_lifecycle": 0.00023934300406835973,
+            "verify_reserves": 5.6551994930487126e-05,
+            "verify_fees": 0.008787437000137288,
+            "verify_settlements": 0.003307529004814569,
+            "verify_payouts": 3.37349993060343e-05,
+            "verify_ledger": 3.7357996916398406e-05
+          },
+          "records_examined": 1003,
+          "financial_events": 1000,
+          "source_transactions": 500,
+          "checks_evaluated": 7029,
+          "failed_checks": 0,
+          "discrepancies": 0,
+          "status": "VERIFIED",
+          "process_peak_rss_bytes": 83345408
+        }
+      ],
+      "aggregate": {
+        "median_seconds": 0.06508061599743087,
+        "mean_seconds": 0.06532846966729267,
+        "stdev_seconds": 0.0019670479217025784,
+        "median_events_per_second": 15365.558310626257,
+        "peak_rss_bytes": 83345408,
+        "median_phase_seconds": {
+          "verify_currency": 0.014700052997795865,
+          "verify_allocations": 0.006994830000621732,
+          "verify_lifecycle": 0.0002531409991206601,
+          "verify_reserves": 5.749799311161041e-05,
+          "verify_fees": 0.008809132996248081,
+          "verify_settlements": 0.003487583999230992,
+          "verify_payouts": 3.4141005016863346e-05,
+          "verify_ledger": 3.7357996916398406e-05
+        }
+      }
+    },
+    {
+      "financial_events": 10000,
+      "repetitions": 3,
+      "dataset_generation_seconds": 0.07719335600268096,
+      "raw_results": [
+        {
+          "repetition": 1,
+          "verification_seconds": 0.6430368639994413,
+          "financial_events_per_second": 15551.207963107834,
+          "phase_seconds": {
+            "verify_currency": 0.0653844809930888,
+            "verify_allocations": 0.0908596139997826,
+            "verify_lifecycle": 0.0025269940015277825,
+            "verify_reserves": 0.0006282719987211749,
+            "verify_fees": 0.09465544600243447,
+            "verify_settlements": 0.0577320289958152,
+            "verify_payouts": 7.579899829579517e-05,
+            "verify_ledger": 4.264200106263161e-05
+          },
+          "records_examined": 10003,
+          "financial_events": 10000,
+          "source_transactions": 5000,
+          "checks_evaluated": 70029,
+          "failed_checks": 0,
+          "discrepancies": 0,
+          "status": "VERIFIED",
+          "process_peak_rss_bytes": 203227136
+        },
+        {
+          "repetition": 2,
+          "verification_seconds": 0.635509596002521,
+          "financial_events_per_second": 15735.403623960905,
+          "phase_seconds": {
+            "verify_currency": 0.06078987100045197,
+            "verify_allocations": 0.09124750099726953,
+            "verify_lifecycle": 0.002517025000997819,
+            "verify_reserves": 0.0005805399996461347,
+            "verify_fees": 0.09427567099919543,
+            "verify_settlements": 0.057689929999469314,
+            "verify_payouts": 7.075000030454248e-05,
+            "verify_ledger": 3.8678997952956706e-05
+          },
+          "records_examined": 10003,
+          "financial_events": 10000,
+          "source_transactions": 5000,
+          "checks_evaluated": 70029,
+          "failed_checks": 0,
+          "discrepancies": 0,
+          "status": "VERIFIED",
+          "process_peak_rss_bytes": 204578816
+        },
+        {
+          "repetition": 3,
+          "verification_seconds": 0.637703951993899,
+          "financial_events_per_second": 15681.257688200232,
+          "phase_seconds": {
+            "verify_currency": 0.06015264099551132,
+            "verify_allocations": 0.09051155400084099,
+            "verify_lifecycle": 0.0025245200013159774,
+            "verify_reserves": 0.0005851850000908598,
+            "verify_fees": 0.09568942899932154,
+            "verify_settlements": 0.05775627899856772,
+            "verify_payouts": 8.243000047514215e-05,
+            "verify_ledger": 3.944500349462032e-05
+          },
+          "records_examined": 10003,
+          "financial_events": 10000,
+          "source_transactions": 5000,
+          "checks_evaluated": 70029,
+          "failed_checks": 0,
+          "discrepancies": 0,
+          "status": "VERIFIED",
+          "process_peak_rss_bytes": 204578816
+        }
+      ],
+      "aggregate": {
+        "median_seconds": 0.637703951993899,
+        "mean_seconds": 0.6387501373319537,
+        "stdev_seconds": 0.0038711521147502892,
+        "median_events_per_second": 15681.257688200232,
+        "peak_rss_bytes": 204578816,
+        "median_phase_seconds": {
+          "verify_currency": 0.06078987100045197,
+          "verify_allocations": 0.0908596139997826,
+          "verify_lifecycle": 0.0025245200013159774,
+          "verify_reserves": 0.0005851850000908598,
+          "verify_fees": 0.09465544600243447,
+          "verify_settlements": 0.0577320289958152,
+          "verify_payouts": 7.579899829579517e-05,
+          "verify_ledger": 3.944500349462032e-05
+        }
+      }
+    },
+    {
+      "financial_events": 100000,
+      "repetitions": 3,
+      "dataset_generation_seconds": 0.8229272080061492,
+      "raw_results": [
+        {
+          "repetition": 1,
+          "verification_seconds": 6.740102869000111,
+          "financial_events_per_second": 14836.568809644135,
+          "phase_seconds": {
+            "verify_currency": 0.7724451690010028,
+            "verify_allocations": 1.022310821004794,
+            "verify_lifecycle": 0.026583981998555828,
+            "verify_reserves": 0.011735560998204164,
+            "verify_fees": 0.9376962059977814,
+            "verify_settlements": 0.4390023369996925,
+            "verify_payouts": 9.820400009630248e-05,
+            "verify_ledger": 5.103899457026273e-05
+          },
+          "records_examined": 100003,
+          "financial_events": 100000,
+          "source_transactions": 50000,
+          "checks_evaluated": 700029,
+          "failed_checks": 0,
+          "discrepancies": 0,
+          "status": "VERIFIED",
+          "process_peak_rss_bytes": 1399980032
+        },
+        {
+          "repetition": 2,
+          "verification_seconds": 6.594770586001687,
+          "financial_events_per_second": 15163.529753751229,
+          "phase_seconds": {
+            "verify_currency": 0.7537846609993721,
+            "verify_allocations": 1.0303539039960015,
+            "verify_lifecycle": 0.027183995000086725,
+            "verify_reserves": 0.011829091999970842,
+            "verify_fees": 0.9346186080001644,
+            "verify_settlements": 0.39590532899455866,
+            "verify_payouts": 7.200900290627033e-05,
+            "verify_ledger": 4.4830005208496004e-05
+          },
+          "records_examined": 100003,
+          "financial_events": 100000,
+          "source_transactions": 50000,
+          "checks_evaluated": 700029,
+          "failed_checks": 0,
+          "discrepancies": 0,
+          "status": "VERIFIED",
+          "process_peak_rss_bytes": 1408520192
+        },
+        {
+          "repetition": 3,
+          "verification_seconds": 6.58688219999749,
+          "financial_events_per_second": 15181.689449378358,
+          "phase_seconds": {
+            "verify_currency": 0.7536483410003711,
+            "verify_allocations": 1.026184750997345,
+            "verify_lifecycle": 0.027270672995655332,
+            "verify_reserves": 0.01186133999726735,
+            "verify_fees": 0.9138593509997008,
+            "verify_settlements": 0.39513107500533806,
+            "verify_payouts": 7.634000212419778e-05,
+            "verify_ledger": 4.691900539910421e-05
+          },
+          "records_examined": 100003,
+          "financial_events": 100000,
+          "source_transactions": 50000,
+          "checks_evaluated": 700029,
+          "failed_checks": 0,
+          "discrepancies": 0,
+          "status": "VERIFIED",
+          "process_peak_rss_bytes": 1408520192
+        }
+      ],
+      "aggregate": {
+        "median_seconds": 6.594770586001687,
+        "mean_seconds": 6.640585218333096,
+        "stdev_seconds": 0.08627501813473801,
+        "median_events_per_second": 15163.529753751229,
+        "peak_rss_bytes": 1408520192,
+        "median_phase_seconds": {
+          "verify_currency": 0.7537846609993721,
+          "verify_allocations": 1.026184750997345,
+          "verify_lifecycle": 0.027183995000086725,
+          "verify_reserves": 0.011829091999970842,
+          "verify_fees": 0.9346186080001644,
+          "verify_settlements": 0.39590532899455866,
+          "verify_payouts": 7.634000212419778e-05,
+          "verify_ledger": 4.691900539910421e-05
+        }
+      }
+    }
+  ],
+  "database_query": {
+    "status": "measured",
+    "methodology": "50 warm indexed SELECTs of first 100 check ID/status/expected-amount rows from one persisted synthetic verification; local host Python to Docker PostgreSQL; not HTTP latency",
+    "postgresql_version": "17.11",
+    "synthetic_verification_run_id": "5c64a6ae-1cb7-4bd9-9b55-0690b1db87ac",
+    "rows_returned": 56,
+    "repetitions": 50,
+    "raw_milliseconds": [
+      0.42021399713121355,
+      0.4328360009822063,
+      0.438078997831326,
+      0.45533299999078736,
+      0.45962200238136575,
+      0.47744800394866616,
+      0.4796510038431734,
+      0.4810860045836307,
+      0.4814429994439706,
+      0.4833630009670742,
+      0.4883920046268031,
+      0.49307799781672657,
+      0.5030199972679839,
+      0.5131829966558143,
+      0.5182640015846118,
+      0.5215959972701967,
+      0.5276709998724982,
+      0.5326360042090528,
+      0.5349019993445836,
+      0.5401519956649281,
+      0.5421960013336502,
+      0.5650530001730658,
+      0.5924799988861196,
+      0.5945950033492409,
+      0.6039660001988523,
+      0.6074169941712171,
+      0.613926000369247,
+      0.6195229943841696,
+      0.6319360036286525,
+      0.6654239987256005,
+      0.6709919980494305,
+      0.6903840039740317,
+      0.698432995704934,
+      0.7005919978837483,
+      0.7118879948393442,
+      0.7478990009985864,
+      0.7778400031384081,
+      0.7803750049788505,
+      0.7814759956090711,
+      0.7897339964983985,
+      0.8134349991451018,
+      0.8338699990417808,
+      0.8366959955310449,
+      0.8466869985568337,
+      0.8477289957227185,
+      0.8528920006938279,
+      0.8797609989414923,
+      0.9082640026463196,
+      0.9231970034306869,
+      0.9862980004982091
+    ],
+    "p50_ms": 0.6039660001988523,
+    "p95_ms": 0.8797609989414923,
+    "p99_ms": 0.9231970034306869
+  }
+}

@@ -29,6 +29,11 @@ from app.models.enums import MatchStatus
 
 
 class MatchGroup(Snapshot, Identity, Updated, TenantOwned, Base):
+    @property
+    def financial_verification_status(self):
+        from app.financial_integrity.projections import latest_financial_status
+        return latest_financial_status(self)
+
     __tablename__ = "match_groups"
     reconciliation_run_id: Mapped[UUID]
     match_status: Mapped[str] = mapped_column(String(20))

@@ -11,6 +11,8 @@ class View(BaseModel):
     model_config=ConfigDict(from_attributes=True)
 
 class ExecutionView(View):
+    financial_verification_status: str = "PENDING"
+    matching_semantics: str = "relationship_only"
     id: UUID
     reconciliation_run_id: UUID
     policy_id: UUID

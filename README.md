@@ -1,6 +1,6 @@
 # ReconX
 
-ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 5 of 12: deterministic reconciliation and matching engine**, on the Stage 1 foundation and Stage 2 canonical financial model. Stage 6 has not begun.
+ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 6 of 12: financial integrity and settlement verification**, building on the infrastructure, canonical model, ingestion, normalization and deterministic matching in Stages 1–5.
 
 Financial truth must come from deterministic, auditable rules and source evidence. AI may investigate and explain, but must never independently determine financial truth or authorize consequential financial operations.
 
@@ -25,10 +25,10 @@ The repository root is the ReconX project; no extra nested `reconx/` directory i
 │   ├── app/
 │   │   ├── api/                  # HTTP endpoints and versioned router
 │   │   ├── connectors/           # Future provider adapters
-│   │   ├── ingestion/            # Future ingestion orchestration
-│   │   ├── normalization/        # Future canonical normalization
-│   │   ├── reconciliation/       # Future deterministic matching
-│   │   ├── financial_integrity/  # Future ledger and settlement checks
+│   │   ├── ingestion/            # Durable source ingestion
+│   │   ├── normalization/        # Versioned canonical normalization
+│   │   ├── reconciliation/       # Deterministic matching and allocation
+│   │   ├── financial_integrity/  # Exact financial verification
 │   │   ├── trust_engine/         # Future evidence-based assessments
 │   │   ├── anomaly_detection/    # Future anomaly signals
 │   │   ├── mcp_server/           # Future MCP tools
@@ -226,7 +226,7 @@ curl -i -X OPTIONS http://localhost:8000/api/v1/system/info \
 
 ## Scope and license
 
-MIT licensed. Stage 2 adds the canonical financial model and basic persistence APIs. Stage 3 adds CSV/JSON imports, generic verified webhooks, event registry, outbox, durable workers, retries and replay. Stage 4 adds deterministic normalization and validation. Stage 5 adds deterministic matching and conserved allocations. No settlement verification, live payment integration, MCP server or AI investigator is implemented.
+MIT licensed. Stage 2 adds the canonical financial model and basic persistence APIs. Stage 3 adds CSV/JSON imports, generic verified webhooks, event registry, outbox, durable workers, retries and replay. Stage 4 adds deterministic normalization and validation. Stage 5 adds deterministic matching and conserved allocations. Stage 6 adds exact financial verification. Live payment integration, MCP server and AI investigator remain future work.
 
 ## Stage 2 canonical financial architecture
 
@@ -358,7 +358,7 @@ Run all backend checks from `backend/` (the test configuration assumes that dire
 .venv/bin/python -c 'from dotenv import load_dotenv; load_dotenv("../.env", override=True); import os; os.environ["RUN_DB_TESTS"]="1"; import pytest; raise SystemExit(pytest.main(["-q"]))'
 ```
 
-Integration tests use disposable schemas in the configured PostgreSQL database and need schema/role creation privileges. Keep Redis running at `REDIS_URL`. Fault injection covers retryable dependencies, lease expiry, interrupted imports, dispatcher rollback, Redis notification loss, commit failure and dead-letter replay. See the [completion report](docs/runbooks/stage-3-verification.md) for actual results and limits. Stage 4 is documented below; Stage 5 is documented below; Stage 6 remains out of scope.
+Integration tests use disposable schemas in the configured PostgreSQL database and need schema/role creation privileges. Keep Redis running at `REDIS_URL`. Fault injection covers retryable dependencies, lease expiry, interrupted imports, dispatcher rollback, Redis notification loss, commit failure and dead-letter replay. See the [completion report](docs/runbooks/stage-3-verification.md) for actual results and limits. Stage 4 is documented below; Stage 5 is documented below; Stage 6 is documented below.
 
 
 ## Stage 4 normalization and validation
@@ -396,7 +396,7 @@ Poll `/api/v1/normalization/jobs/{job_id}` and `/normalization/history/{raw_even
 
 Quarantine reviews permit only acknowledgment or a mapping-review decision. Reprocess with a reason, new request UUID and corrected mapping version; the original failed attempt and payload remain unchanged. Generic mapping v2 adds the explicit illustrative `SALE -> capture` alias to exercise this workflow. Only a new successful validation attempt can resolve quarantine. Rerunning identical versions reuses its canonical event while retaining a new attempt; changed versions create immutable revisions. Do not sum historical revisions as independent financial activity. Normalization does not select reconciliation truth.
 
-Run the full backend integration suite using the `.env`-loading command in the Stage 3 section. Stage 4 tests include monetary boundaries, all event types, original timestamps, synthetic provider contracts, reproducibility, immutable history, concurrent jobs, failed commit rollback, review/reprocessing and tenant isolation. Stage 5 is documented below; Stage 6 has not been started.
+Run the full backend integration suite using the `.env`-loading command in the Stage 3 section. Stage 4 tests include monetary boundaries, all event types, original timestamps, synthetic provider contracts, reproducibility, immutable history, concurrent jobs, failed commit rollback, review/reprocessing and tenant isolation. Stage 5 is documented below; Stage 6 is documented below.
 
 
 ## Stage 5 deterministic reconciliation and matching
@@ -424,4 +424,29 @@ Reviews accept, reject or defer a frozen candidate using only a request key and 
 
 The golden dataset covers 23 clearly synthetic scenarios, including exact/composite/temporal matching, splits, partial refunds, settlements/payout pools, many-to-many, ambiguity, mismatches, missing records, duplicate identities, exhausted balances and tenant violations. Tests also check order independence, exact conservation properties, concurrent runs, direct SQL capacity protection and worker failure recovery. Run the full integration suite using the `.env`-loading command documented above.
 
-Only canonical Stage 4 observations are reconciliation inputs; native settlement/payout/ledger evidence must first be represented through normalization. No subset guessing, financial integrity/fee/net/reserve computation, anomaly detection, AI/MCP features, production provider integration or movement of money is included. Stage 6 remains unimplemented.
+Only canonical Stage 4 observations are reconciliation inputs; native settlement/payout/ledger evidence must first be represented through normalization. Stage 5 does not perform subset guessing or financial integrity computation; Stage 6 adds the verification layer below. Anomaly detection, AI/MCP, production provider integration and movement of money remain out of scope.
+
+
+## Stage 6 financial integrity and settlement verification
+
+The [financial integrity guide](docs/financial-integrity.md) describes the 24 rule families, exact money/rounding, versioned fee schedules, lifecycle/reserves, source-backed settlement and payout checks, double-entry validation, immutable evidence and all APIs. See the [implementation plan](docs/stage-6-implementation-plan.md), [completion report](docs/runbooks/stage-6-verification.md), [project metrics](docs/project-metrics.md) and [synthetic benchmark results](reports/benchmarks/financial-integrity.md).
+
+```bash
+docker compose up -d --build --wait
+# Runs automatically as financial-verifier; standalone equivalent:
+cd backend
+python -m app.ingestion.worker financial-integrity
+```
+
+Submit an authorized `POST /api/v1/financial-integrity/verify` with a request UUID, completed reconciliation run ID and documented versioned policy. Optional settlement/payout/journal/fee-policy IDs must belong to the configured tenant. Select the applicable fee provider and chart of accounts where required. The API returns 202 after durable acceptance; poll `/financial-integrity/runs/{id}/summary` and `/results`. `/docs` lists typed request schemas. `financial_verification_status` is separate from Stage 5 relationship matching. Missing evidence or unsupported rules never produces VERIFIED; a ledger-only report cannot certify a complete reconciliation run.
+
+Migration `0010_financial_integrity` is additive and preserves source evidence. It adds nullable statement/component links and explicit journal posting provenance plus five verification/history tables. Existing records are not assigned invented component zeros or completed posting status. Fee policies must declare source and rounding; all bundled schedules are synthetic, not actual provider prices. No source amounts, journal postings or allocations are modified by verification.
+
+From the repository root, reproduce pure-engine synthetic performance measurements:
+
+```bash
+backend/.venv/bin/python backend/tests/benchmarks/financial_integrity/runner.py \
+  --sizes 1000,10000,100000 --repetitions 3
+```
+
+JSON/CSV/Markdown reports include raw repetitions, phase times, environment, source hash and peak process memory. Optional `--query-run-id` measures indexed read-only queries against a labelled synthetic persisted report. These measurements are not live provider or database persistence throughput. The existing full PostgreSQL/Redis test command above includes Stage 6 regressions. Single-tenant development authorization is retained; production RBAC and pilot approval remain future requirements. Stop after Stage 6; Stage 7 has not begun.

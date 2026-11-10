@@ -24,3 +24,6 @@ router.include_router(webhooks)
 
 from app.api.normalization import router as normalization_router
 router.include_router(normalization_router)
+
+from app.api.integrity import router as integrity_router
+router.include_router(integrity_router)

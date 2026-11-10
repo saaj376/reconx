@@ -39,6 +39,8 @@ class MatchMemberRead(ReadModel, MatchMemberCreate):
 
 
 class MatchGroupRead(ReadModel):
+    financial_verification_status: str = "PENDING"
+    matching_semantics: str = "relationship_only"
     reconciliation_run_id: UUID
     match_status: MatchStatus
     matching_policy_version: str
