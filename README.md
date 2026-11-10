@@ -1,16 +1,16 @@
 # ReconX
 
-ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 2 of 12: canonical financial data model**, on the working Stage 1 foundation. Stage 3 ingestion has not begun.
+ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 3 of 12: data ingestion engine**, on the Stage 1 foundation and Stage 2 canonical financial model. Stage 4 has not begun.
 
 Financial truth must come from deterministic, auditable rules and source evidence. AI may investigate and explain, but must never independently determine financial truth or authorize consequential financial operations.
 
 ## Architecture and stack
 
-A React + TypeScript SPA talks to a versioned FastAPI HTTP API. SQLAlchemy sessions connect to a dedicated PostgreSQL database using psycopg. Alembic manages schema evolution. Docker Compose provides a reproducible three-service local environment with persistent database storage.
+A React + TypeScript SPA talks to a versioned FastAPI HTTP API. SQLAlchemy sessions connect to a dedicated PostgreSQL database using psycopg. Alembic manages schema evolution. Docker Compose provides a reproducible local API, frontend, database, Redis and ingestion worker environment with persistent database storage.
 
 - Backend: Python 3.12+, FastAPI, Uvicorn, SQLAlchemy 2.x, Alembic, Pydantic v2, pydantic-settings, psycopg 3.
 - Frontend: React 19, TypeScript, Vite, Tailwind CSS 4, React Router.
-- Infrastructure: PostgreSQL 17, Docker and Docker Compose, Git/GitHub.
+- Infrastructure: PostgreSQL 17 (including durable ingestion queue), Redis 7 (wakeup hints), Docker and Docker Compose, Git/GitHub.
 - Checks: pytest/httpx, Vitest, Testing Library, TypeScript compiler, Vite build.
 
 See [system architecture](docs/architecture/system-overview.md), [canonical schema and ER diagram](docs/architecture/canonical-data-model.md), [Stage 1 verification](docs/runbooks/stage-1-verification.md), and [Stage 2 verification](docs/runbooks/stage-2-verification.md).
@@ -122,7 +122,7 @@ docker compose ps
 
 Open the workspace at <http://localhost:5173>, API at <http://localhost:8000>, and Swagger UI at <http://localhost:8000/docs>. The frontend is a production static build served by unprivileged Nginx; nested SPA routes fall back to `index.html`.
 
-PostgreSQL readiness gates backend startup, and backend database readiness gates frontend startup. Migrations are an explicit operator command, not an automatic action by every API worker. Stage 2 installs 19 entity/junction tables plus the Alembic version table. Services bind to loopback for local development. This is a production-oriented foundation, not a public production deployment: TLS, authentication, tenant authorization, separate migration/runtime database roles, secret management and backups require later hardening.
+PostgreSQL readiness gates backend startup, and backend database readiness gates frontend startup. A one-shot migration service applies Alembic upgrades before ingestion background processes start; API workers do not run migrations. Stage 2 installs 19 entity/junction tables; Stage 3 adds eight workflow tables, plus the Alembic version table. Services bind to loopback for local development. This is a production-oriented foundation, not a public production deployment: TLS, authentication, tenant authorization, separate migration/runtime database roles, secret management and backups require later hardening.
 
 ```bash
 docker compose logs -f backend
@@ -226,7 +226,7 @@ curl -i -X OPTIONS http://localhost:8000/api/v1/system/info \
 
 ## Scope and license
 
-MIT licensed. Stage 2 adds the canonical financial model and basic persistence APIs. No ingestion engine, normalization pipeline, reconciliation algorithm, settlement computation, payment integration, MCP server or AI investigator is implemented.
+MIT licensed. Stage 2 adds the canonical financial model and basic persistence APIs. Stage 3 adds CSV/JSON imports, generic verified webhooks, event registry, outbox, durable workers, retries and replay. No normalization pipeline, reconciliation algorithm, settlement computation, live payment integration, MCP server or AI investigator is implemented.
 
 ## Stage 2 canonical financial architecture
 
@@ -309,4 +309,53 @@ npm run build
 
 PostgreSQL tests create/drop uniquely named test schemas in the configured database, never the database itself. The test user needs schema/role creation rights for isolated migration and ordinary-role protection tests; use a disposable local PostgreSQL database. The Compose development database user has those rights. Tests using real database behavior are explicitly skipped without `RUN_DB_TESTS=1`. Tests cover exact monetary values, 16 event types, tenant-consistent foreign keys, partial allocations, concurrent over-allocation, immutable evidence, balanced journals, snapshot freeze, ordinary-role audit protections, entity APIs and migration synchronization.
 
-The [Stage 2 completion report](docs/runbooks/stage-2-verification.md) records the executed checks and remaining security/model limitations. Stage 3 has not begun.
+The [Stage 2 completion report](docs/runbooks/stage-2-verification.md) records the executed checks and remaining security/model limitations. See the [Stage 3 verification report](docs/runbooks/stage-3-verification.md) for ingestion checks.
+
+
+## Stage 3 ingestion engine
+
+See the [ingestion architecture](docs/architecture/ingestion-architecture.md) for models, five Mermaid diagrams, identity rules, API contracts, failure handling and operating procedures. Stage 3 marks evidence ready for a future consumer; it does not create normalized financial events.
+
+```bash
+docker compose up -d --build --wait
+docker compose ps -a
+docker compose logs worker dispatcher recovery
+```
+
+The `migrate` service upgrades the database before the dispatcher, worker and recovery services start. One worker processes one job at a time; increase concurrency explicitly with `docker compose up -d --scale worker=2`. PostgreSQL stores the durable queue. Redis AOF and bounded memory are configured, but Redis wakeup loss does not lose jobs. `INGESTION_MAX_PENDING` bounds import and event queues separately; other upload/chunk/retry limits are in `.env.example`.
+
+For native operation, start Redis, set `REDIS_URL`, apply migrations, and run these in separate terminals from `backend/`:
+
+```bash
+.venv/bin/python -m app.ingestion.worker dispatcher
+.venv/bin/python -m app.ingestion.worker worker
+.venv/bin/python -m app.ingestion.worker recovery
+```
+
+Provision a tenant and configure `DEV_API_ENABLED`, `DEV_TENANT_ID` and `DEV_API_TOKEN` using the Stage 2 instructions above. Create an active provider with the provider API. Import/monitoring/replay endpoints require that operator bearer token. Example imports (export the token and provider UUID locally):
+
+```bash
+curl --fail-with-body http://localhost:8000/api/v1/ingestion/csv \
+  -H "Authorization: Bearer $DEV_API_TOKEN" \
+  -F "provider_id=$PROVIDER_ID" -F 'file=@events.csv'
+curl --fail-with-body "http://localhost:8000/api/v1/ingestion/json?provider_id=$PROVIDER_ID" \
+  -H "Authorization: Bearer $DEV_API_TOKEN" \
+  -H 'Content-Type: application/json' --data-binary @events.json
+curl --fail-with-body http://localhost:8000/api/v1/ingestion/jobs \
+  -H "Authorization: Bearer $DEV_API_TOKEN"
+```
+
+These return durable job references. Poll `/ingestion/jobs/{id}`, `/errors`, `/events` and `/attempts`. Operational endpoints include `/ingestion/metrics`, `/queue-status`, `/health` and `/dead-letter`. Replay a terminal job/event with `POST /ingestion/jobs/{id}/replay` or `/events/{id}/replay`, JSON `{"request_key":"<new UUID>","reason":"Dependency restored"}`. Reuse the request key when retrying the replay request.
+
+Webhooks are disabled by default until a server-controlled provider verification policy is configured. Follow the architecture document's ReconX HMAC example; no PayPal or Visa verifier is supplied. Never put webhook secrets or operator tokens in `VITE_` variables. Referenced secrets must be exported for native execution; Compose loads them from the ignored `.env`.
+
+Duplicate rules prefer configured stable event/business identity. Imports otherwise use exact file checksum plus row position. Identical anonymous webhook payloads are not automatically duplicates; fingerprint identity is opt-in. Original files and webhook delivery bodies are retained, and conflicts never overwrite raw evidence.
+
+Run all backend checks from `backend/` (the test configuration assumes that directory). The test fixture supplies a dummy password for unit tests, so explicitly load local `.env` before real-database tests:
+
+```bash
+.venv/bin/python -m pytest -q
+.venv/bin/python -c 'from dotenv import load_dotenv; load_dotenv("../.env", override=True); import os; os.environ["RUN_DB_TESTS"]="1"; import pytest; raise SystemExit(pytest.main(["-q"]))'
+```
+
+Integration tests use disposable schemas in the configured PostgreSQL database and need schema/role creation privileges. Keep Redis running at `REDIS_URL`. Fault injection covers retryable dependencies, lease expiry, interrupted imports, dispatcher rollback, Redis notification loss, commit failure and dead-letter replay. See the [completion report](docs/runbooks/stage-3-verification.md) for actual results and limits. Stage 4 remains out of scope.

@@ -38,3 +38,8 @@ __all__ = [
     "Discrepancy",
     "AuditEvent",
 ]
+
+from app.models.ingestion import (IngestionJob, ImportJob, EventRegistry, IngestionDelivery,
+                                 OutboxEvent, IngestionError, ReplayRecord, ProcessingAttempt)
+__all__ += ['IngestionJob', 'ImportJob', 'EventRegistry', 'IngestionDelivery',
+            'OutboxEvent', 'IngestionError', 'ReplayRecord', 'ProcessingAttempt']

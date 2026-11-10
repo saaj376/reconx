@@ -5,13 +5,21 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
-from sqlalchemy.exc import IntegrityError, DataError
+from sqlalchemy.exc import IntegrityError, DataError, OperationalError, InterfaceError
+from app.ingestion.service import CapacityExceeded
 from app.services.persistence import InvalidOperation, RecordNotFound
 
 logger = logging.getLogger(__name__)
 
 
 def install_exception_handlers(app: FastAPI) -> None:
+    @app.exception_handler(OperationalError)
+    @app.exception_handler(InterfaceError)
+    @app.exception_handler(CapacityExceeded)
+    async def unavailable(request: Request, exc: Exception) -> JSONResponse:
+        return JSONResponse(status_code=503, headers={"Retry-After": "5"},
+            content={"error": {"code": "temporarily_unavailable", "message": "Ingestion is temporarily unavailable; retry safely."}})
+
     @app.exception_handler(IntegrityError)
     @app.exception_handler(DataError)
     async def integrity_error(request: Request, exc: Exception) -> JSONResponse:

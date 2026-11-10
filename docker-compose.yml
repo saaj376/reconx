@@ -17,7 +17,18 @@ services:
     restart: unless-stopped
   backend:
     build: ./backend
-    environment:
+    env_file: .env
+    environment: &backend-environment
+      REDIS_URL: redis://redis:6379/0
+      WEBHOOK_POLICIES: ${WEBHOOK_POLICIES:-{}}
+      INGESTION_MAX_UPLOAD_BYTES: ${INGESTION_MAX_UPLOAD_BYTES:-20971520}
+      INGESTION_MAX_BATCH_ROWS: ${INGESTION_MAX_BATCH_ROWS:-100000}
+      INGESTION_MAX_PENDING: ${INGESTION_MAX_PENDING:-100000}
+      INGESTION_CHUNK_ROWS: ${INGESTION_CHUNK_ROWS:-100}
+      INGESTION_MAX_ATTEMPTS: ${INGESTION_MAX_ATTEMPTS:-5}
+      INGESTION_LEASE_SECONDS: ${INGESTION_LEASE_SECONDS:-120}
+      INGESTION_RETRY_BASE_SECONDS: ${INGESTION_RETRY_BASE_SECONDS:-2}
+      INGESTION_RETRY_CAP_SECONDS: ${INGESTION_RETRY_CAP_SECONDS:-300}
       APP_NAME: ${APP_NAME:-ReconX}
       APP_VERSION: ${APP_VERSION:-0.1.0}
       ENVIRONMENT: ${ENVIRONMENT:-development}
@@ -61,5 +72,48 @@ services:
       timeout: 3s
       retries: 5
     restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  migrate:
+    build: ./backend
+    env_file: .env
+    environment: *backend-environment
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+  dispatcher: &ingestion-process
+    build: ./backend
+    env_file: .env
+    environment: *backend-environment
+    command: ["python", "-m", "app.ingestion.worker", "dispatcher"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      backend:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+  worker:
+    <<: *ingestion-process
+    command: ["python", "-m", "app.ingestion.worker", "worker"]
+  recovery:
+    <<: *ingestion-process
+    command: ["python", "-m", "app.ingestion.worker", "recovery"]
 volumes:
+  redis_data:
   postgres_data:
+    name: ${POSTGRES_VOLUME_NAME:-${COMPOSE_PROJECT_NAME:-fintech}_postgres_data}

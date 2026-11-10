@@ -9,6 +9,7 @@ from app.core.exceptions import install_exception_handlers
 from app.database.session import get_engine
 from app.observability.logging import configure_logging
 from app.schemas.system import ApplicationInfo
+from app.ingestion.limits import UploadLimitMiddleware
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -23,6 +24,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title=settings.app_name, version=settings.app_version, lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins,
                        allow_credentials=False, allow_methods=["GET", "POST", "PATCH"], allow_headers=["Accept", "Content-Type", "Authorization"])
+    app.add_middleware(UploadLimitMiddleware, max_bytes=settings.ingestion_max_upload_bytes)
     install_exception_handlers(app)
     app.include_router(health_router)
     app.include_router(api_router)

@@ -27,6 +27,18 @@ class Settings(BaseSettings):
     db_pool_size: int = Field(default=5, ge=1)
     db_max_overflow: int = Field(default=5, ge=0)
 
+    ingestion_max_upload_bytes: int = Field(default=20 * 1024 * 1024, ge=1, le=100 * 1024 * 1024)
+    ingestion_chunk_rows: int = Field(default=100, ge=1, le=1000)
+    ingestion_max_batch_rows: int = Field(default=100000, ge=1)
+    ingestion_max_pending: int = Field(default=100000, ge=1)
+    ingestion_max_attempts: int = Field(default=5, ge=1, le=20)
+    ingestion_lease_seconds: int = Field(default=120, ge=5)
+    ingestion_retry_base_seconds: int = Field(default=2, ge=1)
+    ingestion_retry_cap_seconds: int = Field(default=300, ge=1)
+    redis_url: SecretStr = SecretStr("redis://localhost:6379/0")
+    # Provider UUID -> server-controlled verification/identity policy; secret values live in environment references.
+    webhook_policies: dict[str, dict] = {}
+
     dev_api_enabled: bool = False
     dev_api_token: SecretStr | None = None
     dev_tenant_id: UUID | None = None

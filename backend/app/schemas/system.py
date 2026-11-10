@@ -19,7 +19,7 @@ class SystemInfo(BaseModel):
     name: str
     version: str
     api_version: str = "v1"
-    stage: str = "canonical_data_model"
+    stage: str = "ingestion_engine"
 
 
 class ErrorDetail(BaseModel):
