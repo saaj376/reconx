@@ -50,6 +50,15 @@ class Settings(BaseSettings):
     financial_verification_poll_batch: int = Field(default=100, ge=1, le=1000)
     financial_verification_max_attempts: int = Field(default=5, ge=1, le=20)
 
+    assessment_max_snapshot_bytes: int = Field(default=52428800,ge=1024,le=268435456)
+    assessment_max_records: int = Field(default=10000,ge=1,le=200000)
+    assessment_max_results: int = Field(default=100000,ge=100,le=2000000)
+    assessment_max_buckets: int = Field(default=100000,ge=100,le=1000000)
+    assessment_max_pending: int = Field(default=10000,ge=1)
+    assessment_poll_batch: int = Field(default=100,ge=1,le=1000)
+    assessment_max_attempts: int = Field(default=5,ge=1,le=20)
+    assessment_model_timeout_seconds: int = Field(default=60,ge=1,le=600)
+
     dev_api_enabled: bool = False
     dev_api_token: SecretStr | None = None
     dev_tenant_id: UUID | None = None

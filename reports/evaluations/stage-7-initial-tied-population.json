@@ -1,0 +1,4270 @@
+{
+  "timestamp": "2026-11-11T16:38:17.998155+00:00",
+  "environment": {
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "cpu_count": 12,
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "memory": [
+      "MemTotal:       15546824 kB",
+      "MemFree:         1552452 kB",
+      "MemAvailable:    5334960 kB"
+    ],
+    "git_commit": "4bb61804dbb1c9912271a984124b382ed67dd2d9",
+    "working_tree_dirty": true,
+    "engine_version": "trust-anomaly-1.0.0",
+    "engine_sha256": "eb843bb5a6e5ced26188b3cb3d65fb8672ede48a2ad16f2f3056df8589e57bdb",
+    "runner_sha256": "9ba54ae440ae74a21b20be985173046cda0da58992ccbf81b5720bcaf494eefc"
+  },
+  "methodology": "Pure Stage 7 functions over prebuilt labelled synthetic observations and synthetic evidence fixtures; generation excluded, one warm-up, GC before each repetition, fresh subprocess/RSS high-water per size. Trust/quality outputs consumed incrementally; detection returns all check results. Statistical baseline uses at most 256 historical samples; Isolation Forest training uses N records with 50 trees and max_samples=256 per tree, one statistical amount/median feature. No ingestion, normalization, matching, financial verification, database persistence or HTTP throughput is claimed.",
+  "datasets": [
+    {
+      "records": 1000,
+      "repetitions": 3,
+      "generation_seconds": 0.009186899000269477,
+      "raw_results": [
+        {
+          "repetition": 1,
+          "records": 1000,
+          "training_records": 1000,
+          "statistical_baseline_records": 256,
+          "trust_seconds": 0.14397085300151957,
+          "quality_seconds": 0.013463867000609753,
+          "detection_seconds": 0.08661101899997448,
+          "isolation_training_seconds": 0.05225768799937214,
+          "isolation_prediction_seconds": 0.07689278399993782,
+          "trust_classifications": {
+            "MODERATE_TRUST": 1000
+          },
+          "quality_checks": 5000,
+          "anomaly_occurrences": 60,
+          "statistical_checks": 6000,
+          "baselines": 1,
+          "isolation_outliers": 0,
+          "trust_evaluations_per_second": 6945.8503520114955,
+          "quality_checks_per_second": 371364.3338703182,
+          "peak_rss_bytes": 184557568
+        },
+        {
+          "repetition": 2,
+          "records": 1000,
+          "training_records": 1000,
+          "statistical_baseline_records": 256,
+          "trust_seconds": 0.1309337249986129,
+          "quality_seconds": 0.013403834000200732,
+          "detection_seconds": 0.08992642399971373,
+          "isolation_training_seconds": 0.052352487999087316,
+          "isolation_prediction_seconds": 0.07638465499985614,
+          "trust_classifications": {
+            "MODERATE_TRUST": 1000
+          },
+          "quality_checks": 5000,
+          "anomaly_occurrences": 60,
+          "statistical_checks": 6000,
+          "baselines": 1,
+          "isolation_outliers": 0,
+          "trust_evaluations_per_second": 7637.451695585641,
+          "quality_checks_per_second": 373027.5979190075,
+          "peak_rss_bytes": 184635392
+        },
+        {
+          "repetition": 3,
+          "records": 1000,
+          "training_records": 1000,
+          "statistical_baseline_records": 256,
+          "trust_seconds": 0.12827953200030606,
+          "quality_seconds": 0.013171843998861732,
+          "detection_seconds": 0.08646048099944892,
+          "isolation_training_seconds": 0.05321900499984622,
+          "isolation_prediction_seconds": 0.07644667900058266,
+          "trust_classifications": {
+            "MODERATE_TRUST": 1000
+          },
+          "quality_checks": 5000,
+          "anomaly_occurrences": 60,
+          "statistical_checks": 6000,
+          "baselines": 1,
+          "isolation_outliers": 0,
+          "trust_evaluations_per_second": 7795.475898661792,
+          "quality_checks_per_second": 379597.5719445268,
+          "peak_rss_bytes": 184700928
+        }
+      ],
+      "aggregate": {
+        "trust_seconds": {
+          "median": 0.1309337249986129,
+          "mean": 0.1343947033334795,
+          "stdev": 0.008398700314131534
+        },
+        "quality_seconds": {
+          "median": 0.013403834000200732,
+          "mean": 0.013346514999890738,
+          "stdev": 0.00015421886796006465
+        },
+        "detection_seconds": {
+          "median": 0.08661101899997448,
+          "mean": 0.08766597466637904,
+          "stdev": 0.0019590530400758663
+        },
+        "isolation_training_seconds": {
+          "median": 0.052352487999087316,
+          "mean": 0.052609726999435225,
+          "stdev": 0.000529774972346859
+        },
+        "isolation_prediction_seconds": {
+          "median": 0.07644667900058266,
+          "mean": 0.07657470600012554,
+          "stdev": 0.00027720381425941126
+        },
+        "trust_evaluations_per_second": {
+          "median": 7637.451695585641,
+          "mean": 7459.592648752976,
+          "stdev": 451.87528454803953
+        },
+        "quality_checks_per_second": {
+          "median": 373027.5979190075,
+          "mean": 374663.16791128414,
+          "stdev": 4353.489312767007
+        },
+        "peak_rss_bytes": 184700928
+      }
+    },
+    {
+      "records": 10000,
+      "repetitions": 3,
+      "generation_seconds": 0.08963059300003806,
+      "raw_results": [
+        {
+          "repetition": 1,
+          "records": 10000,
+          "training_records": 10000,
+          "statistical_baseline_records": 256,
+          "trust_seconds": 1.3131450549990404,
+          "quality_seconds": 0.13645163599903753,
+          "detection_seconds": 0.747467155000777,
+          "isolation_training_seconds": 0.09402664399931382,
+          "isolation_prediction_seconds": 0.7936961769992195,
+          "trust_classifications": {
+            "MODERATE_TRUST": 10000
+          },
+          "quality_checks": 50000,
+          "anomaly_occurrences": 600,
+          "statistical_checks": 60000,
+          "baselines": 1,
+          "isolation_outliers": 0,
+          "trust_evaluations_per_second": 7615.304921517073,
+          "quality_checks_per_second": 366430.1980252745,
+          "peak_rss_bytes": 268148736
+        },
+        {
+          "repetition": 2,
+          "records": 10000,
+          "training_records": 10000,
+          "statistical_baseline_records": 256,
+          "trust_seconds": 1.2702468400002545,
+          "quality_seconds": 0.13249563799945463,
+          "detection_seconds": 0.7323575490008807,
+          "isolation_training_seconds": 0.09308899000097881,
+          "isolation_prediction_seconds": 0.775013417000082,
+          "trust_classifications": {
+            "MODERATE_TRUST": 10000
+          },
+          "quality_checks": 50000,
+          "anomaly_occurrences": 600,
+          "statistical_checks": 60000,
+          "baselines": 1,
+          "isolation_outliers": 0,
+          "trust_evaluations_per_second": 7872.485634365362,
+          "quality_checks_per_second": 377370.91390288493,
+          "peak_rss_bytes": 268165120
+        },
+        {
+          "repetition": 3,
+          "records": 10000,
+          "training_records": 10000,
+          "statistical_baseline_records": 256,
+          "trust_seconds": 1.2533137089994852,
+          "quality_seconds": 0.13262857200061262,
+          "detection_seconds": 0.7567446489993017,
+          "isolation_training_seconds": 0.092363698000554,
+          "isolation_prediction_seconds": 0.7619891069989535,
+          "trust_classifications": {
+            "MODERATE_TRUST": 10000
+          },
+          "quality_checks": 50000,
+          "anomaly_occurrences": 600,
+          "statistical_checks": 60000,
+          "baselines": 1,
+          "isolation_outliers": 0,
+          "trust_evaluations_per_second": 7978.848334774025,
+          "quality_checks_per_second": 376992.67394486495,
+          "peak_rss_bytes": 268165120
+        }
+      ],
+      "aggregate": {
+        "trust_seconds": {
+          "median": 1.2702468400002545,
+          "mean": 1.2789018679995934,
+          "stdev": 0.030840389480057285
+        },
+        "quality_seconds": {
+          "median": 0.13262857200061262,
+          "mean": 0.13385861533303492,
+          "stdev": 0.002246605215186553
+        },
+        "detection_seconds": {
+          "median": 0.747467155000777,
+          "mean": 0.7455231176669864,
+          "stdev": 0.01230922915740971
+        },
+        "isolation_training_seconds": {
+          "median": 0.09308899000097881,
+          "mean": 0.09315977733361554,
+          "stdev": 0.0008337298624519782
+        },
+        "isolation_prediction_seconds": {
+          "median": 0.775013417000082,
+          "mean": 0.7768995669994183,
+          "stdev": 0.01593746351730534
+        },
+        "trust_evaluations_per_second": {
+          "median": 7872.485634365362,
+          "mean": 7822.212963552153,
+          "stdev": 186.91297280726295
+        },
+        "quality_checks_per_second": {
+          "median": 376992.67394486495,
+          "mean": 373597.92862434144,
+          "stdev": 6210.31704682308
+        },
+        "peak_rss_bytes": 268165120
+      }
+    },
+    {
+      "records": 100000,
+      "repetitions": 3,
+      "generation_seconds": 0.989087178999398,
+      "raw_results": [
+        {
+          "repetition": 1,
+          "records": 100000,
+          "training_records": 100000,
+          "statistical_baseline_records": 256,
+          "trust_seconds": 13.412962508999044,
+          "quality_seconds": 1.3474794450012268,
+          "detection_seconds": 7.6967114270009915,
+          "isolation_training_seconds": 0.48419234700122615,
+          "isolation_prediction_seconds": 8.624021691999587,
+          "trust_classifications": {
+            "MODERATE_TRUST": 100000
+          },
+          "quality_checks": 500000,
+          "anomaly_occurrences": 6000,
+          "statistical_checks": 600000,
+          "baselines": 1,
+          "isolation_outliers": 0,
+          "trust_evaluations_per_second": 7455.474503332717,
+          "quality_checks_per_second": 371063.1741766901,
+          "peak_rss_bytes": 1110188032
+        },
+        {
+          "repetition": 2,
+          "records": 100000,
+          "training_records": 100000,
+          "statistical_baseline_records": 256,
+          "trust_seconds": 12.643713176999881,
+          "quality_seconds": 1.3852234149999276,
+          "detection_seconds": 7.795978424001078,
+          "isolation_training_seconds": 0.45577995799976634,
+          "isolation_prediction_seconds": 8.069173203999526,
+          "trust_classifications": {
+            "MODERATE_TRUST": 100000
+          },
+          "quality_checks": 500000,
+          "anomaly_occurrences": 6000,
+          "statistical_checks": 600000,
+          "baselines": 1,
+          "isolation_outliers": 0,
+          "trust_evaluations_per_second": 7909.069005291066,
+          "quality_checks_per_second": 360952.60489083355,
+          "peak_rss_bytes": 1110667264
+        },
+        {
+          "repetition": 3,
+          "records": 100000,
+          "training_records": 100000,
+          "statistical_baseline_records": 256,
+          "trust_seconds": 13.352187628001047,
+          "quality_seconds": 1.4340736760004802,
+          "detection_seconds": 7.718459203000748,
+          "isolation_training_seconds": 0.47842765799941844,
+          "isolation_prediction_seconds": 8.103457419001643,
+          "trust_classifications": {
+            "MODERATE_TRUST": 100000
+          },
+          "quality_checks": 500000,
+          "anomaly_occurrences": 6000,
+          "statistical_checks": 600000,
+          "baselines": 1,
+          "isolation_outliers": 0,
+          "trust_evaluations_per_second": 7489.4094350718,
+          "quality_checks_per_second": 348657.12157443754,
+          "peak_rss_bytes": 1110667264
+        }
+      ],
+      "aggregate": {
+        "trust_seconds": {
+          "median": 13.352187628001047,
+          "mean": 13.136287771333324,
+          "stdev": 0.4276630622080273
+        },
+        "quality_seconds": {
+          "median": 1.3852234149999276,
+          "mean": 1.3889255120005448,
+          "stdev": 0.04341565791554352
+        },
+        "detection_seconds": {
+          "median": 7.718459203000748,
+          "mean": 7.737049684667606,
+          "stdev": 0.05217938941582306
+        },
+        "isolation_training_seconds": {
+          "median": 0.47842765799941844,
+          "mean": 0.47279998766680364,
+          "stdev": 0.015018953599436054
+        },
+        "isolation_prediction_seconds": {
+          "median": 8.103457419001643,
+          "mean": 8.265550771666918,
+          "stdev": 0.3109178386530607
+        },
+        "trust_evaluations_per_second": {
+          "median": 7489.4094350718,
+          "mean": 7617.984314565194,
+          "stdev": 252.65711503788353
+        },
+        "quality_checks_per_second": {
+          "median": 360952.60489083355,
+          "mean": 360224.30021398707,
+          "stdev": 11220.767312464182
+        },
+        "peak_rss_bytes": 1110667264
+      }
+    }
+  ],
+  "evaluation": {
+    "label": "SYNTHETIC anomaly labels, never fraud labels",
+    "methodology": "Rule/statistical metrics use their method-specific labelled golden scenarios under each explicit case configuration; a case assigned to another method is negative for this method. Isolation Forest uses a separate 1000-row synthetic training set and 260-row temporal holdout (220 normal, 40 amount outliers). Metrics are not pooled; no real-world detection accuracy is inferred.",
+    "rule": {
+      "tp": 13,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "precision": "1",
+      "recall": "1",
+      "f1": "1",
+      "false_positive_rate": "0",
+      "false_negative_rate": "0"
+    },
+    "statistical": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 21,
+      "fn": 0,
+      "precision": "1",
+      "recall": "1",
+      "f1": "1",
+      "false_positive_rate": "0",
+      "false_negative_rate": "0"
+    },
+    "isolation_forest": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 220,
+      "fn": 40,
+      "precision": null,
+      "recall": "0",
+      "f1": "0",
+      "false_positive_rate": "0",
+      "false_negative_rate": "1"
+    },
+    "isolation_holdout": {
+      "training_records": 1000,
+      "holdout_records": 260,
+      "normal_labels": 220,
+      "anomaly_labels": 40,
+      "prediction_seconds": 0.021051105999504216,
+      "configuration": {
+        "n_estimators": 50,
+        "max_samples": 256,
+        "min_samples": 20,
+        "contamination": "0.05",
+        "random_seed": 42,
+        "min_precision": "0.8",
+        "min_recall": "0.8",
+        "max_false_positive_rate": "0.2"
+      },
+      "predictions": [
+        {
+          "record_id": "labelled-holdout-0",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-1",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-2",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-3",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-4",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-5",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-6",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-7",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-8",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-9",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-10",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-11",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-12",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-13",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-14",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-15",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-16",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-17",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-18",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-19",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-20",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-21",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-22",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-23",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-24",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-25",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-26",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-27",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-28",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-29",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-30",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-31",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-32",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-33",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-34",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-35",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-36",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-37",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-38",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-39",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-40",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-41",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-42",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-43",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-44",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-45",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-46",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-47",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-48",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-49",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-50",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-51",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-52",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-53",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-54",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-55",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-56",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-57",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-58",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-59",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-60",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-61",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-62",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-63",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-64",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-65",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-66",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-67",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-68",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-69",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-70",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-71",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-72",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-73",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-74",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-75",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-76",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-77",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-78",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-79",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-80",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-81",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-82",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-83",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-84",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-85",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-86",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-87",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-88",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-89",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-90",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-91",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-92",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-93",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-94",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-95",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-96",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-97",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-98",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-99",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-100",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-101",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-102",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-103",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-104",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-105",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-106",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-107",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-108",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-109",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-110",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-111",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-112",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-113",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-114",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-115",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-116",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-117",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-118",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-119",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-120",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-121",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-122",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-123",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-124",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-125",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-126",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-127",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-128",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-129",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-130",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-131",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-132",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-133",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-134",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-135",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-136",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-137",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-138",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-139",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-140",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-141",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-142",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-143",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-144",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-145",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-146",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-147",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-148",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-149",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-150",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-151",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-152",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-153",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-154",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-155",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-156",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-157",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-158",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-159",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-160",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-161",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-162",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-163",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-164",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-165",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-166",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-167",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-168",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-169",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-170",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-171",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-172",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-173",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-174",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-175",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-176",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-177",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-178",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-179",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-180",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-181",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-182",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-183",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-184",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-185",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-186",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-187",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-188",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-189",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-190",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-191",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-192",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-193",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-194",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-195",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-196",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-197",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-198",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-199",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-200",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-201",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-202",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-203",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-204",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-205",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-206",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-207",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-208",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-209",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "100",
+          "features": {
+            "amount_to_training_median_ratio": "0.9523809552192688"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-210",
+          "anomalous": false,
+          "decision_function": "0.027573447869709056",
+          "score_samples": "-0.539811575871711",
+          "offset": "-0.5673850237414201",
+          "observed": "101",
+          "features": {
+            "amount_to_training_median_ratio": "0.961904764175415"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-211",
+          "anomalous": false,
+          "decision_function": "0.047794541592931505",
+          "score_samples": "-0.5195904821484886",
+          "offset": "-0.5673850237414201",
+          "observed": "102",
+          "features": {
+            "amount_to_training_median_ratio": "0.9714285731315613"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-212",
+          "anomalous": false,
+          "decision_function": "0.05231536774747081",
+          "score_samples": "-0.5150696559939493",
+          "offset": "-0.5673850237414201",
+          "observed": "103",
+          "features": {
+            "amount_to_training_median_ratio": "0.9809523820877075"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-213",
+          "anomalous": false,
+          "decision_function": "0.050958713344476214",
+          "score_samples": "-0.5164263103969439",
+          "offset": "-0.5673850237414201",
+          "observed": "104",
+          "features": {
+            "amount_to_training_median_ratio": "0.9904761910438538"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-214",
+          "anomalous": false,
+          "decision_function": "0.055045753066091385",
+          "score_samples": "-0.5123392706753287",
+          "offset": "-0.5673850237414201",
+          "observed": "105",
+          "features": {
+            "amount_to_training_median_ratio": "1.0"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-215",
+          "anomalous": false,
+          "decision_function": "0.04715671407366118",
+          "score_samples": "-0.5202283096677589",
+          "offset": "-0.5673850237414201",
+          "observed": "106",
+          "features": {
+            "amount_to_training_median_ratio": "1.009523868560791"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-216",
+          "anomalous": false,
+          "decision_function": "0.04816915578112779",
+          "score_samples": "-0.5192158679602923",
+          "offset": "-0.5673850237414201",
+          "observed": "107",
+          "features": {
+            "amount_to_training_median_ratio": "1.0190476179122925"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-217",
+          "anomalous": false,
+          "decision_function": "0.04845489030158767",
+          "score_samples": "-0.5189301334398324",
+          "offset": "-0.5673850237414201",
+          "observed": "108",
+          "features": {
+            "amount_to_training_median_ratio": "1.0285714864730835"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-218",
+          "anomalous": false,
+          "decision_function": "0.03100565315254933",
+          "score_samples": "-0.5363793705888708",
+          "offset": "-0.5673850237414201",
+          "observed": "109",
+          "features": {
+            "amount_to_training_median_ratio": "1.038095235824585"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-219",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "110",
+          "features": {
+            "amount_to_training_median_ratio": "1.047619104385376"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-220",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-221",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-222",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-223",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-224",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-225",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-226",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-227",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-228",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-229",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-230",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-231",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-232",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-233",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-234",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-235",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-236",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-237",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-238",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-239",
+          "anomalous": false,
+          "decision_function": "0.004488030508973284",
+          "score_samples": "-0.5628969932324468",
+          "offset": "-0.5673850237414201",
+          "observed": "5000",
+          "features": {
+            "amount_to_training_median_ratio": "47.619049072265625"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-240",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-241",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-242",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-243",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-244",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-245",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-246",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-247",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-248",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-249",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-250",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-251",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-252",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-253",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-254",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-255",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-256",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-257",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-258",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        },
+        {
+          "record_id": "labelled-holdout-259",
+          "anomalous": false,
+          "decision_function": "0.0",
+          "score_samples": "-0.5673850237414201",
+          "offset": "-0.5673850237414201",
+          "observed": "1",
+          "features": {
+            "amount_to_training_median_ratio": "0.009523809887468815"
+          },
+          "training_scale": "105.0",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness."
+        }
+      ],
+      "labels": {
+        "labelled-holdout-0": false,
+        "labelled-holdout-1": false,
+        "labelled-holdout-2": false,
+        "labelled-holdout-3": false,
+        "labelled-holdout-4": false,
+        "labelled-holdout-5": false,
+        "labelled-holdout-6": false,
+        "labelled-holdout-7": false,
+        "labelled-holdout-8": false,
+        "labelled-holdout-9": false,
+        "labelled-holdout-10": false,
+        "labelled-holdout-11": false,
+        "labelled-holdout-12": false,
+        "labelled-holdout-13": false,
+        "labelled-holdout-14": false,
+        "labelled-holdout-15": false,
+        "labelled-holdout-16": false,
+        "labelled-holdout-17": false,
+        "labelled-holdout-18": false,
+        "labelled-holdout-19": false,
+        "labelled-holdout-20": false,
+        "labelled-holdout-21": false,
+        "labelled-holdout-22": false,
+        "labelled-holdout-23": false,
+        "labelled-holdout-24": false,
+        "labelled-holdout-25": false,
+        "labelled-holdout-26": false,
+        "labelled-holdout-27": false,
+        "labelled-holdout-28": false,
+        "labelled-holdout-29": false,
+        "labelled-holdout-30": false,
+        "labelled-holdout-31": false,
+        "labelled-holdout-32": false,
+        "labelled-holdout-33": false,
+        "labelled-holdout-34": false,
+        "labelled-holdout-35": false,
+        "labelled-holdout-36": false,
+        "labelled-holdout-37": false,
+        "labelled-holdout-38": false,
+        "labelled-holdout-39": false,
+        "labelled-holdout-40": false,
+        "labelled-holdout-41": false,
+        "labelled-holdout-42": false,
+        "labelled-holdout-43": false,
+        "labelled-holdout-44": false,
+        "labelled-holdout-45": false,
+        "labelled-holdout-46": false,
+        "labelled-holdout-47": false,
+        "labelled-holdout-48": false,
+        "labelled-holdout-49": false,
+        "labelled-holdout-50": false,
+        "labelled-holdout-51": false,
+        "labelled-holdout-52": false,
+        "labelled-holdout-53": false,
+        "labelled-holdout-54": false,
+        "labelled-holdout-55": false,
+        "labelled-holdout-56": false,
+        "labelled-holdout-57": false,
+        "labelled-holdout-58": false,
+        "labelled-holdout-59": false,
+        "labelled-holdout-60": false,
+        "labelled-holdout-61": false,
+        "labelled-holdout-62": false,
+        "labelled-holdout-63": false,
+        "labelled-holdout-64": false,
+        "labelled-holdout-65": false,
+        "labelled-holdout-66": false,
+        "labelled-holdout-67": false,
+        "labelled-holdout-68": false,
+        "labelled-holdout-69": false,
+        "labelled-holdout-70": false,
+        "labelled-holdout-71": false,
+        "labelled-holdout-72": false,
+        "labelled-holdout-73": false,
+        "labelled-holdout-74": false,
+        "labelled-holdout-75": false,
+        "labelled-holdout-76": false,
+        "labelled-holdout-77": false,
+        "labelled-holdout-78": false,
+        "labelled-holdout-79": false,
+        "labelled-holdout-80": false,
+        "labelled-holdout-81": false,
+        "labelled-holdout-82": false,
+        "labelled-holdout-83": false,
+        "labelled-holdout-84": false,
+        "labelled-holdout-85": false,
+        "labelled-holdout-86": false,
+        "labelled-holdout-87": false,
+        "labelled-holdout-88": false,
+        "labelled-holdout-89": false,
+        "labelled-holdout-90": false,
+        "labelled-holdout-91": false,
+        "labelled-holdout-92": false,
+        "labelled-holdout-93": false,
+        "labelled-holdout-94": false,
+        "labelled-holdout-95": false,
+        "labelled-holdout-96": false,
+        "labelled-holdout-97": false,
+        "labelled-holdout-98": false,
+        "labelled-holdout-99": false,
+        "labelled-holdout-100": false,
+        "labelled-holdout-101": false,
+        "labelled-holdout-102": false,
+        "labelled-holdout-103": false,
+        "labelled-holdout-104": false,
+        "labelled-holdout-105": false,
+        "labelled-holdout-106": false,
+        "labelled-holdout-107": false,
+        "labelled-holdout-108": false,
+        "labelled-holdout-109": false,
+        "labelled-holdout-110": false,
+        "labelled-holdout-111": false,
+        "labelled-holdout-112": false,
+        "labelled-holdout-113": false,
+        "labelled-holdout-114": false,
+        "labelled-holdout-115": false,
+        "labelled-holdout-116": false,
+        "labelled-holdout-117": false,
+        "labelled-holdout-118": false,
+        "labelled-holdout-119": false,
+        "labelled-holdout-120": false,
+        "labelled-holdout-121": false,
+        "labelled-holdout-122": false,
+        "labelled-holdout-123": false,
+        "labelled-holdout-124": false,
+        "labelled-holdout-125": false,
+        "labelled-holdout-126": false,
+        "labelled-holdout-127": false,
+        "labelled-holdout-128": false,
+        "labelled-holdout-129": false,
+        "labelled-holdout-130": false,
+        "labelled-holdout-131": false,
+        "labelled-holdout-132": false,
+        "labelled-holdout-133": false,
+        "labelled-holdout-134": false,
+        "labelled-holdout-135": false,
+        "labelled-holdout-136": false,
+        "labelled-holdout-137": false,
+        "labelled-holdout-138": false,
+        "labelled-holdout-139": false,
+        "labelled-holdout-140": false,
+        "labelled-holdout-141": false,
+        "labelled-holdout-142": false,
+        "labelled-holdout-143": false,
+        "labelled-holdout-144": false,
+        "labelled-holdout-145": false,
+        "labelled-holdout-146": false,
+        "labelled-holdout-147": false,
+        "labelled-holdout-148": false,
+        "labelled-holdout-149": false,
+        "labelled-holdout-150": false,
+        "labelled-holdout-151": false,
+        "labelled-holdout-152": false,
+        "labelled-holdout-153": false,
+        "labelled-holdout-154": false,
+        "labelled-holdout-155": false,
+        "labelled-holdout-156": false,
+        "labelled-holdout-157": false,
+        "labelled-holdout-158": false,
+        "labelled-holdout-159": false,
+        "labelled-holdout-160": false,
+        "labelled-holdout-161": false,
+        "labelled-holdout-162": false,
+        "labelled-holdout-163": false,
+        "labelled-holdout-164": false,
+        "labelled-holdout-165": false,
+        "labelled-holdout-166": false,
+        "labelled-holdout-167": false,
+        "labelled-holdout-168": false,
+        "labelled-holdout-169": false,
+        "labelled-holdout-170": false,
+        "labelled-holdout-171": false,
+        "labelled-holdout-172": false,
+        "labelled-holdout-173": false,
+        "labelled-holdout-174": false,
+        "labelled-holdout-175": false,
+        "labelled-holdout-176": false,
+        "labelled-holdout-177": false,
+        "labelled-holdout-178": false,
+        "labelled-holdout-179": false,
+        "labelled-holdout-180": false,
+        "labelled-holdout-181": false,
+        "labelled-holdout-182": false,
+        "labelled-holdout-183": false,
+        "labelled-holdout-184": false,
+        "labelled-holdout-185": false,
+        "labelled-holdout-186": false,
+        "labelled-holdout-187": false,
+        "labelled-holdout-188": false,
+        "labelled-holdout-189": false,
+        "labelled-holdout-190": false,
+        "labelled-holdout-191": false,
+        "labelled-holdout-192": false,
+        "labelled-holdout-193": false,
+        "labelled-holdout-194": false,
+        "labelled-holdout-195": false,
+        "labelled-holdout-196": false,
+        "labelled-holdout-197": false,
+        "labelled-holdout-198": false,
+        "labelled-holdout-199": false,
+        "labelled-holdout-200": false,
+        "labelled-holdout-201": false,
+        "labelled-holdout-202": false,
+        "labelled-holdout-203": false,
+        "labelled-holdout-204": false,
+        "labelled-holdout-205": false,
+        "labelled-holdout-206": false,
+        "labelled-holdout-207": false,
+        "labelled-holdout-208": false,
+        "labelled-holdout-209": false,
+        "labelled-holdout-210": false,
+        "labelled-holdout-211": false,
+        "labelled-holdout-212": false,
+        "labelled-holdout-213": false,
+        "labelled-holdout-214": false,
+        "labelled-holdout-215": false,
+        "labelled-holdout-216": false,
+        "labelled-holdout-217": false,
+        "labelled-holdout-218": false,
+        "labelled-holdout-219": false,
+        "labelled-holdout-220": true,
+        "labelled-holdout-221": true,
+        "labelled-holdout-222": true,
+        "labelled-holdout-223": true,
+        "labelled-holdout-224": true,
+        "labelled-holdout-225": true,
+        "labelled-holdout-226": true,
+        "labelled-holdout-227": true,
+        "labelled-holdout-228": true,
+        "labelled-holdout-229": true,
+        "labelled-holdout-230": true,
+        "labelled-holdout-231": true,
+        "labelled-holdout-232": true,
+        "labelled-holdout-233": true,
+        "labelled-holdout-234": true,
+        "labelled-holdout-235": true,
+        "labelled-holdout-236": true,
+        "labelled-holdout-237": true,
+        "labelled-holdout-238": true,
+        "labelled-holdout-239": true,
+        "labelled-holdout-240": true,
+        "labelled-holdout-241": true,
+        "labelled-holdout-242": true,
+        "labelled-holdout-243": true,
+        "labelled-holdout-244": true,
+        "labelled-holdout-245": true,
+        "labelled-holdout-246": true,
+        "labelled-holdout-247": true,
+        "labelled-holdout-248": true,
+        "labelled-holdout-249": true,
+        "labelled-holdout-250": true,
+        "labelled-holdout-251": true,
+        "labelled-holdout-252": true,
+        "labelled-holdout-253": true,
+        "labelled-holdout-254": true,
+        "labelled-holdout-255": true,
+        "labelled-holdout-256": true,
+        "labelled-holdout-257": true,
+        "labelled-holdout-258": true,
+        "labelled-holdout-259": true
+      }
+    },
+    "golden_results": [
+      {
+        "case": "normal_transaction_volume",
+        "expected_anomalous": false,
+        "expected_method": null,
+        "actual_methods": [],
+        "detection_seconds": 0.0008627629995316966
+      },
+      {
+        "case": "unusually_large_transaction",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.0005624929999612505
+      },
+      {
+        "case": "unusually_small_transaction",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.00042428199958521873
+      },
+      {
+        "case": "repeated_identical_transaction",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.00017951199879462365
+      },
+      {
+        "case": "sudden_volume_spike",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.000188895999599481
+      },
+      {
+        "case": "increased_failed_rate",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.00020226299966452643
+      },
+      {
+        "case": "unusual_refund_rate",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.00018100499983120244
+      },
+      {
+        "case": "unusual_fee_percentage",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.00017199700050696265
+      },
+      {
+        "case": "unexpected_fee_increase",
+        "expected_anomalous": true,
+        "expected_method": "statistical",
+        "actual_methods": [
+          "statistical"
+        ],
+        "detection_seconds": 0.0004375339995021932
+      },
+      {
+        "case": "delayed_settlement",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.00045071099884808064
+      },
+      {
+        "case": "unexpected_settlement_amount",
+        "expected_anomalous": true,
+        "expected_method": "statistical",
+        "actual_methods": [
+          "statistical"
+        ],
+        "detection_seconds": 0.0003755710004043067
+      },
+      {
+        "case": "unexpected_payout_amount",
+        "expected_anomalous": true,
+        "expected_method": "statistical",
+        "actual_methods": [
+          "statistical"
+        ],
+        "detection_seconds": 0.0003802539995376719
+      },
+      {
+        "case": "duplicate_settlement",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.0004189020000922028
+      },
+      {
+        "case": "unusual_reserve_movement",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.0004000059998361394
+      },
+      {
+        "case": "delayed_payout",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.0004285670001991093
+      },
+      {
+        "case": "provider_volume_decline",
+        "expected_anomalous": true,
+        "expected_method": "statistical",
+        "actual_methods": [
+          "statistical"
+        ],
+        "detection_seconds": 0.0003831140002148459
+      },
+      {
+        "case": "malformed_provider_events",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.0003881009997712681
+      },
+      {
+        "case": "event_type_distribution",
+        "expected_anomalous": true,
+        "expected_method": "rule",
+        "actual_methods": [
+          "rule"
+        ],
+        "detection_seconds": 0.00014481200014415663
+      },
+      {
+        "case": "sparse_history",
+        "expected_anomalous": false,
+        "expected_method": null,
+        "actual_methods": [],
+        "detection_seconds": 9.435599895368796e-05
+      },
+      {
+        "case": "zero_variance_baseline",
+        "expected_anomalous": false,
+        "expected_method": null,
+        "actual_methods": [],
+        "detection_seconds": 0.00034691499968175776
+      },
+      {
+        "case": "seasonal_pattern",
+        "expected_anomalous": false,
+        "expected_method": null,
+        "actual_methods": [],
+        "detection_seconds": 0.0004621210009645438
+      },
+      {
+        "case": "gradual_growth",
+        "expected_anomalous": false,
+        "expected_method": null,
+        "actual_methods": [],
+        "detection_seconds": 0.00037463400076376274
+      },
+      {
+        "case": "out_of_order_available_evidence",
+        "expected_anomalous": false,
+        "expected_method": null,
+        "actual_methods": [],
+        "detection_seconds": 0.0004009549993497785
+      },
+      {
+        "case": "cross_currency_population",
+        "expected_anomalous": false,
+        "expected_method": null,
+        "actual_methods": [],
+        "detection_seconds": 0.00015970400090736803
+      },
+      {
+        "case": "cross_tenant_population",
+        "expected_anomalous": false,
+        "expected_method": null,
+        "actual_methods": [],
+        "detection_seconds": 0.0001468030004616594
+      }
+    ]
+  },
+  "database_query": {
+    "status": "not measured",
+    "reason": "No explicit synthetic evaluation ID supplied"
+  }
+}

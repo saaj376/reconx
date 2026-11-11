@@ -310,3 +310,139 @@ erDiagram
     financial_events |o--o{ ledger_entries : posting_source
     ledger_journals |o--o{ ledger_journals : reverses
     payouts |o--o{ payouts : reverses
+
+    assessment_policies {
+        uuid id PK
+        uuid tenant_id FK
+        str kind
+        str name
+        str version
+        jsonb definition
+    }
+    assessment_jobs {
+        uuid id PK
+        uuid tenant_id FK
+        uuid policy_id FK
+        uuid model_id FK
+        uuid request_key UK
+        str kind
+        str status
+        jsonb snapshot
+        jsonb output
+    }
+    trust_evaluations {
+        uuid id PK
+        uuid tenant_id FK
+        uuid job_id FK
+        uuid financial_event_id FK
+        uuid reconciliation_run_id FK
+        uuid verification_run_id FK
+        uuid previous_evaluation_id FK
+        str classification
+    }
+    trust_dimension_results {
+        uuid id PK
+        uuid tenant_id FK
+        uuid evaluation_id FK
+        str dimension
+        int score
+        jsonb result
+    }
+    data_quality_results {
+        uuid id PK
+        uuid tenant_id FK
+        uuid job_id FK
+        uuid financial_event_id FK
+        str status
+        jsonb findings
+    }
+    anomaly_baselines {
+        uuid id PK
+        uuid tenant_id FK
+        uuid job_id FK
+        jsonb population
+        jsonb definition
+    }
+    anomalies {
+        uuid id PK
+        uuid tenant_id FK
+        uuid first_job_id FK
+        str method
+        str category
+        str severity
+        str status
+    }
+    anomaly_evidence {
+        uuid id PK
+        uuid tenant_id FK
+        uuid anomaly_id FK
+        uuid job_id FK
+        uuid baseline_id FK
+        jsonb evidence
+    }
+    anomaly_reviews {
+        uuid id PK
+        uuid tenant_id FK
+        uuid anomaly_id FK
+        int decision_number
+        str actor_id
+        str previous_status
+        str status
+    }
+    anomaly_models {
+        uuid id PK
+        uuid tenant_id FK
+        uuid provider_id FK
+        str currency
+        str event_type
+        jsonb configuration
+    }
+    anomaly_model_versions {
+        uuid id PK
+        uuid tenant_id FK
+        uuid model_id FK
+        uuid job_id FK
+        str version
+        jsonb artifact
+        jsonb training_metadata
+    }
+    anomaly_model_evaluations {
+        uuid id PK
+        uuid tenant_id FK
+        uuid model_id FK
+        uuid version_id FK
+        uuid job_id FK
+        jsonb metrics
+        boolean passed
+    }
+    anomaly_deployments {
+        uuid id PK
+        uuid tenant_id FK
+        uuid model_id FK
+        uuid version_id FK
+        int sequence_number
+        str action
+        str actor_id
+    }
+    tenants ||--o{ assessment_policies : owns
+    assessment_policies |o--o{ assessment_jobs : pins
+    assessment_jobs ||--o{ trust_evaluations : produces
+    financial_events ||--o{ trust_evaluations : assesses
+    reconciliation_runs |o--o{ trust_evaluations : informs
+    financial_verification_runs |o--o{ trust_evaluations : informs
+    trust_evaluations |o--o{ trust_evaluations : previous
+    trust_evaluations ||--o{ trust_dimension_results : explains
+    assessment_jobs ||--o{ data_quality_results : assesses
+    financial_events ||--o{ data_quality_results : quality
+    assessment_jobs ||--o{ anomaly_baselines : freezes
+    assessment_jobs ||--o{ anomalies : first_detection
+    anomalies ||--o{ anomaly_evidence : occurrences
+    assessment_jobs ||--o{ anomaly_evidence : detects
+    anomaly_baselines |o--o{ anomaly_evidence : supports
+    anomalies ||--o{ anomaly_reviews : reviewed
+    providers ||--o{ anomaly_models : population
+    anomaly_models ||--o{ anomaly_model_versions : versions
+    assessment_jobs ||--o| anomaly_model_versions : trains
+    anomaly_model_versions ||--o{ anomaly_model_evaluations : evaluated
+    anomaly_models ||--o{ anomaly_deployments : explicit_decisions
+    anomaly_model_versions |o--o{ anomaly_deployments : selected

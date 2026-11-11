@@ -19,7 +19,7 @@ class SystemInfo(BaseModel):
     name: str
     version: str
     api_version: str = "v1"
-    stage: str = "financial_integrity"
+    stage: str = "trust_anomaly"
 
 
 class ErrorDetail(BaseModel):

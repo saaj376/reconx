@@ -1,6 +1,6 @@
 # ReconX
 
-ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 6 of 12: financial integrity and settlement verification**, building on the infrastructure, canonical model, ingestion, normalization and deterministic matching in Stages 1–5.
+ReconX is an open-source, provider-agnostic financial intelligence and cross-platform payment reconciliation platform. This repository implements **Stage 7 of 12: Trust Engine and anomaly detection**, building on the infrastructure, canonical model, ingestion, normalization, deterministic matching and financial verification in Stages 1–6.
 
 Financial truth must come from deterministic, auditable rules and source evidence. AI may investigate and explain, but must never independently determine financial truth or authorize consequential financial operations.
 
@@ -8,7 +8,7 @@ Financial truth must come from deterministic, auditable rules and source evidenc
 
 A React + TypeScript SPA talks to a versioned FastAPI HTTP API. SQLAlchemy sessions connect to a dedicated PostgreSQL database using psycopg. Alembic manages schema evolution. Docker Compose provides a reproducible local API, frontend, database, Redis and ingestion worker environment with persistent database storage.
 
-- Backend: Python 3.12+, FastAPI, Uvicorn, SQLAlchemy 2.x, Alembic, Pydantic v2, pydantic-settings, psycopg 3.
+- Backend: Python 3.12+, FastAPI, Uvicorn, SQLAlchemy 2.x, Alembic, Pydantic v2, pydantic-settings, psycopg 3; NumPy and scikit-learn for optional statistical models.
 - Frontend: React 19, TypeScript, Vite, Tailwind CSS 4, React Router.
 - Infrastructure: PostgreSQL 17 (including durable ingestion queue), Redis 7 (wakeup hints), Docker and Docker Compose, Git/GitHub.
 - Checks: pytest/httpx, Vitest, Testing Library, TypeScript compiler, Vite build.
@@ -29,8 +29,8 @@ The repository root is the ReconX project; no extra nested `reconx/` directory i
 │   │   ├── normalization/        # Versioned canonical normalization
 │   │   ├── reconciliation/       # Deterministic matching and allocation
 │   │   ├── financial_integrity/  # Exact financial verification
-│   │   ├── trust_engine/         # Future evidence-based assessments
-│   │   ├── anomaly_detection/    # Future anomaly signals
+│   │   ├── trust_engine/         # Five explainable trust dimensions
+│   │   ├── anomaly_detection/    # Rules, statistics and optional models
 │   │   ├── mcp_server/           # Future MCP tools
 │   │   ├── ai_guardrails/        # Future AI boundaries
 │   │   ├── observability/        # JSON logging
@@ -450,3 +450,31 @@ backend/.venv/bin/python backend/tests/benchmarks/financial_integrity/runner.py 
 ```
 
 JSON/CSV/Markdown reports include raw repetitions, phase times, environment, source hash and peak process memory. Optional `--query-run-id` measures indexed read-only queries against a labelled synthetic persisted report. These measurements are not live provider or database persistence throughput. The existing full PostgreSQL/Redis test command above includes Stage 6 regressions. Single-tenant development authorization is retained; production RBAC and pilot approval remain future requirements. Stop after Stage 6; Stage 7 has not begun.
+
+
+## Stage 7 Trust Engine and anomaly detection
+
+The [Trust Engine guide](docs/trust-engine.md) documents five separate dimensions, versioned predicate weights, explicit hard gates, completeness profiles, provenance and lifecycle-aware freshness. The [anomaly detection guide](docs/anomaly-detection.md) covers configured rules, historical statistics, optional Isolation Forest, immutable evidence, model release gates and auditable review. See [implementation status](docs/implementation-status.md), [Stage 7 verification report](docs/runbooks/stage-7-verification.md), [measured metrics](docs/project-metrics.md) and [synthetic benchmarks](reports/benchmarks/trust-engine.md).
+
+```bash
+docker compose up -d --build --wait
+# Runs as the assessor service; standalone equivalent:
+cd backend
+python -m app.ingestion.worker assessment
+```
+
+Use the existing opt-in server-configured tenant/operator bearer access. Submit `/api/v1/trust/evaluate` with canonical entity/run references, request UUID and optional versioned policy/completeness profiles. Submit `/api/v1/anomalies/detect` with authorized provider IDs, aware reporting windows and a versioned anomaly policy. Both return durable job IDs; inspect `/assessment-jobs/{id}` for structured results. Collections paginate/filter; full schemas and all review/model endpoints are in `/docs`.
+
+Stage 7 migration `0011_trust_anomaly` adds 13 assessment/history/model tables without modifying financial source tables. Trust reuses Stage 5 decisions and Stage 6 results; it never rematches or recalculates financial truth. Synthetic/manual provenance cannot become HIGH_TRUST. Statistical anomalies never create financial discrepancies, block accounts or authorize money movement. Reviews preserve original evidence and actor/comment history.
+
+Optional models train only in bounded background processes, use one compatible population, retain safe JSON artifacts, and require explicit activation after passing labelled holdout thresholds. A measured tied-value failure is retained in the reports; the default minimum20-distinct-values gate rejects that population. No synthetic accuracy result is real-world fraud performance or production certification.
+
+```bash
+# From the repository root:
+backend/.venv/bin/python backend/tests/benchmarks/trust_engine/runner.py \
+  --sizes 1000,10000,100000 --repetitions 3
+```
+
+Reports export raw/aggregate JSON, CSV and Markdown, environment/source hashes, timings, memory and separate method-specific evaluation metrics. They measure pure Stage 7 functions, not database persistence or end-to-end financial throughput. The full RUN_DB_TESTS=1 test command above includes Stage 7 and all earlier regressions. Source snapshot, result, bucket, queue and model-time budgets are configurable through ASSESSMENT_* settings.
+
+Production RBAC, real provider API telemetry/credentials, live PayPal/Visa, MCP, AI and dashboard redesign remain future work. Stage 8 has not been started.

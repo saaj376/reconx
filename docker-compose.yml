@@ -21,6 +21,10 @@ services:
     environment: &backend-environment
       REDIS_URL: redis://redis:6379/0
       WEBHOOK_POLICIES: ${WEBHOOK_POLICIES:-{}}
+      ASSESSMENT_MAX_SNAPSHOT_BYTES: ${ASSESSMENT_MAX_SNAPSHOT_BYTES:-52428800}
+      ASSESSMENT_MAX_RECORDS: ${ASSESSMENT_MAX_RECORDS:-10000}
+      ASSESSMENT_MAX_RESULTS: ${ASSESSMENT_MAX_RESULTS:-100000}
+      ASSESSMENT_MODEL_TIMEOUT_SECONDS: ${ASSESSMENT_MODEL_TIMEOUT_SECONDS:-60}
       FINANCIAL_VERIFICATION_MAX_PENDING: ${FINANCIAL_VERIFICATION_MAX_PENDING:-10000}
       FINANCIAL_VERIFICATION_POLL_BATCH: ${FINANCIAL_VERIFICATION_POLL_BATCH:-100}
       FINANCIAL_VERIFICATION_MAX_ATTEMPTS: ${FINANCIAL_VERIFICATION_MAX_ATTEMPTS:-5}
@@ -130,6 +134,9 @@ services:
   financial-verifier:
     <<: *ingestion-process
     command: ["python", "-m", "app.ingestion.worker", "financial-integrity"]
+  assessor:
+    <<: *ingestion-process
+    command: ["python", "-m", "app.ingestion.worker", "assessment"]
 volumes:
   redis_data:
   postgres_data:

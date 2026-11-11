@@ -1,0 +1,86 @@
+{
+  "label": "SYNTHETIC local FastAPI TestClient + separate Docker workers; no live provider data",
+  "tenant_id": "7ea64fc8-819b-48ff-bdab-5050e822878b",
+  "cases": {
+    "trust_restart": {
+      "job_id": "061cf8a6-ddbd-4c7a-8014-c60b79ed4537",
+      "request_idempotent": true,
+      "accepted_while_worker_stopped": true,
+      "completed_after_worker_start": true,
+      "classifications": [
+        "MODERATE_TRUST",
+        "MODERATE_TRUST"
+      ],
+      "dimensions": 10,
+      "financial_status_reused": "VERIFIED"
+    },
+    "anomaly_review": {
+      "job_id": "6a868c42-9921-4502-961e-48cd9feb15a7",
+      "statistics": {
+        "baselines": 9,
+        "new_anomalies": 1,
+        "records_examined": 3,
+        "anomaly_occurrences": 1,
+        "statistical_results": 0,
+        "execution_milliseconds": "28.131000"
+      },
+      "anomaly_id": "9dd5c656-98e5-43ab-887c-2b0bde87c171",
+      "final_status": "FALSE_POSITIVE"
+    },
+    "model_lifecycle": {
+      "model_id": "9dfd7646-cbf7-4911-9095-63ac35129033",
+      "version_id": "3d4beaeb-f9d9-434c-ad11-e6f9c906b9fa",
+      "training_job_id": "b31446f7-76c2-4616-b76d-8fe3f91e2878",
+      "evaluation_job_id": "5075bf71-9769-487f-bdb4-c0db807a2dd8",
+      "prediction_job_id": "b7a1b0b0-ce8d-4ffe-a71c-a5d94590fd00",
+      "training_records": 30,
+      "holdout_records": 2,
+      "holdout_metrics": {
+        "f1": "1",
+        "fn": 0,
+        "fp": 0,
+        "tn": 1,
+        "tp": 1,
+        "recall": "1",
+        "precision": "1",
+        "false_negative_rate": "0",
+        "false_positive_rate": "0"
+      },
+      "predictions": [
+        {
+          "offset": "-0.5786532670769851",
+          "features": {
+            "amount_to_training_median_ratio": "0.922374427318573"
+          },
+          "observed": "101",
+          "anomalous": false,
+          "record_id": "c4ebb1f2-0566-465b-a560-d3a8e86fc4d1:amount",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness.",
+          "score_samples": "-0.4926150632646431",
+          "training_scale": "109.5",
+          "decision_function": "0.08603820381234195"
+        },
+        {
+          "offset": "-0.5786532670769851",
+          "features": {
+            "amount_to_training_median_ratio": "91.32420349121094"
+          },
+          "observed": "10000",
+          "anomalous": true,
+          "record_id": "4e1283d7-af49-4a13-be95-71d4f57105b2:amount",
+          "explanation": "Seeded isolation depth in one compatible population; the sole statistical feature is amount/training median. This is an outlier signal, not fraud or financial correctness.",
+          "score_samples": "-0.6026865570312592",
+          "training_scale": "109.5",
+          "decision_function": "-0.024033289954274117"
+        }
+      ],
+      "explicit_activation_deactivation": true
+    }
+  },
+  "evaluation_id": "e546c8f5-de2e-4d6a-856f-c184607ed78e",
+  "source_capture_amount_unchanged": true,
+  "stage6_verification_unchanged": true,
+  "invalid_token_rejected": true,
+  "tenant_header_rejected": true,
+  "timestamp": "2026-11-11T16:57:45.431769+00:00"
+}

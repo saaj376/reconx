@@ -57,3 +57,8 @@ __all__ += ['MatchingPolicyVersion','ReconciliationExecution','MatchCandidate','
 from app.models.integrity import (FinancialVerificationPolicy,FeePolicy,FinancialVerificationRun,
     FinancialVerificationResult,FinancialDiscrepancyEvidence)
 __all__ += ['FinancialVerificationPolicy','FeePolicy','FinancialVerificationRun','FinancialVerificationResult','FinancialDiscrepancyEvidence']
+
+from app.models.trust import (AssessmentPolicy,AssessmentJob,TrustEvaluation,TrustDimensionResult,DataQualityResult,
+    AnomalyBaseline,Anomaly,AnomalyEvidence,AnomalyReview,AnomalyModel,AnomalyModelVersion,AnomalyModelEvaluation,AnomalyDeployment)
+__all__ += ['AssessmentPolicy','AssessmentJob','TrustEvaluation','TrustDimensionResult','DataQualityResult','AnomalyBaseline',
+    'Anomaly','AnomalyEvidence','AnomalyReview','AnomalyModel','AnomalyModelVersion','AnomalyModelEvaluation','AnomalyDeployment']

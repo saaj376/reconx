@@ -27,3 +27,6 @@ router.include_router(normalization_router)
 
 from app.api.integrity import router as integrity_router
 router.include_router(integrity_router)
+
+from app.api.trust import router as trust_router
+router.include_router(trust_router)

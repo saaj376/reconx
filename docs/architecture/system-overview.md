@@ -1,8 +1,8 @@
-# ReconX system overview — Stages 1–6
+# ReconX system overview — Stages 1–7
 
 ## Governing principle
 
-Financial truth comes from deterministic, auditable rules and source evidence. AI is permitted to investigate and explain evidence; it cannot independently establish financial truth or authorize consequential financial operations. Stages 1–6 provide infrastructure, canonical persistence, durable ingestion, deterministic normalization and rule-based matching. Stage 6 adds financial verification; anomaly detection and AI/MCP remain future work. See the [canonical model](canonical-data-model.md) for Stage 2 entities and safeguards.
+Financial truth comes from deterministic, auditable rules and source evidence. AI is permitted to investigate and explain evidence; it cannot independently establish financial truth or authorize consequential financial operations. Stages 1–7 provide infrastructure, canonical persistence, durable ingestion, deterministic normalization and rule-based matching. Stage 6 adds financial verification; Stage 7 adds trust and anomaly signals; AI/MCP remain future work. See the [canonical model](canonical-data-model.md) for Stage 2 entities and safeguards.
 
 ## Components and communication
 
@@ -84,3 +84,24 @@ flowchart LR
 ```
 
 See [financial integrity](../financial-integrity.md), [Stage 6 verification](../runbooks/stage-6-verification.md) and [measured synthetic performance](../../reports/benchmarks/financial-integrity.md). The frontend foundation remains unchanged. Financial matching and verification stay deterministic; Stage 7 and later features are not introduced.
+
+
+## Stage 7 evidence reliability and anomaly signals
+
+The Trust Engine reads existing normalization findings, matching evidence and actual financial verification results. Five separate dimension results and explicit gates produce a versioned classification; there is no opaque average score. Independent anomaly rule/statistical/model findings are not financial discrepancies or fraud decisions. All sources remain immutable.
+
+```mermaid
+flowchart LR
+    Evidence[Stage 1–6 immutable evidence and outcomes] --> Snapshot[Authorized as-of snapshot]
+    Config[Versioned profiles / thresholds / model populations] --> Snapshot
+    Snapshot --> Queue[(PostgreSQL assessment queue)]
+    Queue --> Assessor[Existing worker: assessment mode]
+    Assessor --> Trust[Five dimensions + hard gates]
+    Assessor --> Signals[Rule / statistical / optional model signals]
+    Trust --> History[(Immutable assessment history)]
+    Signals --> Findings[(Anomalies / baselines / occurrences)]
+    Findings --> Review[Append-only reviews]
+    Signals --> Models[Explicit model evaluation and activation history]
+```
+
+Stage 7 uses NumPy/scikit-learn only for optional statistical model execution; financial truth remains deterministic in Stages 5–6. Metadata/model JSON is safe, tenant scoped and versioned. See [trust](../trust-engine.md), [anomaly detection](../anomaly-detection.md) and [Stage 7 verification](../runbooks/stage-7-verification.md). Real provider telemetry, production identity/RBAC and all Stage 8+ integrations remain future work.
