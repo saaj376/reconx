@@ -24,3 +24,7 @@ for name, schema, prefix, signed, illustrative, semantics in [
     ('internal_ledger', 'ledger-v1', 'entry.', True, False, 'ledger_posting_time')]:
     registry.register(DeclarativeAdapter(name, 'v1', schema, tuple((key, prefix+value) for key,value in FIELDS.items()),
         EVENTS, STATUSES_MAP, signed=signed, illustrative=illustrative, timestamp_semantics=semantics))
+
+# Native acquisition schemas are separate from all synthetic fixture schemas.
+from app.connectors.mappings import register_mappings
+register_mappings()

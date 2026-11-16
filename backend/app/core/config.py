@@ -59,6 +59,14 @@ class Settings(BaseSettings):
     assessment_max_attempts: int = Field(default=5,ge=1,le=20)
     assessment_model_timeout_seconds: int = Field(default=60,ge=1,le=600)
 
+    # One server-managed Sandbox credential slot; references, never secrets, are stored in DB.
+    paypal_client_id: SecretStr | None = None
+    paypal_client_secret: SecretStr | None = None
+    paypal_base_url: str = "https://api-m.sandbox.paypal.com"
+    paypal_webhook_id: SecretStr | None = None
+    paypal_webhook_connection_id: UUID | None = None
+    provider_sync_max_pending: int = Field(default=100, ge=1, le=10000)
+
     dev_api_enabled: bool = False
     dev_api_token: SecretStr | None = None
     dev_tenant_id: UUID | None = None

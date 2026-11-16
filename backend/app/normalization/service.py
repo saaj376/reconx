@@ -13,7 +13,7 @@ from app.ingestion.service import CapacityExceeded
 from app.normalization import adapters  # register built-in contracts
 from app.normalization.registry import registry
 from app.normalization.engine import normalize
-from app.normalization.types import ENGINE_VERSION, POLICY_VERSION, CURRENCY_VERSION, ValidationError
+from app.normalization.types import ENGINE_VERSION, POLICY_VERSION, CURRENCY_VERSION, ValidationError, Result, Finding
 from app.normalization.currency_normalizer import EXPONENTS, SOURCE
 from app.services.persistence import RecordNotFound, InvalidOperation, TenantContext
 
@@ -108,6 +108,23 @@ def execute(db, job):
     if fingerprint(mapping.definition) != mapping.definition_hash or mapping.definition.get('currency_metadata') != EXPONENTS:
         raise InvalidOperation('Pinned normalization manifest is inconsistent')
     result = normalize(raw.payload,mapping.definition)
+    # A version-pinned acquisition mapping may declare resource lifecycle identity.
+    # Preserve every raw observation, but quarantine repeated financial observations
+    # across API reporting, lifecycle retrieval and webhook delivery before canonical writes.
+    if result.output and mapping.definition.get('resource_identity') == 'provider_reference_type_status_v1':
+        output = result.output
+        identity = fingerprint({'tenant':str(job.tenant_id),'provider':str(job.provider_id),
+            'reference':output['source_reference'],'event_type':output['event_type'],'status':output['lifecycle_status']})
+        db.execute(text('SELECT pg_advisory_xact_lock(:key)'), {'key':int(identity[:16],16)-2**63})
+        prior = db.scalar(select(m.FinancialEvent).where(m.FinancialEvent.tenant_id==job.tenant_id,
+            m.FinancialEvent.provider_id==job.provider_id,m.FinancialEvent.raw_event_id!=raw.id,
+            m.FinancialEvent.source_reference==output['source_reference'],m.FinancialEvent.event_type==output['event_type'],
+            m.FinancialEvent.lifecycle_status==output['lifecycle_status']).limit(1))
+        if prior:
+            agrees = prior.amount_minor==output['amount_minor'] and prior.currency==output['currency'] and prior.currency_exponent==output['currency_exponent']
+            result = Result('quarantined',None,result.findings+(Finding('semantic.identifiers',
+                'duplicate_resource_observation' if agrees else 'conflicting_resource_observation','error','provider_transaction_id',
+                'An existing canonical lifecycle observation has this provider resource identity; source is retained without a second financial effect.'),))
     canonical = None
     provenance = {'engine_version':job.engine_version,'policy_version':job.policy_version,'currency_version':job.currency_version,
         'adapter':mapping.adapter,'adapter_version':mapping.definition['adapter_version'],

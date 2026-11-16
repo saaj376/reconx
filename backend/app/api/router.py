@@ -20,6 +20,8 @@ router.include_router(entity_router)
 
 from app.api.ingestion import router as ingestion_router, webhooks
 router.include_router(ingestion_router)
+from app.api.paypal_webhooks import router as paypal_webhooks
+router.include_router(paypal_webhooks)
 router.include_router(webhooks)
 
 from app.api.normalization import router as normalization_router
@@ -30,3 +32,6 @@ router.include_router(integrity_router)
 
 from app.api.trust import router as trust_router
 router.include_router(trust_router)
+
+from app.api.connections import router as connections_router
+router.include_router(connections_router)

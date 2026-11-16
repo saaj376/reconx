@@ -62,3 +62,6 @@ from app.models.trust import (AssessmentPolicy,AssessmentJob,TrustEvaluation,Tru
     AnomalyBaseline,Anomaly,AnomalyEvidence,AnomalyReview,AnomalyModel,AnomalyModelVersion,AnomalyModelEvaluation,AnomalyDeployment)
 __all__ += ['AssessmentPolicy','AssessmentJob','TrustEvaluation','TrustDimensionResult','DataQualityResult','AnomalyBaseline',
     'Anomaly','AnomalyEvidence','AnomalyReview','AnomalyModel','AnomalyModelVersion','AnomalyModelEvaluation','AnomalyDeployment']
+
+from app.models.connection import ProviderConnection, ProviderSync, ProviderSourcePage, ProviderWebhookAudit
+__all__ += ['ProviderConnection', 'ProviderSync', 'ProviderSourcePage', 'ProviderWebhookAudit']

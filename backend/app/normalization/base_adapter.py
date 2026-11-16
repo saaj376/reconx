@@ -33,13 +33,15 @@ class DeclarativeAdapter(BaseAdapter):
     schema_required: bool = True
     timestamp_semantics: str = 'provider_event_creation_time'
     timestamp_semantics_by_event: tuple[tuple[str,str], ...] = ()
+    resource_identity: bool = False
 
     def definition(self):
         return {'adapter':self.name, 'mapping_version':self.version, 'adapter_version':'1',
                 'schema':self.schema, 'fields':dict(self.fields), 'events':dict(self.events),
                 'statuses':dict(self.statuses), 'signed':self.signed, 'illustrative':self.illustrative,
                 'schema_required':self.schema_required, 'timestamp_semantics':self.timestamp_semantics,
-                'timestamp_semantics_by_event':dict(self.timestamp_semantics_by_event)}
+                'timestamp_semantics_by_event':dict(self.timestamp_semantics_by_event),
+                **({'resource_identity':'provider_reference_type_status_v1'} if self.resource_identity else {})}
 
     def detect_schema(self, payload):
         schema = payload.get('schema_version')

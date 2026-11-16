@@ -53,7 +53,7 @@ class Ingestion:
 
     def accept(self, provider_id, payload, original_body, source_type, correlation_id,
                *, external_id=None, business_id=None, fingerprint_identity=False,
-               file_checksum=None, row_number=None, submission_job_id=None, metadata=None, transport_id=None):
+               file_checksum=None, row_number=None, submission_job_id=None, metadata=None, transport_id=None, source_endpoint=None):
         self.provider(provider_id)
         if not isinstance(payload, dict) or not payload:
             raise InvalidOperation('Event must be a nonempty JSON object')
@@ -97,7 +97,7 @@ class Ingestion:
                 raw = m.RawEvent(id=uuid4(), tenant_id=self.context.tenant_id, provider_id=provider_id,
                     provider_event_id=external_id, payload=payload, original_body=original_body.removeprefix("\ufeff"),
                     payload_hash=sha256(original_body.removeprefix("\ufeff").encode("utf-8")).hexdigest(),
-                    hash_method="wire_utf8_sha256", source_endpoint='webhook' if source_type == 'webhook' else 'import',
+                    hash_method="wire_utf8_sha256", source_endpoint=source_endpoint or ('webhook' if source_type == 'webhook' else 'import'),
                     ingestion_method='webhook' if source_type == 'webhook' else 'batch',
                     source_batch_reference=str(submission_job_id) if submission_job_id else None, schema_version='source-v1')
                 self.db.add(raw)

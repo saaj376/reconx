@@ -478,3 +478,28 @@ backend/.venv/bin/python backend/tests/benchmarks/trust_engine/runner.py \
 Reports export raw/aggregate JSON, CSV and Markdown, environment/source hashes, timings, memory and separate method-specific evaluation metrics. They measure pure Stage 7 functions, not database persistence or end-to-end financial throughput. The full RUN_DB_TESTS=1 test command above includes Stage 7 and all earlier regressions. Source snapshot, result, bucket, queue and model-time budgets are configurable through ASSESSMENT_* settings.
 
 Production RBAC, real provider API telemetry/credentials, live PayPal/Visa, MCP, AI and dashboard redesign remain future work. Stage 8 has not been started.
+
+## Stage 8 provider adapters and PayPal Sandbox
+
+Read-only Sandbox acquisition, provider capability/connection management, durable paginated sync,
+remote PayPal webhook verification and native normalization are implemented. Live Stage 8 acceptance
+is **pending actual credentials, Sandbox records and signed webhook evidence**; mock contract tests
+are not a substitute. Stage 9 has not begun.
+
+See [setup, architecture, API matrix and recovery](docs/provider-adapters.md),
+[implementation plan/audit](docs/stage-8-implementation-plan.md) and
+[verification report](docs/runbooks/stage-8-verification.md). Configure the new PayPal placeholders
+in local `.env`, apply Alembic migration `0012_provider_connections`, start the `provider-sync` worker,
+and open `/providers`. Never put client secrets in frontend settings.
+
+```bash
+# Repository root; loads .env without displaying credentials:
+RUN_DB_TESTS=1 backend/.venv/bin/python backend/tests/run_stage8.py -q
+# Actual Sandbox calls, after configuring credentials and reporting activity:
+RUN_PAYPAL_LIVE=1 PAYPAL_REQUIRE_RECORDS=1 \
+  backend/.venv/bin/python backend/tests/run_stage8.py tests/test_paypal_live.py -q
+```
+
+Visa has no selected API product/access and declares zero operational capabilities. Balance responses
+are preserved as source evidence, not promoted into complete settlements. No PayPal write/money-movement,
+production deployment, MCP server or LLM investigation functionality is introduced.
