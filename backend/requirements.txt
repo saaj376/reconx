@@ -11,3 +11,4 @@ python-multipart>=0.0.20,<1
 numpy>=2.2,<3
 scikit-learn>=1.7,<2
 httpx>=0.28,<1
+mcp==1.26.0

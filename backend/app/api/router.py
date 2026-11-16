@@ -35,3 +35,6 @@ router.include_router(trust_router)
 
 from app.api.connections import router as connections_router
 router.include_router(connections_router)
+
+from app.api.intelligence import router as intelligence_router
+router.include_router(intelligence_router)

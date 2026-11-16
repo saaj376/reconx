@@ -65,3 +65,6 @@ __all__ += ['AssessmentPolicy','AssessmentJob','TrustEvaluation','TrustDimension
 
 from app.models.connection import ProviderConnection, ProviderSync, ProviderSourcePage, ProviderWebhookAudit
 __all__ += ['ProviderConnection', 'ProviderSync', 'ProviderSourcePage', 'ProviderWebhookAudit']
+
+from app.models.mcp_report import MCPReportArtifact
+__all__ += ['MCPReportArtifact']

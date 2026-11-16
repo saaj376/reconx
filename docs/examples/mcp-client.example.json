@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "reconx": {
+      "command": "/absolute/path/reconx/backend/.venv/bin/python",
+      "args": ["/absolute/path/reconx/backend/mcp_stdio.py", "--no-operations"],
+      "env": {
+        "MCP_ENABLED": "true",
+        "MCP_ACCESS_TOKEN": "SET_PRIVATELY_IN_HOST",
+        "MCP_LOCAL_ROLE": "reader",
+        "MCP_LOCAL_SCOPES": "[\"reconx:read\"]"
+      }
+    }
+  }
+}

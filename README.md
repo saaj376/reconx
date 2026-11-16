@@ -503,3 +503,17 @@ RUN_PAYPAL_LIVE=1 PAYPAL_REQUIRE_RECORDS=1 \
 Visa has no selected API product/access and declares zero operational capabilities. Balance responses
 are preserved as source evidence, not promoted into complete settlements. No PayPal write/money-movement,
 production deployment, MCP server or LLM investigation functionality is introduced.
+
+## Stage 9 MCP server
+
+The independent local STDIO MCP server exposes ten typed tools, four resource families and five
+prompts through the existing financial services. Default access is reader-only; controlled job requests
+and report artifacts require explicit operator scope, authorization and idempotency keys. No financial
+mutation tools, remote MCP HTTP, model-provider integration or Stage 10/LangGraph is included.
+
+Apply migration `0013_mcp_reports`, configure the existing authorized local development tenant,
+and connect a compatible host using [MCP setup/security documentation](docs/mcp-server.md) and the
+[client configuration example](docs/examples/mcp-client.example.json). Actual official SDK client
+connectivity and scoped queries are covered by automated STDIO subprocess tests. See the
+[Stage 9 verification report](docs/runbooks/stage-9-verification.md). Stage 8 live Sandbox acceptance
+remains separately pending; MCP connectivity does not establish live provider or production readiness.

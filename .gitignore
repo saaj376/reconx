@@ -224,3 +224,22 @@ node_modules/
 *.tsbuildinfo
 .env.*
 !.env.example
+
+# Private MCP host configurations; keep example configurations tracked
+.mcp.json
+.mcp.local.json
+mcp-client.json
+mcp-client.local.json
+claude_desktop_config.json
+
+# Local credentials, private keys, and actual provider payload captures
+/.aws/
+/.secrets/
+/secrets/
+/private/
+/reports/private/
+/datasets/private/
+*.key
+*.private.pem
+*.p12
+*.pfx
