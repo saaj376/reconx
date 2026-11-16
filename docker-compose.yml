@@ -134,6 +134,9 @@ services:
   financial-verifier:
     <<: *ingestion-process
     command: ["python", "-m", "app.ingestion.worker", "financial-integrity"]
+  ai-investigator:
+    <<: *ingestion-process
+    command: ["python", "-m", "app.ingestion.worker", "investigation"]
   provider-sync:
     <<: *ingestion-process
     command: ["python", "-m", "app.ingestion.worker", "provider-sync"]

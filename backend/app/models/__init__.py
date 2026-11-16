@@ -68,3 +68,6 @@ __all__ += ['ProviderConnection', 'ProviderSync', 'ProviderSourcePage', 'Provide
 
 from app.models.mcp_report import MCPReportArtifact
 __all__ += ['MCPReportArtifact']
+
+from app.models.investigation import Investigation,InvestigationCall,InvestigationEvent,InvestigationCheckpoint,InvestigationWrite
+__all__ += ['Investigation','InvestigationCall','InvestigationEvent','InvestigationCheckpoint','InvestigationWrite']

@@ -517,3 +517,19 @@ and connect a compatible host using [MCP setup/security documentation](docs/mcp-
 connectivity and scoped queries are covered by automated STDIO subprocess tests. See the
 [Stage 9 verification report](docs/runbooks/stage-9-verification.md). Stage 8 live Sandbox acceptance
 remains separately pending; MCP connectivity does not establish live provider or production readiness.
+
+## Stage 10 AI Investigator
+
+A bounded LangGraph investigator now orchestrates actual Stage 9 MCP reads, validates evidence and
+produces typed, cited reports. PostgreSQL checkpoints/journals support recovery and human review;
+financial engines remain authoritative and all mutation/controlled-execution tools are excluded.
+The initial API-backed model adapter is configurable and disabled until credentials/model are supplied.
+Actual external model inference was not tested because no key was configured; fixture results are labelled.
+
+See [setup, graph, APIs and guardrails](docs/ai-investigator.md),
+[assessment/plan](docs/stage-10-implementation-plan.md),
+[verification](docs/runbooks/stage-10-verification.md),
+[synthetic examples](reports/evaluations/stage-10-examples.json) and
+[measured fixture metrics](reports/evaluations/stage-10-metrics.json).
+Apply migration `0014_investigations` and run the existing worker CLI in `investigation` mode.
+Stage 11 and dashboard redesign have not started.

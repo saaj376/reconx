@@ -1,0 +1,80 @@
+{
+  "source": "measured_fixture_workflows_with_real_langgraph_mcp_postgresql",
+  "samples": 5,
+  "citation_coverage": 1.0,
+  "validated_fact_count": 79,
+  "unsupported_claim_rate": 0,
+  "completed_investigation_rate": 1.0,
+  "correct_initial_tool_selection_rate": 1.0,
+  "mean_tool_calls": 2.6,
+  "total_latency_ms": 8260,
+  "human_review_escalation_rate": 1.0,
+  "cost_usd": null,
+  "cases": [
+    {
+      "workflow": "settlement",
+      "status": "COMPLETED",
+      "classification": "PARTIALLY_CONFIRMED",
+      "tool_calls": 2,
+      "tool_selection_correct": true,
+      "latency_ms": 1661,
+      "input_tokens_fixture_reported": 200,
+      "output_tokens_fixture_reported": 80,
+      "human_review": true,
+      "cost_usd": null
+    },
+    {
+      "workflow": "transaction",
+      "status": "COMPLETED",
+      "classification": "PARTIALLY_CONFIRMED",
+      "tool_calls": 2,
+      "tool_selection_correct": true,
+      "latency_ms": 1531,
+      "input_tokens_fixture_reported": 200,
+      "output_tokens_fixture_reported": 80,
+      "human_review": true,
+      "cost_usd": null
+    },
+    {
+      "workflow": "fee",
+      "status": "COMPLETED",
+      "classification": "PARTIALLY_CONFIRMED",
+      "tool_calls": 3,
+      "tool_selection_correct": true,
+      "latency_ms": 901,
+      "input_tokens_fixture_reported": 200,
+      "output_tokens_fixture_reported": 80,
+      "human_review": true,
+      "cost_usd": null
+    },
+    {
+      "workflow": "duplicate",
+      "status": "COMPLETED",
+      "classification": "PARTIALLY_CONFIRMED",
+      "tool_calls": 3,
+      "tool_selection_correct": true,
+      "latency_ms": 928,
+      "input_tokens_fixture_reported": 200,
+      "output_tokens_fixture_reported": 80,
+      "human_review": true,
+      "cost_usd": null
+    },
+    {
+      "workflow": "daily",
+      "status": "COMPLETED",
+      "classification": "PARTIALLY_CONFIRMED",
+      "tool_calls": 3,
+      "tool_selection_correct": true,
+      "latency_ms": 3239,
+      "input_tokens_fixture_reported": 200,
+      "output_tokens_fixture_reported": 80,
+      "human_review": true,
+      "cost_usd": null
+    }
+  ],
+  "limitations": [
+    "Model responses/token counters are test fixtures, not live model performance or billing.",
+    "UUIDs refer to isolated synthetic test schemas, removed after tests.",
+    "No financial/fraud accuracy or provider coverage claim."
+  ]
+}

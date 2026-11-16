@@ -10,3 +10,14 @@ failure prevents controlled service execution; job/artifact writes and completio
 Client cancellation may leave an accepted bounded job; idempotent retry inspects its outcome.
 No tool accepts SQL, shell, arbitrary URLs/files, policy changes, overrides or money movement.
 See [detailed security assumptions and limitations](../mcp-server.md).
+
+## Stage 10 investigator
+
+Financial data crosses the actual MCP authentication boundary. Model outputs cannot choose tenant,
+actor, scopes, endpoints or arbitrary tool arguments. The allowlist excludes all controlled jobs and
+financial mutations. Confirmed claims are deterministic fact projections validated against persisted
+MCP responses; model-selected IDs and monetary assertions cannot create facts. Private graph state has
+server-owned thread IDs, owner fencing, safe JSON checkpointing, access expiry and fixed budgets.
+Prompt/query redaction, minimal model context and disabled implicit LangSmith tracing reduce exposure.
+Review/resume cannot change financial truth; cancellation cannot revoke a model request already sent.
+See [investigator security and limitations](../ai-investigator.md).
