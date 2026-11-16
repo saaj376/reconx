@@ -4,7 +4,7 @@ from typing import Literal
 from pydantic import Field, SecretStr, AwareDatetime
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-SDK_VERSION='1.26.0'
+SDK_VERSION='1.30.0'
 PROTOCOL_VERSION='2025-11-25'
 
 

@@ -1,0 +1,75 @@
+name: Verify ReconX
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: reconx
+          POSTGRES_USER: reconx
+          POSTGRES_PASSWORD: ci-isolated-not-a-deployment-secret
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U reconx" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+    env:
+      POSTGRES_PASSWORD: ci-isolated-not-a-deployment-secret
+      RUN_DB_TESTS: '1'
+      REDIS_URL: redis://localhost:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r backend/requirements.txt -r backend/requirements-dev.txt ruff pip-audit
+      - name: Critical Python lint and syntax
+        run: |
+          ruff check backend/app scripts --select E9,F63,F7,F82
+          ruff format --check backend/app/api/dashboard.py backend/app/services/identity.py backend/app/services/request_budget.py backend/app/ai_investigator/prompts.py backend/app/ai_investigator/routing.py backend/tests/final_release scripts
+          python -m compileall -q backend/app scripts
+      - name: Financial, tenant, migration, MCP and investigator regression
+        run: python backend/tests/run_stage8.py -q --junitxml=../reports/tests/ci.xml
+      - run: npm ci --prefix frontend
+      - run: npm run format:check --prefix frontend
+      - run: npm run lint --prefix frontend
+      - run: npm test --prefix frontend
+      - run: npm run build --prefix frontend
+      - name: Dependency audit
+        run: |
+          pip-audit -r backend/requirements.txt
+          npm audit --prefix frontend --audit-level=high
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build immutable local images
+        run: |
+          docker build -t reconx-backend:${{ github.sha }} backend
+          docker build -t reconx-frontend:${{ github.sha }} frontend
+      - uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: reconx-backend:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+      - uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: reconx-frontend:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-${{ github.sha }}
+          path: reports/

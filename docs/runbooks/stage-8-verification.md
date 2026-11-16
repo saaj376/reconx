@@ -1,9 +1,13 @@
 # Stage 8 implementation and verification report
 
-Verified 2026-11-16. **Stage 8 live acceptance is not complete.** The read-only Sandbox
-implementation and local verification are present, but no actual PayPal API response or signed
-Sandbox delivery has been obtained. The user will configure credentials in local `.env`.
-Stage 9 has not been started.
+Initial implementation verification: 2026-11-16. Updated testing status: **2026-11-17 IST**.
+**Stage 8 live acceptance is not complete.** Actual Sandbox OAuth works; Transaction
+Search and balances return HTTP 403. Webhook ID and the native Sandbox connection are
+configured. The public receiver is reachable; simulator events are rejected by signature
+verification. No genuine signed Sandbox event has been accepted yet.
+
+Later stages are tracked separately in [implementation status](../implementation-status.md).
+See the [current PayPal test procedure and results](paypal-sandbox-testing.md).
 
 ## Implemented and exercised
 
@@ -64,14 +68,14 @@ runs used the actual local PostgreSQL/Redis configuration loaded without printin
 
 | Official endpoint | Actual live call made? | Returned actual records? |
 | --- | --- | --- |
-| POST `/v1/oauth2/token` | No: client ID/secret absent | Not established |
-| GET `/v1/reporting/transactions` | No | Not established; pagination live acceptance pending |
+| POST `/v1/oauth2/token` | Actual Sandbox call succeeded | OAuth verified |
+| GET `/v1/reporting/transactions` | Actual call returned HTTP 403 | Permission denied; no records or live pagination verified |
 | GET `/v2/checkout/orders/{id}` | No | Not established |
 | GET `/v2/payments/authorizations/{id}` | No | Not established |
 | GET `/v2/payments/captures/{id}` | No | Not established |
 | GET `/v2/payments/refunds/{id}` | No | Not established |
-| GET `/v1/reporting/balances` | No | Not established |
-| POST `/v1/notifications/verify-webhook-signature` | No actual signed delivery | Not established |
+| GET `/v1/reporting/balances` | Actual call returned HTTP 403 | Permission denied; balance data unavailable |
+| POST `/v1/notifications/verify-webhook-signature` | Simulator reached receiver and was rejected | Genuine signed-delivery acceptance not established |
 | GET `/v1/reporting/get-balance-net-summary` | No; not enabled | Unsupported until access/schema verified |
 | GET `/v1/reporting/get-daily-summary` | No; not enabled | Unsupported until access/schema verified |
 
@@ -82,12 +86,12 @@ use the real HTTP client and do not substitute fixtures for authentication/permi
 
 ## Remaining acceptance work
 
-1. Configure Sandbox REST credentials, Reporting permission and existing Sandbox activity.
-2. Enable the existing authorized development tenant and create a native PayPal source/connection.
+1. Credentials are configured; obtain effective Reporting permission and existing Sandbox activity.
+2. A separate native Sandbox tenant/provider/connection now exists. Enable local dashboard access only when needed.
 3. Run actual OAuth, nonempty transaction retrieval and live pagination (requires >1 record).
 4. Retrieve existing order/authorization/capture/refund IDs and test balances under account entitlements.
-5. Register a reachable HTTPS listener, configure the actual webhook ID/connection routing and verify
-   a real signed Sandbox delivery. Repeat delivery and inspect durable results.
+5. Listener, webhook ID and connection routing are configured. Generate and verify a genuine
+   signed Sandbox delivery; then repeat delivery and inspect durable results.
 6. Run `app.connectors.live_smoke` on actual Sandbox source records and record persisted Stages 3–7
    results. Financial status may correctly remain incomplete/unmatched without independent evidence.
 7. Run ML inference only if a suitable population and an explicitly activated, evaluated model exist.
@@ -124,3 +128,23 @@ by placeholders in `.env` and `.env.example`: `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT
 
 See the [complete Stage 8 file manifest](../../reports/stage-8-files.md). Local `.env` was extended only
 with missing blank Sandbox placeholders, preserving existing configuration; it remains untracked.
+
+## Stage 12 live recheck
+
+Actual Sandbox OAuth succeeded. Actual Transaction Search and balances returned
+HTTP 403 / `provider_permission_denied`; no actual records were accepted.
+Live signature/lifecycle/pipeline checks remain unverified. Detailed results:
+`reports/readiness/paypal-live-results.json` and `reports/tests/stage-12-paypal-live.xml`.
+
+## Webhook connectivity and simulator check — 2026-11-17 IST
+
+The tunnel was corrected from port 80 (public HTTP 502) to port 8000 (public `/health`
+HTTP 200). PayPal's registered listener matches the configured webhook ID. Simulator
+POSTs reach `/api/v1/webhooks/paypal` and return HTTP 400 with
+`Invalid PayPal webhook signature`. Database inspection found seven `INVALID` audit
+entries for the configured connection and no `VERIFIED` entries. This proves receiver
+reachability and rejection, not genuine event acceptance or financial processing.
+
+The simulator is incompatible with this receiver's official remote verification method;
+do not disable verification or treat simulator data as real financial records. See the
+[current testing guide](paypal-sandbox-testing.md) for genuine-event acceptance steps.

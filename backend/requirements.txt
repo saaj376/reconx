@@ -11,6 +11,8 @@ python-multipart>=0.0.20,<1
 numpy>=2.2,<3
 scikit-learn>=1.7,<2
 httpx>=0.28,<1
-mcp==1.26.0
+mcp==1.30.0
 langgraph==1.2.22
 langgraph-checkpoint==4.3.2
+
+PyJWT[crypto]==2.15.1

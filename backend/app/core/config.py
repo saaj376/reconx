@@ -67,12 +67,25 @@ class Settings(BaseSettings):
     paypal_webhook_connection_id: UUID | None = None
     provider_sync_max_pending: int = Field(default=100, ge=1, le=10000)
 
+    http_requests_per_minute: int = Field(default=120,ge=10,le=10000)
+    auth_mode: str = 'development'
+    oidc_issuer: str = ''
+    oidc_audience: str = ''
+    oidc_public_keys: dict[str, str] = {}
+    oidc_subject_bindings: dict[str, dict[str, str]] = {}
+
     dev_api_enabled: bool = False
     dev_api_token: SecretStr | None = None
     dev_tenant_id: UUID | None = None
 
     @model_validator(mode="after")
     def validate_development_access(self):
+        if self.auth_mode not in ('development', 'oidc'):
+            raise ValueError('Unsupported identity mode')
+        if self.auth_mode == 'oidc' and (not self.oidc_issuer.startswith('https://') or not self.oidc_audience or not self.oidc_public_keys):
+            raise ValueError('OIDC requires HTTPS issuer, audience and trusted public keys')
+        if self.dev_api_enabled and self.auth_mode != 'development':
+            raise ValueError('Development access cannot be combined with OIDC')
         if self.dev_api_enabled:
             if self.environment not in ("development", "test"):
                 raise ValueError(

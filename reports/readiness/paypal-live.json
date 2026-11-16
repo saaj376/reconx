@@ -1,0 +1,37 @@
+{
+  "source": "actual PayPal Sandbox HTTP; existing configured credentials; no money movement",
+  "results": {
+    "POST /v1/oauth2/token": "PASSED: client-credentials authentication",
+    "GET /v1/reporting/transactions": "FAILED: provider_permission_denied (HTTP 403)",
+    "GET /v1/reporting/balances": "FAILED: provider_permission_denied (HTTP 403)"
+  },
+  "actual_financial_records_retrieved": false,
+  "pagination_live_verified": false,
+  "live_webhook_verified": false,
+  "webhook_limitation": "Webhook ID and connection are configured. Simulator reaches the receiver and is rejected; genuine signed Sandbox acceptance remains unverified.",
+  "lifecycle_live_verified": false,
+  "pipeline_live_verified": false,
+  "pytest": {
+    "passed": 1,
+    "failed": 2,
+    "skipped": 6
+  },
+  "next_step": "Generate a genuine Sandbox checkout event through the same registered app; retry reporting after PayPal grants the reporting scope. Existing lifecycle IDs and pipeline smoke configuration are still required.",
+  "documentation_updated_at": "2026-11-17T00:50:05.520365+05:30",
+  "current_webhook_setup": {
+    "webhook_id_configured": true,
+    "connection_configured": true,
+    "connection_persisted": true,
+    "public_health_last_observed_status": 200,
+    "tunnel_last_observed_target": "http://localhost:8000",
+    "simulator_delivery_observed": true,
+    "simulator_http_status": 400,
+    "simulator_error": "Invalid PayPal webhook signature",
+    "audit_snapshot": {
+      "INVALID": 7
+    },
+    "audit_snapshot_scope": "Configured Sandbox connection; database inspection on 2026-11-17 IST",
+    "genuine_signed_event_accepted": false,
+    "live_end_to_end_verified": false
+  }
+}

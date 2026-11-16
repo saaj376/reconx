@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { parseFinancialJSON } from '../services/financialJson';
+import { useEffect, useState } from 'react';
+import { useWorkspace } from '../services/workspace';
 import { config } from '../services/config';
 
 type Connection = { id:string; provider_id:string; name:string; status:string; environment:string; capabilities:string[]; last_successful_sync:string|null; last_sync_status:string|null };
@@ -6,7 +8,9 @@ type Sync = { id:string; status:string; kind:string; checkpoint:number; retrieve
 type ProviderRecord = { raw_id:string; environment:string; payload:unknown; canonical:unknown[]; normalization:unknown[]; reconciliation:unknown[]; financial_integrity:unknown[]; trust:unknown[]; anomalies:unknown[] };
 
 export function ProvidersPage() {
-  const [token,setToken]=useState('');
+  const workspace=useWorkspace();
+  const [token,setToken]=useState(workspace.token);
+  useEffect(() => { setToken(workspace.token); setConnections([]); setSelected(null); setSyncs([]); setRecords([]); }, [workspace.token]);
   const [connections,setConnections]=useState<Connection[]>([]);
   const [selected,setSelected]=useState<Connection|null>(null);
   const [syncs,setSyncs]=useState<Sync[]>([]);
@@ -19,7 +23,7 @@ export function ProvidersPage() {
   async function api<T>(path:string,method='GET',body?:unknown):Promise<T> {
     const result=await fetch(`${config.apiBaseUrl}/api/v1/provider-connections${path}`,{method,
       headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
-    const data=await result.json();
+    const data=typeof result.text === 'function' ? parseFinancialJSON(await result.text()) : await result.json();
     if(!result.ok) throw new Error(data.error?.message || `Request failed (${result.status})`);
     return data;
   }

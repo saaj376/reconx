@@ -1,0 +1,13 @@
+{
+  "release": "stages-11-12",
+  "production_ready": false,
+  "gates": [
+    {"id":"G0","status":"awaiting_approval","owner":"product-and-security","signed_off_by":null,"evidence":"docs/threat-model/README.md"},
+    {"id":"G1","status":"awaiting_approval","owner":"financial-controller","signed_off_by":null,"evidence":"reports/tests/stage-11-12-final.xml"},
+    {"id":"G2","status":"unverified","owner":"provider-integration","signed_off_by":null,"evidence":"docs/runbooks/stage-8-verification.md"},
+    {"id":"G3","status":"awaiting_approval","owner":"security","signed_off_by":null,"evidence":"docs/runbooks/stage-11-12.md"},
+    {"id":"G4","status":"partially_verified","owner":"platform-operations","signed_off_by":null,"evidence":"reports/recovery/stage-12-drill.json"},
+    {"id":"G5","status":"awaiting_approval","owner":"legal-and-privacy","signed_off_by":null,"evidence":null},
+    {"id":"G6","status":"awaiting_approval","owner":"pilot-business-owner","signed_off_by":null,"evidence":null}
+  ]
+}

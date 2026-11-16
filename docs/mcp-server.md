@@ -1,7 +1,7 @@
 # ReconX MCP server — Stage 9
 
 The independent local STDIO server exposes persisted ReconX evidence and controlled background jobs.
-It uses official `mcp==1.26.0`, targeting protocol `2025-11-25`. The SDK retains its standard negotiation
+It uses official `mcp==1.30.0`, targeting protocol `2025-11-25`. The SDK retains its standard negotiation
 of earlier supported protocol revisions; the automated client verifies `2025-11-25`.
 Stage 10, LangGraph, LLM investigation and external financial operations are absent.
 
@@ -228,6 +228,6 @@ and [architecture plan](stage-9-implementation-plan.md).
 
 ## Official references
 
-- [Official MCP Python SDK, pinned release](https://github.com/modelcontextprotocol/python-sdk/tree/v1.26.0)
+- [Official MCP Python SDK, pinned release](https://github.com/modelcontextprotocol/python-sdk/tree/v1.30.0)
 - [MCP 2025-11-25 authorization and STDIO environment distinction](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)
 - [MCP security guidance](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices)

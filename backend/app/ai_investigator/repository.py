@@ -91,9 +91,17 @@ class Repository:
             row=db.scalar(select(m.InvestigationCall).where(m.InvestigationCall.tenant_id==self.ctx.tenant_id,m.InvestigationCall.investigation_id==self.identifier,m.InvestigationCall.call_key==key).with_for_update())
             if row.status!='RESERVED':return
             row.status='FAILED' if error else 'COMPLETED';row.response=response;row.usage=usage or {};row.duration_ms=int(duration_ms);row.error_code=error
+    def estimated_cost(self):
+        from decimal import Decimal
+        with Session(self.engine) as db:
+            self.job(db)
+            calls=list(db.scalars(select(m.InvestigationCall).where(m.InvestigationCall.tenant_id==self.ctx.tenant_id,m.InvestigationCall.investigation_id==self.identifier,m.InvestigationCall.kind=='model')))
+            if not calls or any(c.status!='COMPLETED' or c.usage.get('cost_usd') is None for c in calls):return None
+            return str(sum((Decimal(c.usage['cost_usd']) for c in calls),Decimal(0)))
+
     def usage(self):
         with Session(self.engine) as db:
             self.job(db)
             calls=list(db.scalars(select(m.InvestigationCall).where(m.InvestigationCall.tenant_id==self.ctx.tenant_id,m.InvestigationCall.investigation_id==self.identifier)))
-            return {'input_tokens':sum(c.usage.get('input_tokens',0) for c in calls),'output_tokens':sum(c.usage.get('output_tokens',0) for c in calls),
+            return {'cached_input_tokens':sum(c.usage.get('cached_input_tokens',0) for c in calls),'input_tokens':sum(c.usage.get('input_tokens',0) for c in calls),'output_tokens':sum(c.usage.get('output_tokens',0) for c in calls),
                 'reserved_tokens':sum(c.reserved_tokens for c in calls),'tool_calls':sum(c.kind!='model' for c in calls),'model_calls':sum(c.kind=='model' for c in calls)}

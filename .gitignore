@@ -243,3 +243,35 @@ claude_desktop_config.json
 *.private.pem
 *.p12
 *.pfx
+
+# Encrypted backups and local recovery artifacts (reports remain tracked)
+*.dump
+*.backup
+*.gpg
+*.pgpass
+/deploy/runtime/
+
+# Generated verification artifacts; retain curated reports and readiness gates
+/reports/tests/
+/reports/browser/
+/reports/performance/
+/reports/recovery/
+/reports/readiness/python-dependencies.json
+/reports/readiness/frontend-dependencies.json
+/reports/readiness/container-builds.json
+/reports/readiness/container-smoke.json
+
+# Local browser-test output and tool caches
+playwright-report/
+test-results/
+.vite/
+.eslintcache
+.prettiercache
+
+# Editor/OS temporary files
+*.swp
+*.swo
+*.tmp
+*~
+.DS_Store
+Thumbs.db

@@ -21,7 +21,7 @@ def view(db,row):
     return InvestigationView(id=row.id,status=row.status,classification=row.classification,workflow_version=row.workflow_version,
         model_provider=row.model_provider,model_version=row.model_version,created_at=row.created_at,updated_at=row.updated_at,
         completed_at=row.completed_at,review_reason=row.review_reason,error_code=row.error_code,request_id=row.correlation_id,
-        tool_call_count=sum(c.kind!='model' for c in calls),token_usage={'input_tokens':sum(c.usage.get('input_tokens',0) for c in calls),
+        tool_call_count=sum(c.kind!='model' for c in calls),token_usage={'cached_input_tokens':sum(c.usage.get('cached_input_tokens',0) for c in calls),'input_tokens':sum(c.usage.get('input_tokens',0) for c in calls),
             'output_tokens':sum(c.usage.get('output_tokens',0) for c in calls),'reserved_tokens':sum(c.reserved_tokens for c in calls)})
 
 

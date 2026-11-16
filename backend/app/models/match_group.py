@@ -1,4 +1,7 @@
 from __future__ import annotations
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from app.models import Discrepancy, FinancialEvent
 from decimal import Decimal
 from uuid import UUID
 from typing import Any

@@ -1,0 +1,58 @@
+{
+  "as_of": "2026-11-16T18:58:29.289673+00:00",
+  "overall_status": "PARTIALLY_IMPLEMENTED_NOT_PRODUCTION_APPROVED",
+  "backend_regression": {
+    "passed": 613,
+    "skipped": 9,
+    "failed": 0,
+    "seconds": 156.93,
+    "report": "reports/tests/stage-11-12-final.xml"
+  },
+  "targeted_final_projection_tests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "frontend": {
+    "passed": 19,
+    "failed": 0,
+    "build": "PASSED",
+    "format": "PASSED"
+  },
+  "python_critical_lint": "PASSED",
+  "migration_head": "0014_investigations",
+  "dependency_audits": {
+    "python": "no known vulnerabilities",
+    "frontend": "0 vulnerabilities",
+    "mcp_security_upgrade": "1.26.0 -> 1.30.0"
+  },
+  "actual_paypal": {
+    "oauth": "PASSED",
+    "transaction_search": "HTTP 403 permission denied",
+    "balances": "HTTP 403 permission denied",
+    "tests": {
+      "passed": 1,
+      "failed": 2,
+      "skipped": 6
+    }
+  },
+  "recovery": "70 tables and 2122 rows restored and content-hash verified; 3.929s local total; production RPO/PITR unverified",
+  "limitations": [
+    "No actual PayPal transaction data retrieved",
+    "No accepted genuine signed webhook delivery or configured LLM model/key",
+    "Operational UI exposes API projections; richer lifecycle/review/filter UX remains partial",
+    "OIDC HTTP is implemented; deployed IdP integration and investigator production identity remain unverified",
+    "No sustained production load/PITR/alert transport/distributed tracing acceptance",
+    "GitHub workflows, secret/container scans and staging/production deployments not executed here",
+    "G0\u2013G6 await accountable owner approval; legal/privacy/pilot acceptance open"
+  ],
+  "webhook_testing_update": {
+    "updated_at": "2026-11-17T00:50:05.520365+05:30",
+    "configuration": "Webhook ID and native Sandbox connection configured",
+    "connectivity": "Public health 200; incoming simulator POSTs observed",
+    "simulator": "HTTP 400 Invalid PayPal webhook signature; expected for remote verification",
+    "audit_outcomes": {
+      "INVALID": 7
+    },
+    "genuine_acceptance": "NOT VERIFIED"
+  }
+}

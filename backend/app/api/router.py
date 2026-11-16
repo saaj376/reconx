@@ -41,3 +41,6 @@ router.include_router(intelligence_router)
 
 from app.api.investigations import router as investigations_router
 router.include_router(investigations_router)
+
+from app.api.dashboard import router as dashboard_router
+router.include_router(dashboard_router)

@@ -23,7 +23,8 @@ class InvestigationGraph:
 
     async def model_call(self,name,schema,payload):
         if len(canonical(payload).encode())>self.settings.max_context_bytes:raise ModelError('model_context_budget_exceeded')
-        key=fingerprint({'kind':'model','name':name,'input':payload,'workflow':WORKFLOW_VERSION})
+        from app.ai_investigator.prompts import PROMPT_VERSION
+        key=fingerprint({'prompt_version':PROMPT_VERSION,'model':self.settings.llm_model,'routes':[self.settings.llm_query_model,self.settings.llm_report_model],'kind':'model','name':name,'input':payload,'workflow':WORKFLOW_VERSION})
         old=self.repo.call(key)
         if old:
             if old.status=='COMPLETED':return old.response,old.usage
@@ -34,7 +35,7 @@ class InvestigationGraph:
         try:
             result=await asyncio.wait_for(self.model.structured(schema,payload,self.settings.max_output_tokens),timeout=min(self.settings.model_timeout_seconds*2+1,max(.01,self.deadline-time.monotonic())))
             validated=schema.model_validate(result.output)
-            usage={'input_tokens':result.input_tokens,'output_tokens':result.output_tokens,'model_version':result.model_version,'attempts':result.attempts,'cost_usd':None}
+            usage={'input_tokens':result.input_tokens,'output_tokens':result.output_tokens,'model_version':result.model_version,'attempts':result.attempts,'cost_usd':result.estimated_cost_usd,'cached_input_tokens':result.cached_input_tokens,'prompt_version':result.prompt_version,'static_cache_status':result.static_cache_status}
             self.repo.complete(key,response=validated.model_dump(mode='json'),usage=usage,duration_ms=(time.monotonic()-started)*1000)
             return validated.model_dump(mode='json'),usage
         except (ModelError,asyncio.TimeoutError) as exc:
@@ -58,9 +59,15 @@ class InvestigationGraph:
         return run
 
     async def understand(self,state):
-        result,usage=await self.model_call('query_understanding',Interpretation,{'query':state['original_user_query'],
-            'provided_scope':state['identified_scope'],'reference_date_utc':datetime.now(timezone.utc).date().isoformat(),
-            'available_read_tools':sorted(self.available),'instruction':'Extract only UUIDs actually supplied in the query or provided scope. External labels require clarification. Never interpret a user amount as evidence.'})
+        from app.ai_investigator.routing import route, ROUTER_VERSION
+        routed=route(state['original_user_query'],state['identified_scope'])
+        if routed is not None:
+            result=routed.model_dump(mode='json');usage={'model_version':ROUTER_VERSION}
+            self.repo.event('query-routing','query_routed',{'router_version':ROUTER_VERSION,'model_call_saved':True})
+        else:
+            result,usage=await self.model_call('query_understanding',Interpretation,{'query':state['original_user_query'],
+                'provided_scope':state['identified_scope'],'reference_date_utc':datetime.now(timezone.utc).date().isoformat(),
+                'available_read_tools':sorted(self.available),'instruction':'Extract only UUIDs actually supplied in the query or provided scope. External labels require clarification. Never interpret a user amount as evidence.'})
         interpretation=Interpretation.model_validate(result);original=Scope.model_validate(state['identified_scope'])
         supplied=set(re.findall(r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}',state['original_user_query']))
         for value in original.model_dump(mode='json').values():
@@ -207,11 +214,13 @@ class InvestigationGraph:
         ranked=sorted(facts,key=lambda f:(f.get('entity_id') not in critical_ids,f['category']!='integrity',f['field'] not in ('difference_minor','verification_status','financial_verification_status','status')))
         candidates=ranked[:25]
         selected=candidates;hypotheses=[]
+        report_model_version=state.get('model_version',self.settings.llm_model or 'unconfigured')
         if facts and state.get('execution_status') not in ('FAILED','OUT_OF_SCOPE'):
             draft,usage=await self.model_call('report_selection',Draft,{'workflow':state['investigation_type'],
                 'facts':[{'id':f['id'],'statement':f['statement']} for f in candidates],
                 'missing_evidence':state.get('missing_evidence',[])[:10],
                 'instruction':'Select only the supplied fact IDs. Hypotheses are provisional categories, never confirmed causes.'})
+            report_model_version=usage['model_version']
             by_id={f['id']:f for f in candidates};requested=[str(v) for v in draft['selected_fact_ids']]
             if any(v not in by_id for v in requested):
                 limitations.append('Unsupported model citations were blocked. No model-proposed factual claim was accepted.')
@@ -238,8 +247,8 @@ class InvestigationGraph:
                 'Source/API/ML coverage is not certified by the language model.'])),
             recommended_next_steps=['Inspect cited backend source records.','Obtain missing evidence and request deterministic verification through existing authorized services.'],
             evidence_citations=sorted({f['evidence_id'] for f in selected}),confidence_explanation='Confidence is based on cited persisted facts and separate backend trust dimensions; no probability or financial success is inferred.',
-            model_provider=self.settings.llm_provider,model_version=state.get('model_version',self.settings.llm_model or 'unconfigured'),workflow_version=WORKFLOW_VERSION,
-            token_usage=usage,cost_usd=None)
+            model_provider=self.settings.llm_provider,model_version=report_model_version,workflow_version=WORKFLOW_VERSION,
+            token_usage=usage,cost_usd=self.repo.estimated_cost())
         return {'final_report':report.model_dump(mode='json'),'classification':classification,'token_usage':usage}
 
     async def final_validate(self,state):

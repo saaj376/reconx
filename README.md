@@ -477,14 +477,15 @@ backend/.venv/bin/python backend/tests/benchmarks/trust_engine/runner.py \
 
 Reports export raw/aggregate JSON, CSV and Markdown, environment/source hashes, timings, memory and separate method-specific evaluation metrics. They measure pure Stage 7 functions, not database persistence or end-to-end financial throughput. The full RUN_DB_TESTS=1 test command above includes Stage 7 and all earlier regressions. Source snapshot, result, bucket, queue and model-time budgets are configurable through ASSESSMENT_* settings.
 
-Production RBAC, real provider API telemetry/credentials, live PayPal/Visa, MCP, AI and dashboard redesign remain future work. Stage 8 has not been started.
+This describes the historical Stage 7 boundary; current implementation and acceptance status are recorded in [implementation status](docs/implementation-status.md).
 
 ## Stage 8 provider adapters and PayPal Sandbox
 
 Read-only Sandbox acquisition, provider capability/connection management, durable paginated sync,
 remote PayPal webhook verification and native normalization are implemented. Live Stage 8 acceptance
-is **pending actual credentials, Sandbox records and signed webhook evidence**; mock contract tests
-are not a substitute. Stage 9 has not begun.
+is **incomplete**: actual OAuth succeeds, but reporting/balances return 403. Webhook
+configuration and connectivity are verified; genuine signed-event acceptance and actual
+financial records remain unverified. Mock contract tests are not a substitute.
 
 See [setup, architecture, API matrix and recovery](docs/provider-adapters.md),
 [implementation plan/audit](docs/stage-8-implementation-plan.md) and
@@ -533,3 +534,22 @@ See [setup, graph, APIs and guardrails](docs/ai-investigator.md),
 [measured fixture metrics](reports/evaluations/stage-10-metrics.json).
 Apply migration `0014_investigations` and run the existing worker CLI in `investigation` mode.
 Stage 11 and dashboard redesign have not started.
+
+## Financial workspace and release evidence (Stages 11–12)
+
+The React workspace now reads tenant-scoped financial APIs, with exact amount
+rendering, explicit coverage, searchable references and investigator progress/review.
+Optional OIDC verifies signed identities against server-owned tenant/role grants.
+See the [Stage 11–12 runbook](docs/runbooks/stage-11-12.md) for configuration, tests,
+CI/CD, encrypted backups, recovery evidence and the deliverable matrix.
+
+**Production is not approved.** Live provider/model acceptance, production load/PITR,
+complete staging deployment and G0–G6 owner sign-offs remain outstanding.
+
+### Current PayPal testing results
+
+See [Sandbox test steps and observed results](docs/runbooks/paypal-sandbox-testing.md).
+Actual live tests: **1 passed, 2 failed, 6 skipped**. OAuth passed; reporting and balances
+were denied. Simulator deliveries reach the webhook but return **400 Invalid PayPal
+webhook signature**, expected for the remote verification method. A genuine signed
+Sandbox event returning 202 has not yet been verified.

@@ -48,7 +48,7 @@ async def execute(engine,token,settings,*,model=None,client_factory=None,hook=No
     try:
         async with (client_factory(ctx,settings) if client_factory else production_client()) as client:
             await client.discover()
-            runner=InvestigationGraph(repo,settings,model or model_factory(settings),client,saver,elapsed_ms=elapsed)
+            runner=InvestigationGraph(repo,settings,model or model_factory(settings,namespace=str(ctx.tenant_id)+':'+ctx.actor_id+':reconx-read-investigate'),client,saver,elapsed_ms=elapsed)
             graph=runner.compile();previous=await graph.aget_state(config)
             if previous.values:
                 value=Command(resume=resume) if resume else None

@@ -1,0 +1,57 @@
+name: Controlled release
+on:
+  workflow_dispatch:
+    inputs:
+      backend_image:
+        description: Previously verified backend repository@sha256 digest
+        required: true
+      frontend_image:
+        description: Previously verified frontend repository@sha256 digest
+        required: true
+permissions:
+  contents: read
+jobs:
+  staging:
+    environment: staging
+    runs-on: [self-hosted, reconx-staging]
+    env:
+      BACKEND_IMAGE: ${{ inputs.backend_image }}
+      FRONTEND_IMAGE: ${{ inputs.frontend_image }}
+      RECONX_RUNTIME_ENV: ${{ vars.RUNTIME_ENV_FILE }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate immutable references
+        shell: bash
+        run: |
+          [[ "$BACKEND_IMAGE" =~ ^[a-zA-Z0-9./_-]+@sha256:[a-f0-9]{64}$ ]]
+          [[ "$FRONTEND_IMAGE" =~ ^[a-zA-Z0-9./_-]+@sha256:[a-f0-9]{64}$ ]]
+          test -f "$RECONX_RUNTIME_ENV"
+      - name: Stage verified application images
+        run: |
+          docker compose -f deploy/compose.release.yml pull
+          docker compose -f deploy/compose.release.yml up -d --wait --wait-timeout 120
+          curl --fail --silent http://127.0.0.1:8000/health/database
+          curl --fail --silent http://127.0.0.1:8080/ > /dev/null
+  production:
+    needs: staging
+    environment: production
+    runs-on: [self-hosted, reconx-production]
+    env:
+      BACKEND_IMAGE: ${{ inputs.backend_image }}
+      FRONTEND_IMAGE: ${{ inputs.frontend_image }}
+      RECONX_RUNTIME_ENV: ${{ vars.RUNTIME_ENV_FILE }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require signed production gates
+        run: python3 scripts/check_release_gates.py
+      - name: Validate immutable references
+        shell: bash
+        run: |
+          [[ "$BACKEND_IMAGE" =~ ^[a-zA-Z0-9./_-]+@sha256:[a-f0-9]{64}$ ]]
+          [[ "$FRONTEND_IMAGE" =~ ^[a-zA-Z0-9./_-]+@sha256:[a-f0-9]{64}$ ]]
+          test -f "$RECONX_RUNTIME_ENV"
+      - run: |
+          docker compose -f deploy/compose.release.yml pull
+          docker compose -f deploy/compose.release.yml up -d --wait --wait-timeout 120
+          curl --fail --silent http://127.0.0.1:8000/health/database
+          curl --fail --silent http://127.0.0.1:8080/ > /dev/null

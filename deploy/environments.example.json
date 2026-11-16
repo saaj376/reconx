@@ -1,0 +1,7 @@
+{
+  "development": {"ENVIRONMENT":"development","AUTH_MODE":"development","DEV_API_ENABLED":false},
+  "test": {"ENVIRONMENT":"test","AUTH_MODE":"development","DEV_API_ENABLED":false,"RUN_DB_TESTS":"1"},
+  "sandbox": {"ENVIRONMENT":"staging","AUTH_MODE":"oidc","DEV_API_ENABLED":false,"PAYPAL_BASE_URL":"https://api-m.sandbox.paypal.com"},
+  "staging": {"ENVIRONMENT":"staging","AUTH_MODE":"oidc","DEV_API_ENABLED":false,"INVESTIGATOR_ENABLED":false},
+  "production": {"ENVIRONMENT":"production","AUTH_MODE":"oidc","DEV_API_ENABLED":false,"INVESTIGATOR_ENABLED":false,"PAYPAL_BASE_URL":"https://api-m.sandbox.paypal.com"}
+}

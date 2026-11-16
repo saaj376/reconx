@@ -1,4 +1,5 @@
 from pathlib import Path
+from decimal import Decimal
 from typing import Literal
 from pydantic import Field,SecretStr
 from pydantic_settings import BaseSettings,SettingsConfigDict
@@ -12,6 +13,11 @@ class InvestigatorSettings(BaseSettings):
     llm_provider: Literal['openai']='openai'
     llm_model: str=Field(default='',max_length=100)
     llm_api_key: SecretStr|None=None
+    llm_query_model: str=Field(default='',max_length=100)
+    llm_report_model: str=Field(default='',max_length=100)
+    input_usd_per_million: Decimal|None=Field(default=None,ge=0)
+    cached_input_usd_per_million: Decimal|None=Field(default=None,ge=0)
+    output_usd_per_million: Decimal|None=Field(default=None,ge=0)
     max_steps: int=Field(default=60,ge=15,le=100)
     max_tool_calls: int=Field(default=8,ge=1,le=15)
     max_model_calls: int=Field(default=3,ge=1,le=5)

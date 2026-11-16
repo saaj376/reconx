@@ -1,0 +1,27 @@
+# Run only on a provisioned, protected staging/production runner.
+# Images MUST be repository@sha256:digest references; checked by release workflow.
+services:
+  backend:
+    image: ${BACKEND_IMAGE:?Digest reference required}
+    env_file: ${RECONX_RUNTIME_ENV:?Operator-managed environment file required}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ['127.0.0.1:8000:8000']
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/database',timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 5
+  frontend:
+    image: ${FRONTEND_IMAGE:?Digest reference required}
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx, /var/run]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ['127.0.0.1:8080:8080']
+    restart: unless-stopped
+# PostgreSQL, Redis, TLS, workers, persistent encryption and secret provisioning are
+# platform-owned. This application manifest is not a complete infrastructure deployment.

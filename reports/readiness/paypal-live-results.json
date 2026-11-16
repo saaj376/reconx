@@ -1,0 +1,52 @@
+{
+  "as_of": "2026-11-16T18:57:30.609083+00:00",
+  "environment": "PayPal Sandbox only",
+  "transport": "actual HTTPS; no mocked responses",
+  "oauth": {
+    "endpoint": "POST /v1/oauth2/token",
+    "result": "PASSED"
+  },
+  "transaction_search": {
+    "endpoint": "GET /v1/reporting/transactions",
+    "result": "DENIED",
+    "error": "provider_permission_denied",
+    "http_status": 403,
+    "records_retrieved": 0
+  },
+  "balances": {
+    "endpoint": "GET /v1/reporting/balances",
+    "result": "DENIED",
+    "error": "provider_permission_denied",
+    "http_status": 403
+  },
+  "live_test_results": {
+    "passed": 1,
+    "failed": 2,
+    "skipped": 6
+  },
+  "not_verified": [
+    "Live payment lifecycle retrieval: existing object IDs not configured",
+    "Actual financial pipeline: connection smoke ID not configured and reporting access denied",
+    "Official live signature validation: webhook ID/connection configured; genuine signed delivery not yet accepted",
+    "Live LLM: key and model not configured"
+  ],
+  "money_movement_initiated": false,
+  "stage_8_live_acceptance_complete": false,
+  "documentation_updated_at": "2026-11-17T00:50:05.520365+05:30",
+  "current_webhook_setup": {
+    "webhook_id_configured": true,
+    "connection_configured": true,
+    "connection_persisted": true,
+    "public_health_last_observed_status": 200,
+    "tunnel_last_observed_target": "http://localhost:8000",
+    "simulator_delivery_observed": true,
+    "simulator_http_status": 400,
+    "simulator_error": "Invalid PayPal webhook signature",
+    "audit_snapshot": {
+      "INVALID": 7
+    },
+    "audit_snapshot_scope": "Configured Sandbox connection; database inspection on 2026-11-17 IST",
+    "genuine_signed_event_accepted": false,
+    "live_end_to_end_verified": false
+  }
+}
